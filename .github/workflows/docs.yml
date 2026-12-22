@@ -19,20 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: package-lock.json
-      - run: npm ci
-      - run: npm run docs:build
-        env:
-          GITHUB_ACTIONS: true
-      - name: Replace site with redirects to ayane.co.jp
-        run: node tools/pages-redirect.mjs .vitepress/dist nene-mcp /nene-mcp/
+      - name: Build redirect pages to ayane.co.jp
+        run: node tools/pages-redirect.mjs docs nene-mcp /nene-mcp/ _site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .vitepress/dist
+          path: _site
 
   deploy:
     needs: build

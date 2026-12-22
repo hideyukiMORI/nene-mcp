@@ -1,4 +1,6 @@
-import { defineConfig } from 'vitepress';
+// Navigation, sidebar and locale description for the nene-mcp documentation.
+// The ayane.co.jp docs build reads this file. VitePress is no longer used.
+const defineConfig = <T>(config: T): T => config;
 
 type NavLabels = {
   tutorial: string;
