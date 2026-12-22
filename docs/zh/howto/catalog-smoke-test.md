@@ -10,7 +10,7 @@ export NENE_MCP_API_BASE_URL=http://localhost:8080
 printf '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n' | php vendor/bin/nene-mcp
 ```
 
-期望：仅 `nene_mcp_about`。
+预期：只返回一个工具 `nene_mcp_about`。
 
 ## 2. 带目录
 
@@ -20,11 +20,11 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getHealt
   | php vendor/bin/nene-mcp
 ```
 
-期望：`statusCode` 与 JSON `body`。
+预期：结构化内容中包含 `statusCode` 和 JSON `body`。
 
 ## 2b. 工具数量（部分目录）
 
-`tools/list` 后确认 **所有** 预期业务工具均已列出。见 [Bearer 原生 bridge](/zh/howto/bearer-native-bridge-example)。
+执行 `tools/list` 后，确认团队预期的**每一个**业务工具都已列出，而不只是 health。如果列表中缺少库存或写入工具，代理就无法调用它们 — 请在宣布“MCP 已上线”之前修正 `tools.json` 并重新部署 MCP 配置。见 [Bearer 原生 bridge](/zh/howto/bearer-native-bridge-example)。
 
 ## 3. 自动化
 
@@ -37,8 +37,8 @@ tools/ft-runner.sh write-failclosed /tmp/ft-write
 
 | 症状 | 原因 |
 | --- | --- |
-| `tools/list` 错误 | 目录路径无效 |
+| 启动时 `tools/list` 报错 | 目录路径无效或缺失 |
 | 连接被拒绝 | 应用未运行或 URL 错误 |
-| 重复名称 | 两个 tool 同名 |
-| read HTTP 401 | Bearer GET — 设置 `NENE_MCP_BEARER_TOKEN` |
+| 重复名称 | 两个工具同名 |
+| 读取工具返回 HTTP 401 | GET 受 Bearer 保护 — 设置 `NENE_MCP_BEARER_TOKEN` |
 | 工具缺失 | 部分目录 — §2b |
