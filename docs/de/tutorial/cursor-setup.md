@@ -1,6 +1,6 @@
 # Cursor / MCP-Client einrichten
 
-Der MCP-Host startet `vendor/bin/nene-mcp` per stdio mit Umgebungsvariablen. **Absolute Pfade** verwenden.
+Konfigurieren Sie Ihren MCP-Host so, dass er `vendor/bin/nene-mcp` über stdio startet und die Umgebungsvariablen übergibt. Verwenden Sie für die `php`-Argumente und `NENE_MCP_TOOLS_JSON` **absolute Pfade**.
 
 ## Mit Katalog
 
@@ -19,21 +19,21 @@ Der MCP-Host startet `vendor/bin/nene-mcp` per stdio mit Umgebungsvariablen. **A
 }
 ```
 
-::: tip Relative Pfade — cwd-Falle
-Relative Pfade können funktionieren, wenn das cwd des MCP-Prozesses das Projektroot ist. Andernfalls wird der Katalog nicht gefunden. Verwenden Sie in `.cursor/mcp.json` **absolute Pfade**.
+::: tip Relative Pfade funktionieren manchmal – vermeiden Sie sie trotzdem
+Relative Pfade können funktionieren, wenn das Arbeitsverzeichnis des MCP-Prozesses das Stammverzeichnis des Projekts ist – aber nur auf Ihrem Rechner. Bei Teammitgliedern, die einen Unterordner öffnen, und bei CI-Agenten mit anderem Arbeitsverzeichnis wird der Katalog nicht gefunden, ohne dass ein HTTP-Fehler erscheint. Verwenden Sie in `.cursor/mcp.json` **absolute Pfade**.
 :::
 
 ## Schreib-Tools
 
-Bearer nur im MCP-`env`-Block. Siehe [Schreib-Tools & Bearer](/de/howto/write-tools-bearer).
+Wenn der Katalog Einträge mit `"safety": "write"` enthält, tragen Sie das Bearer-Token nur im `env`-Block des MCP-Hosts ein – niemals in git. Siehe [Schreib-Tools & Bearer](/de/howto/write-tools-bearer).
 
 ## Prüfen
 
 1. Der MCP-Server startet ohne Stacktraces auf stderr
-2. `tools/list` → `nene_mcp_about` (+ Katalog-Tools)
-3. `tools/call` auf ein Read-Tool → HTTP-Status + JSON-Body
+2. `tools/list` → `nene_mcp_about` (+ Katalog-Tools, sofern konfiguriert)
+3. `tools/call` auf ein Lese-Tool → HTTP-Status + JSON-Body
 
 ## Weiter
 
 - [NeNe integrieren](/de/howto/integrate-nene)
-- [Bearer-native Bridge](/de/howto/bearer-native-bridge-example)
+- [Beispiel für eine Bearer-native Bridge](/de/howto/bearer-native-bridge-example)

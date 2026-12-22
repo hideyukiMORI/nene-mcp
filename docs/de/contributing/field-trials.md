@@ -1,10 +1,10 @@
 # Field trials
 
-nene-mcp übernimmt die **Field-Trial-Methodik (FT)** von NeNe, NENE2 und nene2-python.
+nene-mcp übernimmt die **Methodik der Feldversuche (Field Trials, FT)** von NeNe, NENE2 und nene2-python.
 
 ## Purpose
 
-Kleine, zeitlich begrenzte Integrationsübungen auf einem frischen Setup. Jeder Reibungspunkt wird zu einem GitHub-Issue, das Änderungen am Paket oder an der Dokumentation anstößt.
+Feldversuche sind kleine, zeitlich begrenzte Integrationsübungen, die in einer frisch eingerichteten Umgebung beginnen. Jeder Reibungspunkt wird zu einem GitHub-Issue, das Änderungen am Paket oder an der Dokumentation anstößt.
 
 **Ziel:** die Produktqualität erhöhen – nicht die Testanwendung ausliefern.
 
@@ -16,7 +16,7 @@ Kleine, zeitlich begrenzte Integrationsübungen auf einem frischen Setup. Jeder 
 
 ## For contributors
 
-Die vollständige Methodik, Zeitpläne und Berichtsvorlagen liegen im Repository:
+Die vollständige Methodik und die Zeitpläne liegen im privaten Mirror; die Berichtsvorlage liegt in diesem Repository:
 
 - `docs/field-trials/README.md`
 - `docs/field-trials/quality-strategy.md`
@@ -24,7 +24,7 @@ Die vollständige Methodik, Zeitpläne und Berichtsvorlagen liegen im Repository
 
 ## Status
 
-Die Einzelberichte FT1–FT200 liegen im Repository. Den Index zu FT10–FT200 finden Sie in `docs/field-trials/index-ft10-200.md`.
+Die Einzelberichte zu FT1–FT200 liegen im privaten Mirror. Den Index zu FT10–FT200 finden Sie in `docs/field-trials/index-ft10-200.md`.
 
 ## Run automation locally
 
