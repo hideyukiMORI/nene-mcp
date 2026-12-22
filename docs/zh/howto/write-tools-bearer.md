@@ -22,27 +22,27 @@ Write tool "myTool" requires bearer authentication. Set NENE_MCP_BEARER_TOKEN in
 
 遵循 **OpenAPI 安全方案**：
 
-- **Bearer / JWT API**：常规 auth 流程
+- **Bearer / JWT API**：通过你的认证流程签发或复制令牌
 - **NeNe TODO 示例**：OpenAPI 使用 **`sessionCookie`** — 见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)
-- **标记为 `write` 的 login 工具**：即使 HTTP login 公开，仍须 env Bearer — Cookie 主机可用 **占位 Bearer**
+- **标记为 `write` 的 login 工具**：即使 HTTP 登录路由是公开的，仍须在 env 中设置 Bearer — 在基于 cookie 认证的主机上，引导阶段可使用**占位 Bearer**
 
 设置 env 后，nene-mcp 在 HTTP 请求中附加 `Authorization: Bearer …`。
 
 ## MCP 参数中的凭据
 
-`tools/call` 中的 `user_id` / `user_pass` 会出现在 **MCP 日志与 agent transcript** 中。仅使用开发账号，勿提交到 git。
+`tools/call` 中的 `user_id` / `user_pass` 会出现在 **MCP 主机日志和代理对话记录** 中。仅使用开发账号，勿提交到 git。
 
 ## 读取工具
 
 `safety: read` 在 nene-mcp 中不要求 Bearer（若设置了 env，GET 也会带 Bearer）。
 
-**Bearer 保护的 GET：** 401 时仍须设置 `NENE_MCP_BEARER_TOKEN` — 见 [Bearer-native 示例](/zh/howto/bearer-native-bridge-example)。
+**受 Bearer 保护的 GET：** 如果读取工具返回 401，仍须设置 `NENE_MCP_BEARER_TOKEN` — 见 [Bearer-native 示例](/zh/howto/bearer-native-bridge-example)。
 
 ## safety 标签与 HTTP 方法
 
-仅当 `safety` 非 `read` 时 fail-closed。Bearer 保护的 **POST** 若标为 `"safety": "read"` → 无 env Bearer 仍发 HTTP → API **401**。变更类 Bearer 路由应使用 **`write`**。F-7 / FT262+。
+仅当 `safety` 非 `read` 时 fail-closed。Bearer 保护的 **POST** 若标为 `"safety": "read"` → 无 env Bearer 仍发 HTTP → API **401**。变更类 Bearer 路由应使用 **`write`**。该行为见于 FT262+ 对抗性探测（F-7）。
 
-需要 session cookie 的 GET 无法仅靠 Bearer — [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
+要求 session cookie 的 GET 请求无法仅靠 Bearer 通过认证 — 参见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
 
 ## 相关
 

@@ -14,13 +14,13 @@ nene-mcp 通过 NENE2 兼容目录为 HTTP API 添加 **stdio MCP**。
 composer require hideyukimori/nene-mcp
 ```
 
-已在 [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) 发布。固定版本：
+已在 [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) 发布。如需让现场试验可复现，请固定版本：
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-请查看 [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) 或 [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases)。若文档版本高于 Packagist，请使用**已发布**的最新 tag。
+请查看 [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) 或 [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) 以获取最新 tag。若文档版本高于 Packagist，请使用**已发布**的最新 tag。
 
 ## Day 0 — 仅 about
 

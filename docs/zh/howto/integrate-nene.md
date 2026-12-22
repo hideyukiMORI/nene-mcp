@@ -7,11 +7,11 @@ nene-mcp **没有** NeNe 专用代码。NeNe 是提供 OpenAPI + `docs/mcp/tools
 nene-mcp 文档假设 **NeNe HTTP 应用已在运行**。若尚未部署：
 
 1. 克隆 NeNe：[github.com/hideyukiMORI/NeNe](https://github.com/hideyukiMORI/NeNe)
-2. 在项目根目录 `composer install`
-3. 启动应用 — Docker（`compose.yaml`）或主机 PHP；见 NeNe `docs/development/docker.md`
+2. 在项目根目录执行 `composer install`
+3. 启动应用 — Docker（`compose.yaml`）或本机的 PHP 环境；见 NeNe `docs/development/docker.md`
 4. 确认 HTTP 可用（例如在 base URL 上 `GET /health/index`）
 
-然后在 **同一项目** 中添加 nene-mcp：
+然后在**同一项目**中（或在能访问同一 `vendor/` 的桥接仓库中）添加 nene-mcp：
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
@@ -25,18 +25,18 @@ composer require hideyukimori/nene-mcp:^0.1
 
 ## 步骤
 
-1. 暴露带 OpenAPI 文档的 REST（NeNe 约定）。
+1. 公开带有 OpenAPI 文档的 REST 端点（NeNe 约定）。
 2. 提交 `docs/mcp/tools.json` — NENE2 格式（[目录参考](/zh/reference/catalog-format)）。可从 [health 示例](/zh/howto/health-catalog-example) 开始。
 3. 在 MCP 主机中配置 `vendor/bin/nene-mcp` 与 `tools.json` 的 **绝对路径**。
-4. 在启用写入工具前对 read 工具做 [smoke 测试](/zh/howto/catalog-smoke-test)。
-5. NeNe TODO / 会话路由：见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
+4. 在启用写入工具前对读取工具做[冒烟测试](/zh/howto/catalog-smoke-test)。
+5. 对于 NeNe TODO / 会话路由，请参阅 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)（路径参数、`URI_ROOT`、会话与 Bearer 的区别）。
 
 ::: warning 目录路径须为绝对路径
-`NENE_MCP_TOOLS_JSON` 请使用 **绝对路径**。相对路径依赖 MCP 进程 cwd，Cursor 启动时可能无法解析 `docs/mcp/tools.json`。
+`NENE_MCP_TOOLS_JSON` 请使用 **绝对路径**。相对路径取决于 MCP 进程的工作目录，Cursor 启动时可能无法解析 `docs/mcp/tools.json`。
 :::
 
 ::: info NeNe Session Cookie 限制
-标准 NeNe 示例用 **Session Cookie** 保护 `/todo/*`。nene-mcp 是 **无状态 Bearer 代理**，不在 MCP 调用间保存 cookie。health 等公开 read 可用；**login → 列表 → 创建** 若无主机侧 auth 变更则无法完成。详见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
+标准 NeNe 示例用 **Session Cookie** 保护 `/todo/*`。nene-mcp 是 **无状态 Bearer 代理**，不在 MCP 调用间保存 cookie。health 等公开读取接口可以使用；但如果不修改主机侧认证，示例 TODO 模块上的**登录 → 列表 → 创建**多步流程无法端到端完成。详见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
 :::
 
 ## 基础 URL（`NENE_MCP_API_BASE_URL`）
@@ -52,7 +52,7 @@ composer require hideyukimori/nene-mcp:^0.1
 
 ## Bootstrap 缺口
 
-NeNe Docker 或扩展前提阻塞时，请在 **NeNe 仓库** 提 Issue。
+如果 NeNe Docker 或扩展的前置条件阻碍了集成，请在 **NeNe 仓库**提交 Issue — nene-mcp 的文档只涵盖桥接器。
 
 ## 相关
 
