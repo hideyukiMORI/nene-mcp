@@ -26,7 +26,7 @@
 
 1. MCP host sends `tools/call` with tool name + arguments
 2. Server resolves tool from catalog
-3. **Write** tools check `hasAuthentication()` — fail if no Bearer
+3. **Write** tools check `hasAuthentication()` — fail if there is no Bearer token
 4. HTTP method/path from catalog `source`; path params interpolated
 5. Response wrapped as MCP structured content (`statusCode`, `body`, …)
 

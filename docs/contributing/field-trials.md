@@ -4,14 +4,14 @@ nene-mcp inherits **Field Trial (FT)** methodology from NeNe, NENE2, and nene2-p
 
 ## Purpose
 
-Small, time-boxed integration exercises from a fresh setup. Every friction point becomes a GitHub Issue driving package or documentation changes.
+Small, time-boxed integration exercises from a fresh setup. Every friction point becomes a GitHub Issue that drives package or documentation changes.
 
 **Goal:** raise product quality — not ship the trial app.
 
 ## Quality-first (FT9+)
 
 - **One FT → one report file**
-- Automation (`ft-runner.sh`) supplements FT — does not replace individual reports
+- Automation (`ft-runner.sh`) supplements FTs but does not replace individual reports
 - PHPUnit + CI catch regressions between trials
 
 ## For contributors

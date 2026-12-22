@@ -26,7 +26,7 @@ Use whatever your **OpenAPI security scheme** defines:
 
 - **Bearer / JWT APIs**: issue or copy the token from your auth flow
 - **NeNe sample TODO module**: OpenAPI uses **`sessionCookie`**, not Bearer — see [NeNe catalog patterns](/howto/neene-catalog-patterns) (authenticated TODO over MCP needs host-side Bearer support or a different API)
-- **Login tools marked `write`**: nene-mcp requires env Bearer even when the HTTP login route is public — you may use a placeholder value for fail-closed bootstrap on cookie-based hosts
+- **Login tools marked `write`**: nene-mcp requires env Bearer even when the HTTP login route is public — you may use a placeholder value to satisfy the fail-closed check during bootstrap on cookie-based hosts
 
 nene-mcp forwards the token as `Authorization: Bearer …` on HTTP calls when the env var is set.
 
@@ -36,13 +36,13 @@ Login or write tools that take passwords in `tools/call` arguments expose those 
 
 ## Read tools
 
-`safety: read` tools do not require Bearer in nene-mcp unless you set the env var (Bearer is then sent on GET as well).
+`safety: read` tools do not require Bearer in nene-mcp; if you set the env var, Bearer is sent on GET as well.
 
-**Bearer-protected GET:** If the API returns **401** on a read tool, set `NENE_MCP_BEARER_TOKEN` anyway — nene-mcp will not fail-closed before HTTP, but the host API still enforces auth. See [Bearer-native bridge example](/howto/bearer-native-bridge-example).
+**Bearer-protected GET:** If the API returns **401** on a read tool, set `NENE_MCP_BEARER_TOKEN` anyway — nene-mcp will not fail closed before HTTP, but the host API still enforces auth. See [Bearer-native bridge example](/howto/bearer-native-bridge-example).
 
 ## Safety label vs HTTP method
 
-nene-mcp fail-closes only when catalog `safety` is **not** `read`. It does **not** infer auth from OpenAPI — the label is operator-defined.
+nene-mcp fails closed only when catalog `safety` is **not** `read`. It does **not** infer auth from OpenAPI — the label is operator-defined.
 
 | Mistake | MCP behavior | Symptom |
 | --- | --- | --- |

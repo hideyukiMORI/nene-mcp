@@ -57,7 +57,7 @@ nene-mcp today:
 - Sends **`Authorization: Bearer …`** when `NENE_MCP_BEARER_TOKEN` is set
 - Does **not** store `Set-Cookie` between MCP `tools/call` requests (stateless HTTP)
 
-So a docs-only flow **login → listTodos → createTodo** on the **stock NeNe sample** will not work end-to-end via MCP alone: `sessionLogin` may return 200, but the next call has no session cookie.
+So a flow built from the docs alone (**login → listTodos → createTodo**) on the **stock NeNe sample** will not work end-to-end via MCP alone: `sessionLogin` may return 200, but the next call has no session cookie.
 
 | Goal | Practical approach |
 | --- | --- |
@@ -85,7 +85,7 @@ nene-mcp today:
 - Does **not** map login response fields into follow-up HTTP headers
 - Catalog JSON has no field for per-request headers
 
-So even if session cookies were persisted, **NeNe write tools over MCP would still fail CSRF** unless the host adds Bearer-only writes or nene-mcp gains header/cookie plumbing (out of scope unless ADR).
+So even if session cookies were persisted, **NeNe write tools over MCP would still fail CSRF** unless the host adds Bearer-only writes or nene-mcp gains header/cookie plumbing (out of scope unless an ADR adds it).
 
 | Step | NeNe browser app | nene-mcp MCP |
 | --- | --- | --- |

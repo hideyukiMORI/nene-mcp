@@ -4,7 +4,7 @@ nene-mcp is a **standalone Composer MCP bridge** for the NeNe ecosystem and gene
 
 ## Mission
 
-Integrators add `composer require hideyukimori/nene-mcp`, configure MCP, and trust read/write HTTP proxy behavior **without reading source**.
+Integrators add `composer require hideyukimori/nene-mcp`, configure MCP, and trust its read/write HTTP proxy behavior **without reading the source**.
 
 ## In scope
 
@@ -29,7 +29,7 @@ Inherited from [NeNe](https://github.com/hideyukiMORI/NeNe):
 - Small, explicit, reviewable
 - OpenAPI / catalog as contract
 - Issue-driven changes, narrow PRs
-- MCP as **plugin-style** Composer package — not framework core
+- MCP as a **plugin-style** Composer package — not framework core
 
 ## Related
 

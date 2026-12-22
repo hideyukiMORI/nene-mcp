@@ -1,6 +1,6 @@
 # Bearer-native bridge example
 
-Contrast with [NeNe catalog patterns](/howto/neene-catalog-patterns): when your API uses **`Authorization: Bearer`** (not session cookies), nene-mcp can proxy **authenticated reads and writes** with a static env token.
+In contrast to [NeNe catalog patterns](/howto/neene-catalog-patterns), when your API uses **`Authorization: Bearer`** (not session cookies), nene-mcp can proxy **authenticated reads and writes** with a static env token.
 
 This walkthrough matches Field Trial 206 — a vanilla PHP bridge + sidecar HTTP API (any language for the API; MCP process needs PHP 8.2+).
 
@@ -114,7 +114,7 @@ If you catalog a **token endpoint** as `"safety": "write"`, nene-mcp still requi
 
 ## 4. Bearer on protected **read** tools
 
-nene-mcp does **not** fail-closed on `safety: read`, but your API may still require Bearer on GET.
+nene-mcp does **not** fail closed on `safety: read`, but your API may still require Bearer on GET.
 
 | Symptom | Fix |
 | --- | --- |
@@ -145,7 +145,7 @@ printf '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"createIn
 
 Expect **201** (or your API’s success code).
 
-Optional GET filter — add `"sku"` to a search tool’s `inputSchema`; remaining GET args become query string ([catalog-format](/reference/catalog-format)).
+Optional GET filter — add `"sku"` to a search tool’s `inputSchema`; the remaining GET args become the query string ([catalog-format](/reference/catalog-format)).
 
 ## 6. Team checklist — avoid partial catalog drift
 
@@ -153,7 +153,7 @@ Before telling agents “inventory tools are live”:
 
 1. `tools/list` shows **every** tool name you expect (not only `getHealth`).
 2. Run [catalog smoke test](/howto/catalog-smoke-test) on **each** read and write tool.
-3. Commit the same `tools.json` path configured in `.cursor/mcp.json`.
+3. Commit `tools.json` at the same path that is configured in `.cursor/mcp.json`.
 4. Mutating tools that require Bearer use `"safety": "write"` — not `read` ([safety vs method](/howto/write-tools-bearer#safety-label-vs-http-method)).
 
 Deploying health-only JSON while docs promise inventory tools is an operator mistake — MCP cannot infer missing tools.
