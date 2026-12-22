@@ -1,6 +1,6 @@
 # 書き込みツールと Bearer
 
-カタログで `"safety": "write"`（または non-read）のエントリは、MCP サーバー環境に **`NENE_MCP_BEARER_TOKEN`** が必要です。
+カタログで `"safety": "write"` のエントリは、MCP サーバー環境に **`NENE_MCP_BEARER_TOKEN`** が必要です。
 
 ## Fail-closed デフォルト
 

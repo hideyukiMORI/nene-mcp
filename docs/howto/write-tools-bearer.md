@@ -1,6 +1,6 @@
 # Write tools & Bearer
 
-Catalog entries with `"safety": "write"` (or any non-`read` safety) require **`NENE_MCP_BEARER_TOKEN`** in the MCP server environment.
+Catalog entries with `"safety": "write"` require **`NENE_MCP_BEARER_TOKEN`** in the MCP server environment.
 
 ## Fail-closed default
 

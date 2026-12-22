@@ -19,7 +19,7 @@ Run nene-mcp as a **sidecar PHP process** next to Node, Python, or Go APIs:
 
 ## Pattern B — vanilla bridge repo
 
-Field Trial 7 validated a framework-free clone. For a **Bearer-native** inventory walkthrough (contrast with NeNe session cookies), see [Bearer-native bridge example](/howto/bearer-native-bridge-example).
+This is Pattern B in [Integration: other platforms](/integration/other-platforms): a separate bridge directory, while Pattern A adds Composer to the API project itself. Field Trial 7 validated a framework-free clone. For a **Bearer-native** inventory walkthrough (contrast with NeNe session cookies), see [Bearer-native bridge example](/howto/bearer-native-bridge-example).
 
 ```text
 my-api-bridge/
