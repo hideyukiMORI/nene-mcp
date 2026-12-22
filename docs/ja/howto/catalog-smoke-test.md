@@ -1,24 +1,24 @@
 # カタログ smoke テスト
 
-書き込みツール公開前に MCP 配線を検証します。
+書き込みツールを公開する前に、MCP の接続設定を検証します。
 
 ## 1. about のみ
 
-`NENE_MCP_TOOLS_JSON` 未設定 → `nene_mcp_about` のみ。
+`NENE_MCP_TOOLS_JSON` を設定しない場合、表示されるツールは `nene_mcp_about` だけです。
 
 ## 2. カタログあり
 
-read ツールの `tools/call` で `statusCode` と JSON `body` を確認。
+読み取りツールの `tools/call` を実行し、構造化コンテンツに `statusCode` と JSON の `body` が含まれることを確認します。
 
 ## 2b. ツール数チェック（部分カタログ防止）
 
-`tools/list` 後、health だけでなく **期待する業務ツール名がすべて並ぶか** 確認。欠けていればエージェントは呼び出せません。[Bearer ネイティブ bridge 例](/ja/howto/bearer-native-bridge-example)。
+`tools/list` の結果に、health だけでなく **期待する業務ツール名がすべて含まれているか** を確認します。欠けているツールは、エージェントから呼び出せません。詳しくは [Bearer ネイティブ bridge 例](/ja/howto/bearer-native-bridge-example) を参照してください。
 
 ## よくある失敗
 
-| 症状 | 原因 |
+| 症状 | 考えられる原因 |
 | --- | --- |
-| read が HTTP 401 | Bearer 必須 GET — `NENE_MCP_BEARER_TOKEN` を設定 |
-| エージェントが「ツールがない」と報告する | 部分デプロイ — §2b を実行 |
+| 読み取りツールが HTTP 401 を返す | GET に Bearer が必要 — `NENE_MCP_BEARER_TOKEN` を設定する |
+| エージェントが「ツールがない」と報告する | カタログの一部しかデプロイされていない — §2b のチェックを実行する |
 
-詳細コマンド: [English catalog smoke test](/howto/catalog-smoke-test)
+詳しいコマンドは[英語版](/howto/catalog-smoke-test)を参照してください。

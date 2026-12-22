@@ -1,6 +1,6 @@
 # Cursor / MCP クライアント設定
 
-MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動します。**パスは絶対パス**を使ってください。
+MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動します。パスには**絶対パス**を使ってください。
 
 ## カタログあり（通常）
 
@@ -23,7 +23,7 @@ MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動し
 
 ## カタログなし smoke
 
-`tools.json` ができるまで `NENE_MCP_TOOLS_JSON` を省略:
+`tools.json` ができるまで `NENE_MCP_TOOLS_JSON` を省略します:
 
 ```json
 {
@@ -42,12 +42,12 @@ MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動し
 プレースホルダパスを `NENE_MCP_TOOLS_JSON` に設定しないでください — ファイルが無いと `tools/list` 全体が失敗します。
 
 ::: tip 相対パスが動くことがある — それでも避ける
-MCP ホストの cwd がプロジェクトルートのとき、自分のマシンでは `docs/mcp/tools.json` が **たまたま** 解決できることがあります。サブフォルダ起動・monorepo・CI では **catalog not found** になります。コミットする `.cursor/mcp.json` には **絶対パス** を使うか、開発者ごとの置換手順を書いてください。
+MCP ホストの cwd がプロジェクトルートのとき、自分のマシンでは `docs/mcp/tools.json` が **たまたま** 解決できることがあります。サブフォルダや monorepo 内のパッケージを開いたメンバーの環境や、cwd が異なる CI では、HTTP エラーも出ないまま **catalog not found** になります。コミットする `.cursor/mcp.json` には **絶対パス** を使うか、開発者ごとの置換手順を書いてください。
 :::
 
 ## 書き込みツール
 
-カタログに `"safety": "write"` がある場合、MCP ホストの env にのみ Bearer を設定（git 不可）:
+カタログに `"safety": "write"` がある場合、Bearer トークンは MCP ホストの env にだけ設定し、git には決して入れないでください:
 
 ```json
 "env": {
@@ -57,13 +57,13 @@ MCP ホストの cwd がプロジェクトルートのとき、自分のマシ�
 }
 ```
 
-詳細: [書き込みと Bearer](/ja/howto/write-tools-bearer)
+詳細: [書き込みツールと Bearer](/ja/howto/write-tools-bearer)
 
 ## 確認
 
 1. MCP サーバーが stderr にスタックトレースを出さず起動する
 2. `tools/list` が `nene_mcp_about`（+ カタログ設定時は HTTP ツール）を返す
-3. 読み取りツールの `tools/call` が HTTP status と JSON body を返す
+3. 読み取りツールの `tools/call` が HTTP ステータスと JSON ボディを返す
 
 ## フロントエンド / Cursor チーム向け
 

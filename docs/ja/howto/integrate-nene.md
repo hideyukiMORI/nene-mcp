@@ -8,10 +8,10 @@ nene-mcp のドキュメントは **動作中の NeNe HTTP アプリ** を前提
 
 1. NeNe を clone: [github.com/hideyukiMORI/NeNe](https://github.com/hideyukiMORI/NeNe)
 2. プロジェクトルートで `composer install`
-3. アプリを起動 — Docker（`compose.yaml`）またはホスト PHP。NeNe の `docs/development/docker.md` を参照
+3. アプリを起動 — Docker（`compose.yaml`）またはホスト上の PHP。NeNe の `docs/development/docker.md` を参照
 4. HTTP が応答することを確認（例: ベース URL で `GET /health/index`）
 
-その後、**同一プロジェクト**（または同じ `vendor/` にアクセスできる bridge リポジトリ）に nene-mcp を追加:
+その後、**同一プロジェクト**（または同じ `vendor/` にアクセスできるブリッジリポジトリ）に nene-mcp を追加します:
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
@@ -19,29 +19,29 @@ composer require hideyukimori/nene-mcp:^0.1
 
 ## 前提
 
-- ローカルで NeNe が動作している（Docker またはホスト PHP）
-- NeNe の Docker イメージを使う場合は、NeNe ホストに PHP **ext-intl**
-- MCP ホスト設定は [Cursor 設定](/ja/tutorial/cursor-setup) のとおり **絶対パス**
+- ローカルで NeNe が動作している（Docker またはホスト上の PHP）
+- NeNe の Docker イメージを使う場合は、NeNe ホストに PHP の **ext-intl** が必要
+- MCP ホストの設定では、[Cursor 設定](/ja/tutorial/cursor-setup) のとおり **絶対パス** を使う
 
 ## 手順
 
-1. OpenAPI 付き REST を公開（NeNe 規約）
-2. `docs/mcp/tools.json` をコミット — NENE2 形式（[カタログリファレンス](/ja/reference/catalog-format)）。[health カタログ例](/ja/howto/health-catalog-example) から開始可
+1. OpenAPI ドキュメント付きの REST エンドポイントを公開（NeNe の規約）
+2. `docs/mcp/tools.json` をコミット — NENE2 互換形式（[カタログリファレンス](/ja/reference/catalog-format)）。[health カタログ例](/ja/howto/health-catalog-example) から始められます
 3. `vendor/bin/nene-mcp` と `tools.json` への **絶対パス** で MCP ホストを設定
-4. 読み取りツールを [smoke テスト](/ja/howto/catalog-smoke-test) してから書き込みを有効化
-5. NeNe TODO / セッションルートは [NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照（パス、`URI_ROOT`、セッション vs Bearer）
+4. 読み取りツールを [スモークテスト](/ja/howto/catalog-smoke-test) してから書き込みを有効化
+5. NeNe TODO / セッションルートは [NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照（パスパラメータ、`URI_ROOT`、セッション認証と Bearer 認証の違い）
 
 ::: warning カタログパスは絶対パス
-`NENE_MCP_TOOLS_JSON` は **絶対パス** を使ってください。相対パスは MCP プロセスの cwd に依存し、Cursor 起動時に `docs/mcp/tools.json` が解決しないことがあります。
+`NENE_MCP_TOOLS_JSON` には **絶対パス** を指定してください。相対パスは MCP プロセスの cwd に依存し、Cursor がプロセスを起動するディレクトリによっては、`docs/mcp/tools.json` を解決できないことがあります。
 :::
 
 ::: info NeNe セッション Cookie の制限
-標準 NeNe サンプルは `/todo/*` を **セッション Cookie** で保護します。nene-mcp は **ステートレス Bearer プロキシ** で、MCP 呼び出し間に Cookie を保持しません。health 等の公開 read は可。**login → 一覧 → 作成** はホスト側 auth 変更なしでは完結しません。詳細: [NeNe カタログパターン](/ja/howto/neene-catalog-patterns)。
+標準 NeNe サンプルは `/todo/*` を **セッション Cookie** で保護します。nene-mcp は **ステートレス Bearer プロキシ** で、MCP 呼び出し間に Cookie を保持しません。health などの公開された読み取りは動作します。サンプルの TODO モジュールでの **login → 一覧 → 作成** は、ホスト側の認証を変更しない限り最後まで動作しません。詳細: [NeNe カタログパターン](/ja/howto/neene-catalog-patterns)。
 :::
 
 ## ベース URL（`NENE_MCP_API_BASE_URL`）
 
-NeNe が実際に HTTP を提供する URL（`URI_ROOT` やリバースプロキシ prefix 含む）と一致させます。例: `http://localhost:8080/mybiz/…` → `NENE_MCP_API_BASE_URL=http://localhost:8080/mybiz`、path は `/health/index` のまま。prefix 不一致 → **404**。[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照。
+NeNe が実際に HTTP を提供する URL（`URI_ROOT` やリバースプロキシの prefix を含む）と一致させます。例: `http://localhost:8080/mybiz/…` → `NENE_MCP_API_BASE_URL=http://localhost:8080/mybiz` とし、カタログの path は `/health/index` のままにします。prefix が一致しないと **404** になります。[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照。
 
 ## エイリアス
 
@@ -52,7 +52,7 @@ NeNe が実際に HTTP を提供する URL（`URI_ROOT` やリバースプロキ
 
 ## Bootstrap の不足
 
-NeNe Docker や PHP 拡張の前提条件が原因で統合が進まない場合は **NeNe リポジトリ** に Issue を起票 — nene-mcp はブリッジのみ文書化します。
+NeNe Docker や PHP 拡張の前提条件が原因で統合が進まない場合は **NeNe リポジトリ** に Issue を起票してください。nene-mcp のドキュメントが扱うのはブリッジだけです。
 
 ## 関連
 

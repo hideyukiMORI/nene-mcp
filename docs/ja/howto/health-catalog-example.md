@@ -1,8 +1,8 @@
 # NeNe health カタログ例
 
-NeNe アプリの `docs/mcp/tools.json` にコピー。OpenAPI の `operationId: healthCheck` に整合。
+次の JSON を NeNe アプリの `docs/mcp/tools.json` にコピーします。NeNe の OpenAPI 定義（`operationId: healthCheck`）に対応しています。
 
-[English](/howto/health-catalog-example)
+詳細: [英語版](/howto/health-catalog-example)
 
 ```json
 {
@@ -29,4 +29,4 @@ NeNe アプリの `docs/mcp/tools.json` にコピー。OpenAPI の `operationId:
 }
 ```
 
-`NENE_MCP_TOOLS_JSON` は **絶対パス** を使用してください。
+`NENE_MCP_TOOLS_JSON` には **絶対パス** を指定してください。

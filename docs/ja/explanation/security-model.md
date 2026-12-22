@@ -2,9 +2,9 @@
 
 | 制御 | 動作 |
 | --- | --- |
-| 書き込み | Bearer なし → fail-closed |
-| リダイレクト | 追従しない（FT3） |
-| 重複 name | 拒否（v0.1.3+） |
-| 秘密情報 | env のみ |
+| 書き込み | Bearer トークンがなければ、HTTP を送信せずに拒否する（fail-closed） |
+| リダイレクト | 追従しない（リダイレクト経由の SSRF を防ぐため。フィールドトライアル 3（FT3）の指摘で無効化） |
+| 重複するツール名 | 拒否（v0.1.3+） |
+| シークレット | Bearer は env にのみ置き、カタログには含めない |
 
-[書き込みと Bearer](/ja/howto/write-tools-bearer)
+関連: [書き込みツールと Bearer](/ja/howto/write-tools-bearer)

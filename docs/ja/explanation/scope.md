@@ -1,9 +1,9 @@
 # スコープとミッション
 
-スタンドアロン Composer MCP ブリッジ。導入する開発者が `composer require` と設定だけで、ソースを読まずに使えることを目指します。
+nene-mcp は、NeNe エコシステムと汎用 HTTP アプリ向けの**スタンドアロンの Composer MCP ブリッジ**です。導入する開発者が `composer require` と設定だけで、ソースを読まずに使えることを目指します。
 
 ## 対象外
 
-NeNe コア変更、OpenAPI 自動 codegen、stdio 以外の MCP トランスポート。
+NeNe コアの変更、OpenAPI からの tools.json の自動生成、stdio 以外の MCP トランスポート、本番 API ゲートウェイとしての利用は対象外です。
 
-[アーキテクチャ](/ja/explanation/architecture)
+関連: [アーキテクチャ](/ja/explanation/architecture)
