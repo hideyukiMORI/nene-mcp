@@ -8,7 +8,7 @@ nene-mcp is one piece of the hideyukiMORI NeNe / NENE2 ecosystem.
 | **NENE2** | Production PHP framework + OpenAPI + MCP docs | [hideyukimori.github.io/NENE2](https://hideyukimori.github.io/NENE2/) |
 | **nene-mcp** | Standalone stdio MCP bridge (this package) | You are here |
 | **nene2-js** | TypeScript client for NENE2 JSON APIs | [hideyukimori.github.io/nene2-js](https://hideyukimori.github.io/nene2-js/) |
-| **nene2-python** | Python parity port | [GitHub](https://github.com/hideyukiMORI/nene2-python) |
+| **nene2-python** | Python port of NENE2 (feature parity) | [GitHub](https://github.com/hideyukiMORI/nene2-python) |
 
 ## Boundaries
 
@@ -20,7 +20,7 @@ Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agent
 
 - **NENE2** owns PHP runtime, routing, OpenAPI, Problem Details
 - **nene2-js** owns typed fetch from Node/browsers — not MCP
-- **nene-mcp** owns stdio MCP wire + HTTP proxy — not framework core
+- **nene-mcp** owns the stdio MCP transport and the HTTP proxy — not framework core
 
 ## Install matrix
 
@@ -32,4 +32,4 @@ Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agent
 
 ## Cross-links
 
-When documenting integrations, link sibling docs rather than duplicating framework internals.
+When documenting integrations, link to sibling docs rather than duplicating framework internals.

@@ -39,15 +39,15 @@ Omit `NENE_MCP_TOOLS_JSON` until the catalog file exists:
 }
 ```
 
-Do **not** point `NENE_MCP_TOOLS_JSON` at a placeholder path — a missing file fails `tools/list` entirely.
+Do **not** point `NENE_MCP_TOOLS_JSON` at a placeholder path — a missing file makes `tools/list` fail entirely.
 
 ::: tip Relative paths sometimes work — still avoid them
-If the MCP host starts with cwd = your project root, `docs/mcp/tools.json` may resolve **once** on your machine. Teammates opening a subfolder, monorepo packages, or CI agents with a different cwd will get **catalog not found** with no HTTP error. Use **absolute paths** in committed `.cursor/mcp.json` templates, or document per-developer substitution (see below).
+If the MCP host starts with cwd = your project root, `docs/mcp/tools.json` may resolve **on your machine only**. Teammates who open a subfolder or a monorepo package, and CI agents with a different cwd, will get **catalog not found** with no HTTP error. Use **absolute paths** in committed `.cursor/mcp.json` templates, or document how each developer should substitute their own path.
 :::
 
 ## Write tools
 
-When the catalog includes `"safety": "write"` entries, add Bearer only in the MCP host env block — never in git:
+When the catalog includes `"safety": "write"` entries, add the Bearer token only in the MCP host env block — never in git:
 
 ```json
 "env": {
@@ -63,4 +63,4 @@ See [Write tools & Bearer](/howto/write-tools-bearer).
 
 1. MCP server starts without stderr stack traces
 2. `tools/list` returns `nene_mcp_about` (+ catalog tools when configured)
-3. `tools/call` on a read tool returns HTTP status and JSON body
+3. `tools/call` on a read tool returns the HTTP status and a JSON body

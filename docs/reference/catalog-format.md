@@ -33,8 +33,8 @@ Committed catalog format compatible with NENE2 `docs/mcp/tools.json`.
 
 | Field | Rule |
 | --- | --- |
-| `name` | Unique across catalog (enforced v0.1.3+) |
-| `safety` | **`read` or `write` only** (enforced at catalog load; non-read requires Bearer env **before HTTP**) |
+| `name` | Unique across the catalog (enforced since v0.1.3) |
+| `safety` | **`read` or `write` only** (enforced at catalog load; `write` requires a Bearer token in env **before any HTTP request**) |
 | `source.type` | Must be `openapi` in JSON catalogs |
 | `source.path` | Relative path preferred; appended to base URL |
 | `source.operationId` | Should match OpenAPI `operationId` for traceability |
@@ -44,7 +44,7 @@ Committed catalog format compatible with NENE2 `docs/mcp/tools.json`.
 
 Use `{param}` in `path`; provide values in `tools/call` arguments. nene-mcp URL-encodes each replacement.
 
-**NeNe convention:** paths like `/todo/item/id_{id}` — copy the OpenAPI path literally, not `/todo/item/{id}`. See [NeNe catalog patterns](/howto/neene-catalog-patterns).
+**NeNe convention:** for paths like `/todo/item/id_{id}`, copy the OpenAPI path literally; do not change it to `/todo/item/{id}`. See [NeNe catalog patterns](/howto/neene-catalog-patterns).
 
 ## Query parameters (GET)
 
@@ -72,7 +72,7 @@ Example catalog entry:
 
 `tools/call` with `{ "sku": "WIDGET-1" }` → `GET /api/inventory/items?sku=WIDGET-1`.
 
-POST/PUT/PATCH: remaining arguments become the JSON body (not query).
+For POST, PUT, and PATCH tools, the remaining arguments become the JSON body (not the query string).
 
 ## Safety vs HTTP method
 
@@ -84,7 +84,7 @@ POST/PUT/PATCH: remaining arguments become the JSON body (not query).
 | GET | Bearer required | `read` + set `NENE_MCP_BEARER_TOKEN` in MCP env |
 | POST / PUT / PATCH / DELETE | Bearer required | **`write`** (fail-closed without env Bearer) |
 
-Do **not** mark a Bearer-protected **POST** as `"safety": "read"` expecting fail-closed — MCP will send HTTP without Bearer and the API returns 401. See [Write tools & Bearer — safety label vs HTTP method](/howto/write-tools-bearer#safety-label-vs-http-method).
+Do **not** mark a Bearer-protected **POST** as `"safety": "read"` expecting fail-closed — nene-mcp will send the request without a Bearer token if none is set, and the API will return 401. See [Write tools & Bearer — safety label vs HTTP method](/howto/write-tools-bearer#safety-label-vs-http-method).
 
 ## Validation errors
 

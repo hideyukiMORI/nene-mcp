@@ -1,6 +1,6 @@
 # Security model
 
-nene-mcp assumes a **local-dev MCP bridge** to a trusted base URL. The threat model focuses on misconfiguration and catalog mistakes.
+nene-mcp assumes it is used as a **local-dev MCP bridge** to a trusted base URL. The threat model focuses on misconfiguration and catalog mistakes.
 
 For **commercial adoption boundaries** (developer tool vs production gateway), see [Commercial use & production scope](/explanation/commercial-use-and-scope).
 
@@ -9,7 +9,7 @@ For **commercial adoption boundaries** (developer tool vs production gateway), s
 | Control | Behavior |
 | --- | --- |
 | Write tools | Fail closed without `NENE_MCP_BEARER_TOKEN` |
-| HTTP redirects | Disabled (`follow_location = 0`) — prevents internal SSRF via redirects |
+| HTTP redirects | Disabled (`follow_location = 0`) — prevents SSRF to internal hosts via redirects |
 | Duplicate tool names | Rejected at catalog load (v0.1.3+) |
 | Invalid `safety` value | Rejected at catalog load — must be `read` or `write` (v0.1.7+) |
 | Secrets | Bearer only in env; never in catalog or `nene_mcp_about` |
@@ -20,21 +20,21 @@ For **commercial adoption boundaries** (developer tool vs production gateway), s
 
 - Catalog paths are appended to the configured base URL
 - Absolute URLs in catalog paths produce malformed requests against the base host — not fetches from arbitrary hosts
-- Redirect following was disabled after an FT3 finding
+- Redirect following was disabled after a finding in Field Trial 3 (FT3)
 
 ## Operator responsibilities
 
 - Keep Bearer tokens out of git and catalog JSON
-- Pin Packagist versions for production-like trials
+- Pin the package version for production-like trials
 - Review `safety: write` entries before sharing MCP config
-- `nene_mcp_about` may include `catalogPath` (filesystem path to `tools.json`) for operator debugging — not a secret, but omit catalog from shared MCP configs if path disclosure matters
-- Align `safety` with HTTP method + OpenAPI auth — do not label Bearer-protected POST as `read` ([write-tools-bearer](/howto/write-tools-bearer#safety-label-vs-http-method))
+- `nene_mcp_about` may include `catalogPath` (filesystem path to `tools.json`) for operator debugging — not a secret, but omit the catalog path from shared MCP configs if path disclosure matters
+- Align `safety` with HTTP method + OpenAPI auth — do not label a Bearer-protected POST as `read` ([write-tools-bearer](/howto/write-tools-bearer#safety-label-vs-http-method))
 
 ## Reporting
 
-See repository `SECURITY.md` and [security policy](https://github.com/hideyukiMORI/nene-mcp/blob/main/docs/development/security-policy.md) for implementers.
+See `SECURITY.md` in the repository; implementers should also read the [security policy](https://github.com/hideyukiMORI/nene-mcp/blob/main/docs/development/security-policy.md).
 
-Field Trial security cadence: every FT where `N % 3 == 0`.
+Every third field trial includes a security review (`N % 3 == 0`, where `N` is the FT number).
 
 ## Related
 

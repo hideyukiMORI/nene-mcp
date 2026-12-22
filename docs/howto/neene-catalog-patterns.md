@@ -1,10 +1,10 @@
 # NeNe catalog patterns
 
-NeNe-specific conventions when mapping `docs/api/openapi.yaml` to `docs/mcp/tools.json`. nene-mcp has no NeNe code — these patterns come from the sample NeNe REST API.
+This page describes NeNe-specific conventions for mapping `docs/api/openapi.yaml` to `docs/mcp/tools.json`. nene-mcp has no NeNe code — these patterns come from the sample NeNe REST API.
 
 ## Path parameters (`id_{param}`)
 
-NeNe often uses **key-value path segments**, not OpenAPI `{param}` templates alone.
+NeNe often uses **key-value path segments**, not bare OpenAPI `{param}` segments.
 
 | OpenAPI path | Catalog `path` | `tools/call` arguments |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ NeNe often uses **key-value path segments**, not OpenAPI `{param}` templates alo
 
 nene-mcp replaces each `{name}` token in `path` with the argument value (URL-encoded).
 
-**Common mistake:** copying `/todo/item/{id}` from generic OpenAPI style → NeNe returns **405** because the route expects `id_{id}`.
+**Common mistake:** writing `/todo/item/{id}` in the generic OpenAPI style → NeNe returns **405** because the route expects `id_{id}`.
 
 ```json
 {
@@ -44,13 +44,13 @@ See also [Tool catalog JSON — path parameters](/reference/catalog-format).
 | Root (`http://localhost:8080/health/index`) | `http://localhost:8080` | `/health/index` |
 | Subdirectory `URI_ROOT=/mybiz/` | `http://localhost:8080/mybiz` | `/health/index` |
 
-**Mismatch symptom:** HTTP **404** on health or business tools with `isError: true` — check NeNe `URI_ROOT` and reverse-proxy path prefix in [NeNe deployment docs](https://github.com/hideyukiMORI/NeNe).
+**Mismatch symptom:** HTTP **404** on health or business tools with `isError: true` — check the NeNe `URI_ROOT` and the reverse-proxy path prefix (see the [NeNe deployment docs](https://github.com/hideyukiMORI/NeNe)).
 
-Do **not** put the prefix only in catalog paths while the base URL is the host root (or the reverse) unless that matches how NeNe actually routes.
+Do **not** put the prefix only in catalog paths while the base URL is the host root, unless that matches how NeNe actually routes.
 
 ## Session cookie auth (sample TODO module)
 
-NeNe OpenAPI declares **`sessionCookie`** on `/todo/*` and `/session/login` follow-up calls — not Bearer.
+NeNe OpenAPI declares **`sessionCookie`** on `/todo/*` and on calls that follow `/session/login` — not Bearer.
 
 nene-mcp today:
 
@@ -63,21 +63,21 @@ So a flow built from the docs alone (**login → listTodos → createTodo**) on 
 | --- | --- |
 | Health / public reads | Works with MCP as documented |
 | NeNe TODO module over MCP | Add Bearer-compatible auth in NeNe, or use a host/API designed for Bearer tokens |
-| Custom bridge | Out of nene-mcp scope unless an ADR adds optional cookie storage |
+| Custom bridge | Out of scope for nene-mcp unless an ADR adds optional cookie storage |
 
 This is a **host auth model** limitation, not a catalog JSON bug.
 
 ## CSRF on NeNe writes (`X-CSRF-Token`)
 
-NeNe TODO **POST/PUT/DELETE** routes declare **`csrfToken`** security in OpenAPI. After login, the API returns `Data.csrfToken` and expects:
+NeNe TODO **POST/PUT/DELETE** routes declare **`csrfToken`** security in OpenAPI. After login, the API returns `Data.csrfToken` and expects this header:
 
 ```http
 X-CSRF-Token: <token from login>
 ```
 
-on mutating requests (with session cookie).
+on mutating requests, together with the session cookie.
 
-**Observed (FT215):** `POST /todo/index` with session cookie but **without** `X-CSRF-Token` → `CSRF-TOKEN-INVALID`. With header → success.
+**Observed (FT215):** `POST /todo/index` with a session cookie but **without** `X-CSRF-Token` → `CSRF-TOKEN-INVALID`. With the header, the request succeeds.
 
 nene-mcp today:
 
@@ -85,20 +85,20 @@ nene-mcp today:
 - Does **not** map login response fields into follow-up HTTP headers
 - Catalog JSON has no field for per-request headers
 
-So even if session cookies were persisted, **NeNe write tools over MCP would still fail CSRF** unless the host adds Bearer-only writes or nene-mcp gains header/cookie plumbing (out of scope unless an ADR adds it).
+So even if session cookies were persisted, **NeNe write tools over MCP would still fail the CSRF check** unless the host adds Bearer-only writes or nene-mcp gains header/cookie plumbing (out of scope unless an ADR adds it).
 
-| Step | NeNe browser app | nene-mcp MCP |
+| Step | NeNe browser app | nene-mcp |
 | --- | --- | --- |
-| Login | Sets cookie + stores CSRF | `sessionLogin` may return `csrfToken` in tool body only |
+| Login | Sets cookie + stores CSRF token | `sessionLogin` may return `csrfToken`, but only in the tool response body |
 | Create todo | Cookie + `X-CSRF-Token` | No cookie jar, no CSRF header → **fail** |
 
 See [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) for optional Bearer auth aimed at agents.
 
 ## Write tools and login bootstrap
 
-Tools with `"safety": "write"` require `NENE_MCP_BEARER_TOKEN` in the MCP process env **before HTTP** (fail-closed).
+Tools with `"safety": "write"` require `NENE_MCP_BEARER_TOKEN` in the MCP process env; without it, they are blocked **before any HTTP request is sent** (fail-closed).
 
-NeNe `/session/login` accepts unauthenticated POST, but nene-mcp still blocks the catalog login tool without env Bearer. Operators may set a **placeholder** token to satisfy fail-closed while the HTTP login endpoint ignores Bearer — only for hosts where login is public.
+NeNe `/session/login` accepts unauthenticated POST, but nene-mcp still blocks the catalog login tool when no Bearer token is set in env. On hosts where login is public and the login endpoint ignores Bearer tokens, operators may set a **placeholder** token to satisfy the fail-closed check.
 
 **Credentials in MCP arguments:** `user_id` / `user_pass` in `tools/call` appear in agent transcripts and host logs. Prefer env-based test accounts in dev; never commit secrets.
 

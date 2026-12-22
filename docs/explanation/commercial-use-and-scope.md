@@ -1,12 +1,12 @@
 # Commercial use & production scope
 
-This page states **what nene-mcp is for** and **what it is not**, so teams can decide adoption without misreading the security model or field-trial coverage.
+This page states **what nene-mcp is for** and **what it is not**, so teams can decide whether to adopt it without misreading the security model or field-trial coverage.
 
 ## Design premise
 
 From [Security model](/explanation/security-model):
 
-> nene-mcp assumes a **local-dev MCP bridge** to a **trusted base URL**.
+> nene-mcp assumes it is used as a **local-dev MCP bridge** to a **trusted base URL**.
 
 That is the starting point. Commercial viability depends on **which side of the bridge** you operate on—not on whether the package is “enterprise grade” in the abstract.
 
@@ -22,8 +22,8 @@ That is the starting point. Commercial viability depends on **which side of the 
 
 | Use case | Commercial use | Notes |
 | --- | --- | --- |
-| Developer tool (Cursor / Claude Desktop / IDE MCP) | **Yes** | Matches design intent; fail-closed writes, SSRF mitigation, secret handling validated in FT band |
-| Internal AI workflow (dev / QA teams) | **Yes** | Pin Composer version + Bearer in host env; treat API base URL as trusted |
+| Developer tool (Cursor / Claude Desktop / IDE MCP) | **Yes** | Matches design intent; fail-closed writes, SSRF mitigation, and secret handling validated in field trials |
+| Internal AI workflow (dev / QA teams) | **Yes** | Pin the package version in Composer; keep the Bearer token in the host env; use only a trusted API base URL |
 | **SMB internal / staging** (checklist) | **Yes with checklist** | v0.1.8+: timeout, TLS CA, stderr HTTP log — see [SMB adoption checklist](/explanation/smb-adoption-checklist) |
 | Staging demos & verification | **Yes** | Same constraints as local dev; pin versions for reproducibility |
 | End-user production API gateway | **No** | Wrong architecture—see [Out of scope](#out-of-scope-for-production-gateway-use) |
@@ -37,8 +37,8 @@ That is the starting point. Commercial viability depends on **which side of the 
 These scenarios align with how the package is built and tested:
 
 - **AI-assisted development** — engineers invoke catalog tools against localhost, staging, or VPN-reachable internal APIs.
-- **QA / staging automation** — MCP hosts run `vendor/bin/nene-mcp` with pinned `^0.1` and explicit env vars.
-- **Internal platforms** — platform teams document catalog + env for *their* developers; nene-mcp remains a sidecar stdio process, not a shared multi-tenant service.
+- **QA / staging automation** — MCP hosts run `vendor/bin/nene-mcp` with a `^0.1` version constraint and explicit env vars.
+- **Internal platforms** — platform teams document the catalog and env vars for *their* developers; nene-mcp remains a sidecar stdio process, not a shared multi-tenant service.
 
 Quality signals for this tier:
 
@@ -50,7 +50,7 @@ Quality signals for this tier:
 
 ## Out of scope for production gateway use
 
-Do **not** deploy nene-mcp as the public edge for customer traffic. Reasons are **architectural**, not missing polish:
+Do **not** deploy nene-mcp as the public edge for customer traffic. The reasons are **architectural**, not a lack of polish:
 
 ### 1. stdio spawn model
 
@@ -58,9 +58,9 @@ MCP hosts start a **new PHP process per session** (or per tool batch). There is:
 
 - No connection pooling to upstream APIs
 - No shared session state between spawns
-- No built-in concurrency control beyond the host OS
+- No built-in concurrency control beyond what the host OS provides
 
-High-frequency or multi-tenant traffic needs a **long-lived HTTP/SSE MCP server** or a reverse proxy layer—out of scope for this library.
+High-frequency or multi-tenant traffic needs a **long-lived HTTP/SSE MCP server** or a reverse proxy layer—both are out of scope for this library.
 
 ### 2. HTTP timeout (configurable since v0.1.8)
 
@@ -68,28 +68,28 @@ High-frequency or multi-tenant traffic needs a **long-lived HTTP/SSE MCP server*
 
 ### 3. TLS flexibility (partial, v0.1.8+)
 
-`NENE_MCP_TLS_CA_FILE` sets a PEM CA bundle for `https://` base URLs. Still **no** client certificates or certificate pinning in the default client.
+`NENE_MCP_TLS_CA_FILE` sets a PEM CA bundle for `https://` base URLs. The default client still has **no** support for client certificates or certificate pinning.
 
 ### 4. Observability (opt-in, v0.1.8+)
 
-`NENE_MCP_LOG=stderr` emits one safe line per HTTP call on stderr. stdout remains JSON-RPC only. The package provides no metrics or trace IDs.
+`NENE_MCP_LOG=stderr` writes one log line per HTTP call, without secrets, to stderr. stdout remains JSON-RPC only. The package provides no metrics or trace IDs.
 
 ### 5. No automatic retry
 
-Network failures surface immediately as MCP JSON-RPC errors unless the host or upstream API retries.
+Network failures surface immediately as MCP JSON-RPC errors; any retry is up to the host or the upstream API.
 
 ### 6. Pre-1.0 contract
 
 During `0.x.y` ([release policy](/development/release-policy)):
 
 - JSON-RPC behavior, env var names, and catalog schema may change with notice in the CHANGELOG
-- Do not promise multi-year API stability or SLA on `0.x` tags
+- Do not promise multi-year API stability or an SLA for `0.x` tags
 
 Pin exact versions (`0.1.8`, not floating `^0.1`) when compliance or audit requires reproducibility.
 
 ### 7. Cross-repo integration gaps
 
-Some host paths **can be verified only after host fixes**. Example: NeNe TODO Bearer E2E is gated on [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) / [#395](https://github.com/hideyukiMORI/NeNe/issues/395); nene-mcp **FT450** runs when those close. Until then, stock NeNe TODO over MCP is a documented deferral—not a nene-mcp regression.
+Some integration paths **can be verified only after fixes in the host app**. Example: NeNe TODO Bearer E2E is gated on [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) / [#395](https://github.com/hideyukiMORI/NeNe/issues/395); nene-mcp **FT450** will run once those Issues are closed. Until then, support for the stock NeNe TODO module over MCP is documented as deferred; this is not a nene-mcp regression.
 
 ---
 
@@ -97,10 +97,10 @@ Some host paths **can be verified only after host fixes**. Example: NeNe TODO Be
 
 | Practice | Why |
 | --- | --- |
-| Pin Composer version | Avoid silent behavior changes on `0.x` |
+| Pin the package version in Composer | Avoid silent behavior changes on `0.x` |
 | Tune timeout / TLS CA / stderr log | See [SMB adoption checklist](/explanation/smb-adoption-checklist) |
-| Keep Bearer in MCP host `env` | Never in catalog or git |
-| Use trusted base URLs only | SSRF model assumes operator-controlled target |
+| Keep Bearer in MCP host `env` | Keeps the token out of the catalog and git |
+| Use trusted base URLs only | The SSRF model assumes an operator-controlled target |
 | Run [catalog smoke test](/howto/catalog-smoke-test) before rollout | Catches catalog mistakes early |
 | Run `composer check` in your fork/CI if you vendor patches | Same gate as upstream |
 
@@ -112,7 +112,7 @@ Open an Issue describing the requirement. Likely outcomes:
 
 - **Host-side** reverse proxy + Bearer at the API layer (nene-mcp unchanged)
 - **Separate package** for long-lived MCP transport (HTTP/SSE)—not a bolt-on to the stdio bridge
-- **Custom `McpHttpClientInterface`** for timeouts, TLS, retries—injected outside this repo’s default bootstrap
+- **Custom `McpHttpClientInterface`** for timeouts, TLS, and retries—injected outside this repo’s default bootstrap
 
 ---
 

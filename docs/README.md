@@ -25,7 +25,7 @@ Documentation index for the NeNe ecosystem MCP bridge and generic HTTP app integ
 | [`workflow.md`](workflow.md) | Issue-driven workflow |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution guide |
 | [`development/coding-standards.md`](development/coding-standards.md) | PHP / MCP architecture rules |
-| [`development/language-policy.md`](development/language-policy.md) | English-only public policy |
+| [`development/language-policy.md`](development/language-policy.md) | Language policy (English source, translated user docs) |
 | [`development/quality-tools.md`](development/quality-tools.md) | PHPUnit, PHPStan, CS-Fixer |
 | [`development/security-policy.md`](development/security-policy.md) | Security rules for implementers |
 | [`development/self-review.md`](development/self-review.md) | Checklist policy |
@@ -43,7 +43,7 @@ Documentation index for the NeNe ecosystem MCP bridge and generic HTTP app integ
 
 | Document | Contents |
 | --- | --- |
-| `nene-origin/internal-docs/mcp/field-trials/README.md` (private) | FT methodology (inherited from NeNe / NENE2 / nene2-python) |
+| `nene-origin/internal-docs/mcp/field-trials/README.md` (private) | Field trial (FT) methodology (inherited from NeNe / NENE2 / nene2-python) |
 | `nene-origin/internal-docs/mcp/field-trials/schedule.md` (private) | Long-horizon FT plan (FT2–FT18) |
 | `nene-origin/internal-docs/mcp/field-trials/follow-ups.md` (private) | Deferred FT findings |
 | [`templates/field-trial-report.md`](templates/field-trial-report.md) | Report skeleton |
@@ -54,11 +54,11 @@ Documentation index for the NeNe ecosystem MCP bridge and generic HTTP app integ
 | Path | Contents |
 | --- | --- |
 | [`../AGENTS.md`](../AGENTS.md) | Required reading for agents |
-| [`.cursor/rules/`](../.cursor/rules/) | Cursor persistent rules (project context) |
+| [`.cursor/rules/`](../.cursor/rules/) | Persistent Cursor rules (project context) |
 
 ## NeNe references (external)
 
-nene-mcp does not ship NeNe MCP code. For NeNe conventions and OpenAPI policy, see the NeNe repository.
+nene-mcp does not ship any NeNe-specific code. For NeNe conventions and OpenAPI policy, see the NeNe repository.
 
 | NeNe document | Use |
 | --- | --- |
