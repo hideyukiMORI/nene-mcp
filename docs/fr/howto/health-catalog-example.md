@@ -1,6 +1,6 @@
 # Exemple catalogue health NeNe
 
-Copiez dans `docs/mcp/tools.json` de votre app NeNe. Aligné sur OpenAPI `operationId: healthCheck`.
+Copiez dans `docs/mcp/tools.json` de votre app NeNe. Aligné sur le fichier `docs/api/openapi.yaml` de NeNe (`operationId: healthCheck`).
 
 ```json
 {
@@ -29,7 +29,7 @@ Copiez dans `docs/mcp/tools.json` de votre app NeNe. Aligné sur OpenAPI `operat
 
 ## Déploiement sous-répertoire (`URI_ROOT`)
 
-Avec un prefix NeNe, définissez **`NENE_MCP_API_BASE_URL`** avec ce prefix (ex. `http://localhost:8080/mybiz`). Les chemins catalogue restent `/health/index`. Voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
+Lorsque NeNe est servi sous un préfixe de chemin, incluez ce préfixe dans **`NENE_MCP_API_BASE_URL`** (ex. `http://localhost:8080/mybiz`). Les chemins du catalogue restent `/health/index`. Voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Vérifier
 
@@ -40,7 +40,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getHealt
   | php vendor/bin/nene-mcp
 ```
 
-Attendu : `statusCode` 200.
+Attendu : `statusCode` 200 dans le contenu structuré.
 
 ## Voir aussi
 

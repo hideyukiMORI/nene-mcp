@@ -1,14 +1,14 @@
 # Intégrer avec NeNe
 
-nene-mcp n’a **aucun code NeNe**. NeNe est un hôte qui fournit OpenAPI + `docs/mcp/tools.json`.
+nene-mcp ne contient **aucun code spécifique à NeNe**. NeNe est un hôte parmi d’autres, qui fournit OpenAPI + `docs/mcp/tools.json`.
 
 ## Démarrer NeNe d’abord
 
-Les docs nene-mcp supposent une **app NeNe HTTP en marche**. Sinon :
+La documentation de nene-mcp suppose une **application HTTP NeNe en cours d'exécution**. Si vous n'en avez pas encore :
 
 1. Cloner NeNe : [github.com/hideyukiMORI/NeNe](https://github.com/hideyukiMORI/NeNe)
 2. `composer install` à la racine
-3. Démarrer l’app — Docker (`compose.yaml`) ou PHP hôte ; voir NeNe `docs/development/docker.md`
+3. Démarrer l’app — Docker (`compose.yaml`) ou PHP installé sur l’hôte ; voir `docs/development/docker.md` dans NeNe
 4. Vérifier HTTP (ex. `GET /health/index` sur votre URL de base)
 
 Puis ajouter nene-mcp au **même projet** :
@@ -19,16 +19,16 @@ composer require hideyukimori/nene-mcp:^0.1
 
 ## Prérequis
 
-- NeNe local (Docker ou PHP hôte)
-- PHP **ext-intl** avec les images Docker NeNe
+- Application NeNe exécutée en local (Docker ou PHP installé sur l'hôte)
+- Extension PHP **ext-intl** sur l'hôte NeNe si vous utilisez les images Docker NeNe
 - Chemins **absolus** dans la config MCP ([Configuration Cursor](/fr/tutorial/cursor-setup))
 
 ## Étapes
 
-1. Exposer des REST documentés OpenAPI (convention NeNe).
-2. Commiter `docs/mcp/tools.json` — format NENE2 ([référence catalogue](/fr/reference/catalog-format)). Commencer par [exemple health](/fr/howto/health-catalog-example).
-3. Configurer le hôte MCP avec chemins absolus vers `vendor/bin/nene-mcp` et `tools.json`.
-4. **Smoke** les outils read ([test smoke](/fr/howto/catalog-smoke-test)) avant les write.
+1. Exposer des endpoints REST documentés avec OpenAPI (convention NeNe).
+2. Commiter `docs/mcp/tools.json` — format NENE2 ([référence catalogue](/fr/reference/catalog-format)). Commencer par l'[exemple health](/fr/howto/health-catalog-example).
+3. Configurer l'hôte MCP avec des chemins absolus vers `vendor/bin/nene-mcp` et `tools.json`.
+4. **Tester** les outils de lecture ([test de fumée](/fr/howto/catalog-smoke-test)) avant d'activer les outils d'écriture.
 5. Pour TODO / session NeNe : [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ::: warning Chemin catalogue absolu
@@ -36,12 +36,12 @@ Utilisez un chemin **absolu** pour `NENE_MCP_TOOLS_JSON`. Les chemins relatifs d
 :::
 
 ::: info Limite session cookie NeNe
-L’échantillon NeNe protège `/todo/*` par **cookies de session**. nene-mcp est un **proxy Bearer stateless** — pas de cookies entre appels MCP. Health OK ; **login → liste → création** impossible sans changement auth hôte. Détails : [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
+L’application d’exemple NeNe protège `/todo/*` par **cookies de session**. nene-mcp est un **proxy Bearer stateless** — pas de cookies entre appels MCP. Le health et les autres lectures publiques fonctionnent ; **login → liste → création** impossible sans changement auth hôte. Détails : [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
 :::
 
 ## URL de base (`NENE_MCP_API_BASE_URL`)
 
-Doit correspondre à l’URL réelle de NeNe (prefix `URI_ROOT` ou reverse proxy inclus). Ex. `http://localhost:8080/mybiz` + path `/health/index`. Mauvais prefix → **404**. Voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
+Doit correspondre à l’URL réelle de NeNe (préfixe `URI_ROOT` ou de reverse proxy inclus). Ex. `http://localhost:8080/mybiz` + path `/health/index`. Mauvais préfixe → **404**. Voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Alias d’environnement
 
@@ -52,7 +52,7 @@ Doit correspondre à l’URL réelle de NeNe (prefix `URI_ROOT` ou reverse proxy
 
 ## Lacunes bootstrap
 
-Bloquer sur Docker NeNe ou extensions → Issues dans le **dépôt NeNe**.
+Si les prérequis Docker ou les extensions de NeNe bloquent l'intégration, ouvrez des Issues dans le **dépôt NeNe**.
 
 ## Voir aussi
 

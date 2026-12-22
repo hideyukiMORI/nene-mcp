@@ -1,27 +1,27 @@
 # Quality strategy
 
-Field trials are one **quality instrument**. The goal is better product quality and assurance — not FT counts or green automation counters alone.
+Les essais sur le terrain sont l'un des **instruments de qualité**. L'objectif est d'améliorer la qualité et l'assurance du produit, et non d'aligner des FT ou des compteurs d'automatisation au vert.
 
 ## Instruments
 
 | Instrument | Output |
 | --- | --- |
-| Individual FT report | `docs/field-trials/YYYY-MM-field-trial-{N}.md` |
-| GitHub Issue | Actionable friction |
-| PHPUnit + CI | Regression safety net |
-| `tools/ft-runner.sh` | Repeatable smoke |
+| Rapport de FT individuel | `docs/field-trials/YYYY-MM-field-trial-{N}.md` |
+| GitHub Issue | Point de friction exploitable |
+| PHPUnit + CI | Filet de sécurité contre les régressions |
+| `tools/ft-runner.sh` | Test de fumée reproductible |
 
 ## FT complete means
 
-- Report merged
-- Friction table filled; security section when `N % 3 == 0`
-- Actionable Issues closed or deferred in `follow-ups.md`
-- Tests added when behavior must not regress
+- Rapport fusionné
+- Tableau des frictions rempli ; section sécurité lorsque `N % 3 == 0`
+- Issues exploitables closes ou reportées dans `follow-ups.md`
+- Tests ajoutés lorsqu'un comportement ne doit pas régresser
 
 ## Source of truth
 
-Full document: `docs/field-trials/quality-strategy.md` in the repository.
+Document complet : `docs/field-trials/quality-strategy.md` dans le dépôt.
 
 ## Contributing
 
-See `docs/CONTRIBUTING.md` and `docs/workflow.md` for Issue-driven workflow and Conventional Commits.
+Voir `docs/CONTRIBUTING.md` et `docs/workflow.md` pour le flux de travail piloté par les Issues et les Conventional Commits.
