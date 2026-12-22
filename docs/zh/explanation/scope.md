@@ -1,36 +1,36 @@
 # Scope & mission
 
-nene-mcp is a **standalone Composer MCP bridge** for the NeNe ecosystem and generic HTTP apps.
+nene-mcp 是面向 NeNe 生态系统和通用 HTTP 应用的**独立 Composer MCP 桥接器**。
 
 ## Mission
 
-Integrators add `composer require hideyukimori/nene-mcp`, configure MCP, and trust read/write HTTP proxy behavior **without reading source**.
+集成者只需运行 `composer require hideyukimori/nene-mcp` 并配置 MCP，**无需阅读源代码**，就能信赖其读写 HTTP 代理行为。
 
 ## In scope
 
-- stdio JSON-RPC MCP server (`initialize`, `tools/list`, `tools/call`)
-- NENE2-compatible committed `tools.json` catalogs
-- HTTP proxy to configured base URL + catalog paths
-- Built-in `nene_mcp_about` metadata tool
-- Fail-closed write tools, redirect SSRF mitigation, catalog validation
+- stdio JSON-RPC MCP 服务器（`initialize`、`tools/list`、`tools/call`）
+- 提交到仓库、与 NENE2 兼容的 `tools.json` 目录
+- 将请求代理到“配置的基础 URL + 目录中的路径”的 HTTP 代理
+- 内置的元数据工具 `nene_mcp_about`
+- 写入工具 fail-closed、缓解经由重定向的 SSRF、目录校验
 
 ## Out of scope
 
-- NeNe framework core changes (file Issues in NeNe repo)
-- Automatic OpenAPI → tools.json codegen (host responsibility)
-- Non-stdio MCP transports (HTTP/SSE server mode)
-- End-user UI or localization of MCP error strings
+- 对 NeNe 框架核心的修改（请在 NeNe 仓库提交 Issue）
+- 从 OpenAPI 自动生成 tools.json（由主机应用负责）
+- stdio 以外的 MCP 传输方式（HTTP/SSE 服务器模式）
+- 面向最终用户的 UI，或 MCP 错误消息的本地化
 
 ## Philosophy
 
-Inherited from [NeNe](https://github.com/hideyukiMORI/NeNe):
+沿袭自 [NeNe](https://github.com/hideyukiMORI/NeNe)：
 
-- Small, explicit, reviewable
-- OpenAPI / catalog as contract
-- Issue-driven changes, narrow PRs
-- MCP as **plugin-style** Composer package — not framework core
+- 小巧、明确、便于审查
+- 以 OpenAPI / 目录为契约
+- 由 Issue 驱动变更，PR 范围保持精简
+- MCP 是**插件式**的 Composer 包，而不是框架核心的一部分
 
 ## Related
 
-- [Architecture](/explanation/architecture)
-- [Ecosystem](/integrations/ecosystem)
+- [架构](/explanation/architecture)
+- [生态系统](/integrations/ecosystem)

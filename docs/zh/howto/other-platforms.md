@@ -1,25 +1,25 @@
 # Other platforms
 
-The same stdio MCP bridge works for **any HTTP API** when you provide a NENE2-compatible catalog.
+只要提供与 NENE2 兼容的目录，同一个 stdio MCP 桥接器就能用于**任何 HTTP API**。
 
 ## PHP frameworks
 
-| Stack | Approach |
+| 技术栈 | 做法 |
 | --- | --- |
-| Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`; point base URL at your app |
-| Vanilla PHP | Bridge repo or app `vendor/bin/nene-mcp` |
+| Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`；将基础 URL 指向你的应用 |
+| 原生 PHP | 从桥接仓库或应用自身运行 `vendor/bin/nene-mcp` |
 
 ## Other languages
 
-Run nene-mcp as a **sidecar PHP process** next to Node, Python, or Go APIs:
+将 nene-mcp 作为 **sidecar PHP 进程**，与 Node、Python 或 Go API 一同运行：
 
-1. API exposes OpenAPI-documented REST
-2. Generate or hand-write `tools.json` from OpenAPI
-3. MCP host spawns `php /path/to/vendor/bin/nene-mcp`
+1. API 公开带有 OpenAPI 文档的 REST 端点
+2. 根据 OpenAPI 生成或手写 `tools.json`
+3. MCP 主机启动 `php /path/to/vendor/bin/nene-mcp`
 
 ## Pattern B — vanilla bridge repo
 
-Field Trial 7 validated a framework-free clone:
+现场试验 7 在不使用框架的环境中验证了这一模式：
 
 ```text
 my-api-bridge/
@@ -28,14 +28,14 @@ my-api-bridge/
 └── .cursor/mcp.json       # spawns vendor/bin/nene-mcp
 ```
 
-Your API stays in any language; only the MCP process requires PHP 8.2+.
+你的 API 可以使用任何语言；只有 MCP 进程需要 PHP 8.2+。
 
 ## Non-goals
 
-- nene-mcp does not embed Laravel/Symfony adapters
-- nene-mcp does not generate catalogs from OpenAPI automatically (use NENE2/NeNe tooling or hand-maintain JSON)
+- nene-mcp 不内置 Laravel/Symfony 适配器
+- nene-mcp 不会从 OpenAPI 自动生成目录（请使用 NENE2/NeNe 的工具，或手动维护 JSON）
 
 ## Related
 
-- [Integrate with NeNe](/howto/integrate-nene)
-- [Tool catalog format](/reference/catalog-format)
+- [集成 NeNe](/howto/integrate-nene)
+- [工具目录格式](/reference/catalog-format)

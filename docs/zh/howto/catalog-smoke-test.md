@@ -1,6 +1,6 @@
 # 目录 smoke 测试
 
-在暴露写入工具前验证 MCP 连接。
+在暴露写入工具前验证 MCP 的连接配置。
 
 ## 1. 仅 about
 
@@ -24,7 +24,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getHealt
 
 ## 2b. 工具数量（部分目录）
 
-执行 `tools/list` 后，确认团队预期的**每一个**业务工具都已列出，而不只是 health。如果列表中缺少库存或写入工具，代理就无法调用它们 — 请在宣布“MCP 已上线”之前修正 `tools.json` 并重新部署 MCP 配置。见 [Bearer 原生 bridge](/zh/howto/bearer-native-bridge-example)。
+执行 `tools/list` 后，确认团队预期的**每一个**业务工具都已列出，而不只是 health。如果列表中缺少库存或写入工具，AI 代理就无法调用它们 — 请在宣布“MCP 已上线”之前修正 `tools.json` 并重新部署 MCP 配置。见 [原生 Bearer 桥接示例](/zh/howto/bearer-native-bridge-example)。
 
 ## 3. 自动化
 
@@ -37,8 +37,8 @@ tools/ft-runner.sh write-failclosed /tmp/ft-write
 
 | 症状 | 原因 |
 | --- | --- |
-| 启动时 `tools/list` 报错 | 目录路径无效或缺失 |
-| 连接被拒绝 | 应用未运行或 URL 错误 |
-| 重复名称 | 两个工具同名 |
+| 启动时 `tools/list` 报错 | 目录路径无效或目录文件缺失 |
+| 连接被拒绝 | 应用未运行或基础 URL 错误 |
+| 名称重复错误 | 两个工具同名 |
 | 读取工具返回 HTTP 401 | GET 受 Bearer 保护 — 设置 `NENE_MCP_BEARER_TOKEN` |
-| 工具缺失 | 部分目录 — §2b |
+| AI 代理报告“工具缺失” | 部署的目录不完整 — 执行工具数量检查（§2b） |

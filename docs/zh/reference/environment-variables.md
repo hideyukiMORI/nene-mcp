@@ -1,25 +1,25 @@
 # Environment variables
 
-| Variable | Required | Description |
+| 变量 | 是否必需 | 说明 |
 | --- | --- | --- |
-| `NENE_MCP_API_BASE_URL` | Yes | REST base URL (e.g. `http://localhost:8080`) |
-| `NENE_MCP_TOOLS_JSON` | No | Absolute path to tool catalog JSON |
-| `NENE_MCP_BEARER_TOKEN` | For write tools | Bearer token for protected endpoints |
+| `NENE_MCP_API_BASE_URL` | 是 | REST 基础 URL（例如 `http://localhost:8080`） |
+| `NENE_MCP_TOOLS_JSON` | 否 | 工具目录 JSON 的绝对路径 |
+| `NENE_MCP_BEARER_TOKEN` | 使用写入工具时必需 | 用于受保护端点的 Bearer 令牌 |
 
 ## NENE2 aliases
 
-Accepted for compatibility:
+为保持兼容，也接受以下别名：
 
-| nene-mcp | Alias |
+| nene-mcp | 别名 |
 | --- | --- |
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
 ## Behavior notes
 
-- Omitting `NENE_MCP_TOOLS_JSON` → only `nene_mcp_about` is listed
-- Invalid catalog path → `tools/list` fails with JSON-RPC error
-- Bearer is never echoed in tool responses or logs on stdout
+- 省略 `NENE_MCP_TOOLS_JSON` → 只列出 `nene_mcp_about`
+- 目录路径无效 → `tools/list` 失败并返回 JSON-RPC 错误
+- Bearer 令牌绝不会出现在工具响应或日志中
 
 ## Example (Cursor)
 
