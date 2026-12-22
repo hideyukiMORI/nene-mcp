@@ -48,7 +48,7 @@ Use `{param}` in `path`; provide values in `tools/call` arguments. nene-mcp URL-
 
 ## Query parameters (GET)
 
-For `GET` tools, arguments **not consumed** as `{path}` tokens are appended as a **query string** (`http_build_query`).
+For `GET` tools, arguments **not consumed** as `{param}` tokens are appended as a **query string** (`http_build_query`).
 
 Example catalog entry:
 

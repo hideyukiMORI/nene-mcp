@@ -22,9 +22,18 @@ composer require hideyukimori/nene-mcp:^0.1
 
 请查看 [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) 或 [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) 以获取最新 tag。如果文档中出现的版本比 Packagist 上的更新，在 Packagist 同步之前，请使用最新的**已发布** tag。
 
+## 克隆开发环境
+
+```bash
+git clone https://github.com/hideyukiMORI/nene-mcp.git
+cd nene-mcp
+composer install
+composer test
+```
+
 ## Day 0 — 仅 about
 
-省略 `NENE_MCP_TOOLS_JSON` 时仅暴露 `nene_mcp_about`：
+在 `tools.json` 就绪之前，请省略 `NENE_MCP_TOOLS_JSON`。MCP 服务器启动后仅提供内置的只读工具 `nene_mcp_about`：
 
 ```bash
 export NENE_MCP_API_BASE_URL=http://localhost:8080
@@ -35,3 +44,4 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n' | php vend
 
 - [Cursor 配置](/zh/tutorial/cursor-setup)
 - [集成 NeNe](/zh/howto/integrate-nene)
+- [环境变量](/zh/reference/environment-variables)

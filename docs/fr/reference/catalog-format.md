@@ -34,20 +34,57 @@ Format du catalogue commité dans le dépôt, compatible avec le `docs/mcp/tools
 | Champ | Règle |
 | --- | --- |
 | `name` | Unique dans tout le catalogue (imposé à partir de la v0.1.3) |
-| `safety` | `read` ou `write` uniquement (contrôlé au chargement du catalogue ; la valeur « write » exige un jeton Bearer dans l'env avant toute requête HTTP) |
+| `safety` | **`read` ou `write` uniquement** (contrôlé au chargement du catalogue ; `write` exige un jeton Bearer dans l'env **avant toute requête HTTP**) |
 | `source.type` | Doit valoir `openapi` dans les catalogues JSON |
 | `source.path` | Chemin relatif de préférence ; ajouté à l'URL de base |
+| `source.operationId` | Doit correspondre à l'`operationId` OpenAPI pour la traçabilité |
 | `inputSchema` | Objet JSON Schema destiné aux clients MCP |
 
 ## Path parameters
 
 Utilisez `{param}` dans `path` ; fournissez les valeurs dans les arguments de `tools/call`. nene-mcp encode chaque valeur pour l'URL.
 
-**NeNe :** pour les chemins comme `/todo/item/id_{id}`, copiez le chemin OpenAPI tel quel ; ne le remplacez pas par `/todo/item/{id}`. Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
+**Convention NeNe :** pour les chemins comme `/todo/item/id_{id}`, copiez le chemin OpenAPI tel quel ; ne le remplacez pas par `/todo/item/{id}`. Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Paramètres de requête (GET)
 
-Pour les outils **GET**, les arguments non utilisés dans `{path}` deviennent une **chaîne de requête** (`?sku=…`). Voir [Tool catalog JSON (en)](/reference/catalog-format).
+Pour les outils `GET`, les arguments **non consommés** par des jetons `{path}` sont ajoutés sous forme de **chaîne de requête** (`http_build_query`).
+
+Exemple d'entrée de catalogue :
+
+```json
+{
+  "name": "searchInventory",
+  "safety": "read",
+  "source": {
+    "type": "openapi",
+    "operationId": "searchItems",
+    "method": "GET",
+    "path": "/api/inventory/items"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": { "sku": { "type": "string" } },
+    "additionalProperties": false
+  }
+}
+```
+
+`tools/call` avec `{ "sku": "WIDGET-1" }` → `GET /api/inventory/items?sku=WIDGET-1`.
+
+Pour les outils POST, PUT et PATCH, les arguments restants deviennent le corps JSON (et non la chaîne de requête).
+
+## Safety et méthode HTTP
+
+`safety` pilote le **contrôle fail-closed de nene-mcp** ; il est distinct de la sécurité OpenAPI.
+
+| `source.method` | Authentification OpenAPI | `safety` recommandé |
+| --- | --- | --- |
+| GET | publique | `read` |
+| GET | Bearer requis | `read` + définir `NENE_MCP_BEARER_TOKEN` dans l'env MCP |
+| POST / PUT / PATCH / DELETE | Bearer requis | **`write`** (fail-closed sans Bearer dans l'env) |
+
+Ne marquez **pas** `"safety": "read"` un **POST** protégé par Bearer en comptant sur le fail-closed : si aucun jeton n'est défini, nene-mcp enverra la requête sans Bearer et l'API renverra 401. Voir [Outils d'écriture & Bearer — libellé safety vs méthode HTTP](/fr/howto/write-tools-bearer#libelle-safety-vs-methode-http).
 
 ## Validation errors
 
@@ -55,4 +92,4 @@ Un JSON invalide, des noms en double ou des champs obligatoires manquants font �
 
 ## Sample
 
-Exemple complet : [Exemple catalogue health NeNe](/fr/howto/health-catalog-example).
+Exemple health NeNe complet : [Exemple catalogue health NeNe](/fr/howto/health-catalog-example).

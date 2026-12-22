@@ -2,6 +2,8 @@
 
 nene-mcp 假定自己被用作连接到受信任的基础 URL 的**本地开发 MCP 桥接器**。威胁模型主要关注配置错误和目录编写错误。
 
+关于**商业采用的边界**（开发者工具与生产网关的区别），参见[商业使用与生产环境适用范围](/zh/explanation/commercial-use-and-scope)。
+
 ## Defaults
 
 | 控制项 | 行为 |
@@ -9,7 +11,9 @@ nene-mcp 假定自己被用作连接到受信任的基础 URL 的**本地开发 
 | 写入工具 | 未设置 `NENE_MCP_BEARER_TOKEN` 时 fail-closed |
 | HTTP 重定向 | 禁用（`follow_location = 0`）— 防止经由重定向对内部主机发起 SSRF |
 | 重复的工具名称 | 在加载目录时拒绝（v0.1.3+） |
+| 无效的 `safety` 值 | 在加载目录时拒绝 — 必须为 `read` 或 `write`（v0.1.7+） |
 | 密钥 | Bearer 令牌只放在 env 中；绝不出现在目录或 `nene_mcp_about` 中 |
+| stderr HTTP 日志 | 需主动启用（`NENE_MCP_LOG=stderr`）；仅记录方法、路径、状态码和耗时 — 不含 Bearer 令牌或请求/响应正文 |
 | JSON-RPC 错误 | 消息不泄露敏感信息；stdout 中不输出堆栈跟踪 |
 
 ## SSRF considerations
@@ -23,6 +27,8 @@ nene-mcp 假定自己被用作连接到受信任的基础 URL 的**本地开发 
 - 不要将 Bearer 令牌放入 git 或目录 JSON
 - 进行接近生产环境的试验时，固定本包的版本
 - 共享 MCP 配置之前，先审查 `safety: write` 条目
+- `nene_mcp_about` 可能包含 `catalogPath`（`tools.json` 的文件系统路径），供运维人员调试 — 它不是密钥，但如果介意路径泄露，请不要在共享的 MCP 配置中写入目录路径
+- 让 `safety` 与 HTTP 方法及 OpenAPI 认证保持一致 — 不要将受 Bearer 保护的 POST 标为 `read`（[写入工具与 Bearer](/howto/write-tools-bearer#safety-label-vs-http-method)）
 
 ## Reporting
 

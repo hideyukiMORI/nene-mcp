@@ -41,6 +41,12 @@ HTTP-basierte Tools geben strukturierten Inhalt zurück:
 
 Bei HTTP-Fehlern wird `isError: true` gesetzt; der strukturierte Inhalt wird trotzdem zurückgegeben.
 
+## Transport- und Verbindungsfehler
+
+Kann die TCP-/HTTP-Schicht eine Anfrage nicht abschließen (Verbindung abgelehnt, DNS-Fehler, Timeout), gibt `tools/call` einen JSON-RPC-**Fehler** (typischerweise `-32603`) mit einer kurzen Meldung zurück – kein `result`-Objekt mit `statusCode`. Das unterscheidet sich von HTTP-4xx/5xx-Antworten eines erreichbaren Hosts, die weiterhin strukturierten Inhalt mit `isError: true` liefern.
+
+Prüfen Sie `NENE_MCP_API_BASE_URL` mit dem [Katalog-Smoke-Test](/howto/catalog-smoke-test), bevor Sie Schreib-Tools aktivieren.
+
 ## Protocol version
 
 `initialize` meldet `protocolVersion: 2024-11-05`.

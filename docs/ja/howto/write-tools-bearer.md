@@ -38,7 +38,7 @@ nene-mcp は、Bearer トークンの環境変数が設定されていれば、H
 
 **Bearer 必須 GET:** read でも API が **401** を返すなら `NENE_MCP_BEARER_TOKEN` を設定してください。トークンがなくても nene-mcp は呼び出しをブロックしませんが、ホスト API 側の認証は適用されます。詳しくは [Bearer ネイティブ bridge 例](/ja/howto/bearer-native-bridge-example) を参照してください。
 
-## safety ラベルと HTTP メソッド
+## safety ラベルと HTTP メソッド {#safety-label-vs-http-method}
 
 fail-closed になるのは、カタログの **`safety` が `read` でないとき** だけです。認証の要否を OpenAPI から推論することはなく、ラベルは運用者が決めます。
 

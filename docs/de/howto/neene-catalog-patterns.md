@@ -1,6 +1,6 @@
 # NeNe catalog patterns
 
-NeNe-spezifische Konventionen für die Abbildung von `docs/api/openapi.yaml` auf `docs/mcp/tools.json`. nene-mcp enthält keinen NeNe-Code – diese Muster stammen aus der NeNe-Beispiel-REST-API.
+Diese Seite beschreibt NeNe-spezifische Konventionen für die Abbildung von `docs/api/openapi.yaml` auf `docs/mcp/tools.json`. nene-mcp enthält keinen NeNe-Code – diese Muster stammen aus der NeNe-Beispiel-REST-API.
 
 ## Path parameters (`id_{param}`)
 
@@ -46,7 +46,7 @@ Siehe auch [Tool-Katalog-JSON – Pfadparameter](/reference/catalog-format).
 
 **Symptom bei Abweichung:** HTTP **404** bei Health- oder Fach-Tools mit `isError: true` – prüfen Sie `URI_ROOT` von NeNe und das Pfadpräfix des Reverse Proxys (siehe [Deployment-Dokumentation von NeNe](https://github.com/hideyukiMORI/NeNe)).
 
-Setzen Sie das Präfix **nicht** nur in die Katalogpfade, während die Basis-URL auf das Host-Root zeigt (oder umgekehrt), sofern das nicht dem tatsächlichen Routing von NeNe entspricht.
+Setzen Sie das Präfix **nicht** nur in die Katalogpfade, während die Basis-URL auf das Host-Root zeigt, sofern das nicht dem tatsächlichen Routing von NeNe entspricht.
 
 ## Session cookie auth (sample TODO module)
 
@@ -69,7 +69,28 @@ Dies ist eine Einschränkung des **Authentifizierungsmodells des Hosts**, kein F
 
 ## CSRF on NeNe writes (`X-CSRF-Token`)
 
-Die **POST/PUT/DELETE**-Routen von NeNe TODO verlangen den Header **`X-CSRF-Token`** mit dem beim Login erhaltenen Token sowie das Session-Cookie. nene-mcp sendet keine CSRF-Header. Zur optionalen Bearer-Authentifizierung für Agenten siehe [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380).
+Die **POST/PUT/DELETE**-Routen von NeNe TODO deklarieren in OpenAPI die Security-Anforderung **`csrfToken`**. Nach dem Login gibt die API `Data.csrfToken` zurück und erwartet bei verändernden Anfragen zusammen mit dem Session-Cookie diesen Header:
+
+```http
+X-CSRF-Token: <token from login>
+```
+
+**Beobachtet (FT215):** `POST /todo/index` mit Session-Cookie, aber **ohne** `X-CSRF-Token` → `CSRF-TOKEN-INVALID`. Mit dem Header ist die Anfrage erfolgreich.
+
+nene-mcp verhält sich derzeit so:
+
+- Sendet **nur** `Authorization: Bearer …` (optional) und `Content-Type` – **keine** Unterstützung für den Header `X-CSRF-Token`
+- Überträgt Felder der Login-Antwort **nicht** in HTTP-Header der Folgeanfragen
+- Das Katalog-JSON hat kein Feld für Header einzelner Anfragen
+
+Selbst wenn Session-Cookies gespeichert würden, **würden NeNe-Schreib-Tools über MCP also weiterhin an der CSRF-Prüfung scheitern**, sofern nicht der Host reine Bearer-Schreibzugriffe ergänzt oder nene-mcp eine Header-/Cookie-Weitergabe erhält (außerhalb des Umfangs, sofern nicht ein ADR sie einführt).
+
+| Schritt | NeNe-Browser-App | nene-mcp |
+| --- | --- | --- |
+| Login | Setzt Cookie + speichert CSRF-Token | `sessionLogin` liefert möglicherweise `csrfToken`, aber nur im Body der Tool-Antwort |
+| Todo erstellen | Cookie + `X-CSRF-Token` | Kein Cookie-Speicher, kein CSRF-Header → **schlägt fehl** |
+
+Zur optionalen Bearer-Authentifizierung für Agenten siehe [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380).
 
 ## Write tools and login bootstrap
 

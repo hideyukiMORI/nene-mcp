@@ -41,6 +41,12 @@ nene-mcp 通过 stdio 上以换行符分隔的 JSON-RPC，实现了 MCP 的一�
 
 发生 HTTP 错误时，会设置 `isError: true`，但仍返回结构化内容。
 
+## 传输与连接失败
+
+当 TCP/HTTP 层无法完成请求（连接被拒绝、DNS 解析失败、超时）时，`tools/call` 会返回带有简短消息的 JSON-RPC **错误**（通常为 `-32603`），而不是包含 `statusCode` 的 `result` 对象。这与可访问的主机返回 HTTP 4xx/5xx 响应的情况不同，后者仍会返回带有 `isError: true` 的结构化内容。
+
+启用写入工具之前，请通过[目录 smoke 测试](/zh/howto/catalog-smoke-test)验证 `NENE_MCP_API_BASE_URL`。
+
 ## Protocol version
 
 `initialize` 返回 `protocolVersion: 2024-11-05`。
