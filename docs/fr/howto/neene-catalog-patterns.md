@@ -1,10 +1,10 @@
 # Motifs catalogue NeNe
 
-Conventions NeNe lors de la mise en correspondance `docs/api/openapi.yaml` → `docs/mcp/tools.json`. nene-mcp ne contient **aucun code NeNe** ; ces motifs proviennent de l’API REST d’exemple de NeNe.
+Cette page décrit les conventions propres à NeNe pour faire correspondre `docs/api/openapi.yaml` à `docs/mcp/tools.json`. nene-mcp ne contient **aucun code NeNe** ; ces modèles proviennent de l’API REST d’exemple de NeNe.
 
 ## Paramètres de chemin (`id_{param}`)
 
-NeNe utilise souvent des segments **clé-valeur**, pas seulement `{param}` OpenAPI.
+NeNe utilise souvent des segments **clé-valeur**, et non de simples segments OpenAPI `{param}`.
 
 | Chemin OpenAPI | `path` catalogue | Arguments `tools/call` |
 | --- | --- | --- |
@@ -14,35 +14,35 @@ NeNe utilise souvent des segments **clé-valeur**, pas seulement `{param}` OpenA
 
 ## URL de base et `URI_ROOT`
 
-`NENE_MCP_API_BASE_URL` = origine + préfixe de déploiement. Les `path` du catalogue s’y ajoutent.
+`NENE_MCP_API_BASE_URL` = origine + préfixe de déploiement éventuel. Les `path` du catalogue s’y ajoutent.
 
 | Déploiement | `NENE_MCP_API_BASE_URL` | Chemin catalogue |
 | --- | --- | --- |
 | Racine | `http://localhost:8080` | `/health/index` |
 | `URI_ROOT=/mybiz/` | `http://localhost:8080/mybiz` | `/health/index` |
 
-Symptôme d'une incohérence : **404** sur health ou TODO — vérifier `URI_ROOT` NeNe.
+Symptôme d'une incohérence : **404** sur health ou TODO — vérifiez l'`URI_ROOT` de NeNe et le préfixe de chemin du reverse proxy.
 
 ## Auth session cookie (module TODO)
 
-OpenAPI NeNe : **`sessionCookie`** sur `/todo/*`, pas Bearer.
+Le document OpenAPI de NeNe déclare **`sessionCookie`** sur `/todo/*` et sur les appels qui suivent le login, et non Bearer.
 
 nene-mcp :
 
 - Envoie **`Authorization: Bearer …`** si `NENE_MCP_BEARER_TOKEN` est défini
 - **Ne conserve pas** les cookies entre appels MCP
 
-Flux **login → listTodos → createTodo** : **impossible** de bout en bout sur l’application d’exemple NeNe standard sans adapter l’authentification côté hôte.
+Un flux **login → listTodos → createTodo** ne fonctionne **pas** de bout en bout sur l’application d’exemple NeNe standard, à moins d’adapter l’authentification côté hôte.
 
 ## CSRF (`X-CSRF-Token`)
 
-Les écritures TODO exigent l’en-tête **`X-CSRF-Token`** (token du login) en plus du cookie. nene-mcp **n’envoie pas** cet en-tête — échec même si les cookies étaient persistés. Voir [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380).
+Les écritures TODO exigent l’en-tête **`X-CSRF-Token`** (jeton renvoyé par le login) en plus du cookie. nene-mcp **n’envoie pas** cet en-tête : les écritures échoueraient donc même si les cookies étaient conservés. Voir [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) au sujet d’une authentification Bearer facultative destinée aux agents.
 
 ## Outils d’écriture et bootstrap login
 
-`safety: write` exige Bearer en env (fail-closed). Pour un login HTTP public, un **Bearer factice** permet de satisfaire le contrôle fail-closed.
+`safety: write` exige un jeton Bearer dans l'env (fail-closed). Si la route de login est publique et ignore les jetons Bearer, un **Bearer factice** permet de satisfaire le contrôle fail-closed.
 
-Les identifiants dans les arguments MCP apparaissent dans les **transcriptions de l'agent** — comptes dev uniquement.
+Les identifiants dans les arguments MCP apparaissent dans les **transcriptions de l'agent** et les journaux de l'hôte : utilisez uniquement des comptes de développement et ne commitez jamais de secrets.
 
 ## Voir aussi
 

@@ -1,9 +1,9 @@
 # Environment variables
 
-| Variable | Required | Description |
+| Variable | Obligatoire | Description |
 | --- | --- | --- |
-| `NENE_MCP_API_BASE_URL` | Yes | URL de base REST (par ex. `http://localhost:8080`) |
-| `NENE_MCP_TOOLS_JSON` | No | Chemin absolu vers le JSON du catalogue d'outils |
+| `NENE_MCP_API_BASE_URL` | Oui | URL de base REST (par ex. `http://localhost:8080`) |
+| `NENE_MCP_TOOLS_JSON` | Non | Chemin absolu vers le JSON du catalogue d'outils |
 | `NENE_MCP_BEARER_TOKEN` | Pour les outils d'écriture | Jeton Bearer pour les endpoints protégés |
 
 ## NENE2 aliases
@@ -19,7 +19,7 @@ Acceptés par souci de compatibilité :
 
 - Sans `NENE_MCP_TOOLS_JSON` → seul `nene_mcp_about` est listé
 - Chemin de catalogue invalide → `tools/list` échoue avec une erreur JSON-RPC
-- Le Bearer n'est jamais renvoyé dans les réponses des outils ni dans les journaux sur stdout
+- Le jeton Bearer n'apparaît jamais dans les réponses des outils ni dans les journaux
 
 ## Example (Cursor)
 

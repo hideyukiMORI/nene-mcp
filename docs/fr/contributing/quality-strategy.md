@@ -1,21 +1,21 @@
 # Quality strategy
 
-Les essais sur le terrain sont l'un des **instruments de qualité**. L'objectif est d'améliorer la qualité et l'assurance du produit, et non d'aligner des FT ou des compteurs d'automatisation au vert.
+Les essais sur le terrain sont l'un des **instruments de qualité**. L'objectif est d'améliorer la qualité du produit et l'assurance qualité, et pas seulement d'accumuler les FT ou d'avoir une automatisation au vert.
 
 ## Instruments
 
-| Instrument | Output |
+| Instrument | Résultat |
 | --- | --- |
 | Rapport de FT individuel | `docs/field-trials/YYYY-MM-field-trial-{N}.md` |
-| GitHub Issue | Point de friction exploitable |
+| GitHub Issue | Point de friction à traiter |
 | PHPUnit + CI | Filet de sécurité contre les régressions |
 | `tools/ft-runner.sh` | Test de fumée reproductible |
 
 ## FT complete means
 
 - Rapport fusionné
-- Tableau des frictions rempli ; section sécurité lorsque `N % 3 == 0`
-- Issues exploitables closes ou reportées dans `follow-ups.md`
+- Tableau des frictions rempli ; section sécurité incluse lorsque `N % 3 == 0` (N étant le numéro du FT)
+- Issues à traiter closes ou reportées dans le fichier privé `follow-ups.md`
 - Tests ajoutés lorsqu'un comportement ne doit pas régresser
 
 ## Source of truth
@@ -24,4 +24,4 @@ Document complet : `docs/field-trials/quality-strategy.md` dans le dépôt.
 
 ## Contributing
 
-Voir `docs/CONTRIBUTING.md` et `docs/workflow.md` pour le flux de travail piloté par les Issues et les Conventional Commits.
+Voir `docs/CONTRIBUTING.md` et `docs/workflow.md` pour le flux de travail piloté par les Issues et pour les Conventional Commits.

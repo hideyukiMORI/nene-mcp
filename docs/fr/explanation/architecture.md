@@ -15,20 +15,20 @@
 
 ## Components
 
-| Piece | Role |
+| Élément | Rôle |
 | --- | --- |
 | `StdioMcpServer` | Boucle JSON-RPC : initialize, tools/list, tools/call |
 | `MergedCatalog` | Outils intégrés + catalogue JSON facultatif |
 | `JsonToolCatalog` | Charge et valide `tools.json` |
-| `NativeMcpHttpClient` | HTTP vers l'URL de base ; Bearer lu dans l'env ; redirections non suivies |
+| `NativeMcpHttpClient` | Envoie les requêtes HTTP vers l'URL de base ; lit le jeton Bearer dans l'env ; ne suit pas les redirections |
 
 ## Tool execution flow
 
 1. L'hôte MCP envoie `tools/call` avec le nom de l'outil et les arguments
 2. Le serveur résout l'outil à partir du catalogue
-3. Les outils d'**écriture** vérifient `hasAuthentication()` et échouent sans Bearer
-4. La méthode et le chemin HTTP viennent de `source` dans le catalogue ; les paramètres de chemin sont interpolés
-5. La réponse est encapsulée en contenu structuré MCP (`statusCode`, `body`, …)
+3. Pour les outils d'**écriture**, le serveur vérifie `hasAuthentication()` et fait échouer l'appel en l'absence de jeton Bearer
+4. Le serveur lit la méthode et le chemin HTTP dans `source` du catalogue, interpole les paramètres de chemin et envoie la requête
+5. Le serveur encapsule la réponse dans un contenu structuré MCP (`statusCode`, `body`, …)
 
 ## Configuration
 

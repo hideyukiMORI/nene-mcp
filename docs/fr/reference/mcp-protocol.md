@@ -4,18 +4,18 @@ nene-mcp implémente un **sous-ensemble** de MCP via JSON-RPC délimité par des
 
 ## Supported methods
 
-| Method | Description |
+| Méthode | Description |
 | --- | --- |
 | `initialize` | Renvoie les informations et les capacités du serveur |
-| `tools/list` | Outils intégrés + outils du catalogue |
+| `tools/list` | Répertorie les outils intégrés et ceux du catalogue |
 | `tools/call` | Exécute un outil (intégré ou adossé à HTTP) |
-| `notifications/initialized` | Prise en compte sans réponse |
+| `notifications/initialized` | Acceptée ; aucune réponse n'est envoyée |
 
 Les méthodes non prises en charge renvoient l'erreur JSON-RPC `-32601`.
 
 ## Built-in tool
 
-| Name | Safety | Description |
+| Nom | Safety | Description |
 | --- | --- | --- |
 | `nene_mcp_about` | read | Version du paquet, version de PHP, chemins résolus (aucun secret) |
 
@@ -39,7 +39,7 @@ Les outils adossés à HTTP renvoient un contenu structuré :
 }
 ```
 
-Les erreurs HTTP définissent `isError: true` tout en renvoyant un contenu structuré.
+En cas d'erreur HTTP, le résultat contient `isError: true` ainsi que le contenu structuré.
 
 ## Protocol version
 
