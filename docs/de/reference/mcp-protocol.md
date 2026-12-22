@@ -1,21 +1,21 @@
 # MCP protocol surface
 
-nene-mcp implementiert eine **Teilmenge** von MCP über zeilenweise getrenntes JSON-RPC auf stdio.
+nene-mcp implementiert eine **Teilmenge** von MCP über JSON-RPC mit Zeilenumbruch als Trennzeichen auf stdio.
 
 ## Supported methods
 
-| Method | Description |
+| Methode | Beschreibung |
 | --- | --- |
 | `initialize` | Gibt Serverinformationen und Capabilities zurück |
-| `tools/list` | Eingebaute Tools + Katalog-Tools |
-| `tools/call` | Tool ausführen (eingebaut oder HTTP-basiert) |
-| `notifications/initialized` | Wird ohne Antwort zur Kenntnis genommen |
+| `tools/list` | Listet eingebaute Tools und Katalog-Tools auf |
+| `tools/call` | Führt ein Tool aus (eingebaut oder HTTP-basiert) |
+| `notifications/initialized` | Wird akzeptiert; es wird keine Antwort gesendet |
 
 Nicht unterstützte Methoden liefern den JSON-RPC-Fehler `-32601`.
 
 ## Built-in tool
 
-| Name | Safety | Description |
+| Name | Safety | Beschreibung |
 | --- | --- | --- |
 | `nene_mcp_about` | read | Paketversion, PHP-Version, aufgelöste Pfade (keine Secrets) |
 
@@ -25,7 +25,7 @@ Jedes Tool enthält:
 
 - `name`, `title`, `description`
 - `inputSchema` (JSON Schema)
-- `annotations.readOnlyHint` — `true`, wenn `safety: read`
+- `annotations.readOnlyHint` – `true`, wenn `safety: read`
 
 ## tools/call result
 

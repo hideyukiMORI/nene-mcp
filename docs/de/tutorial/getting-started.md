@@ -1,6 +1,6 @@
 # Erste Schritte
 
-nene-mcp ergänzt jede HTTP-API über einen NENE2-kompatiblen Tool-Katalog um **stdio MCP**.
+nene-mcp ergänzt jede HTTP-API über einen NENE2-kompatiblen Tool-Katalog um **stdio-MCP**-Unterstützung.
 
 ## Voraussetzungen
 
@@ -12,11 +12,11 @@ nene-mcp ergänzt jede HTTP-API über einen NENE2-kompatiblen Tool-Katalog um **
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-Aktuellen Tag auf [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) prüfen. Wenn die Docs eine neuere Version nennen als Packagist, den **veröffentlichten** Tag verwenden.
+Prüfen Sie auf [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp), welches Versions-Tag aktuell ist. Nennt die Dokumentation eine neuere Version als Packagist, verwenden Sie das neueste **veröffentlichte** Versions-Tag, bis Packagist synchronisiert ist.
 
 ## Day 0
 
-Ohne `NENE_MCP_TOOLS_JSON` steht nur `nene_mcp_about` zur Verfügung.
+Solange `tools.json` noch nicht existiert, lassen Sie `NENE_MCP_TOOLS_JSON` weg. Der MCP-Server startet dann nur mit dem eingebauten schreibgeschützten Tool `nene_mcp_about`.
 
 ## Weiter
 

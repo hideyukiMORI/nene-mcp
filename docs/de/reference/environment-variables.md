@@ -1,9 +1,9 @@
 # Environment variables
 
-| Variable | Required | Description |
+| Variable | Erforderlich | Beschreibung |
 | --- | --- | --- |
-| `NENE_MCP_API_BASE_URL` | Yes | REST-Basis-URL (z. B. `http://localhost:8080`) |
-| `NENE_MCP_TOOLS_JSON` | No | Absoluter Pfad zum JSON des Tool-Katalogs |
+| `NENE_MCP_API_BASE_URL` | Ja | REST-Basis-URL (z. B. `http://localhost:8080`) |
+| `NENE_MCP_TOOLS_JSON` | Nein | Absoluter Pfad zur JSON-Datei des Tool-Katalogs |
 | `NENE_MCP_BEARER_TOKEN` | Für Schreib-Tools | Bearer-Token für geschützte Endpunkte |
 
 ## NENE2 aliases
@@ -19,7 +19,7 @@ Aus Kompatibilitätsgründen akzeptiert:
 
 - Ohne `NENE_MCP_TOOLS_JSON` → nur `nene_mcp_about` wird aufgelistet
 - Ungültiger Katalogpfad → `tools/list` schlägt mit einem JSON-RPC-Fehler fehl
-- Das Bearer-Token erscheint nie in Tool-Antworten oder in Logs auf stdout
+- Das Bearer-Token erscheint nie in Tool-Antworten oder in Logs
 
 ## Example (Cursor)
 

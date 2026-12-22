@@ -4,10 +4,10 @@ Dieselbe stdio-MCP-Bridge funktioniert mit **jeder HTTP-API**, sofern Sie einen 
 
 ## PHP frameworks
 
-| Stack | Approach |
+| Stack | Vorgehen |
 | --- | --- |
 | Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`; Basis-URL auf Ihre Anwendung richten |
-| Vanilla PHP | Bridge-Repository oder `vendor/bin/nene-mcp` der Anwendung |
+| Reines PHP | `vendor/bin/nene-mcp` aus einem Bridge-Repository oder direkt aus der Anwendung ausführen |
 
 ## Other languages
 
@@ -19,7 +19,7 @@ Betreiben Sie nene-mcp als **PHP-Sidecar-Prozess** neben APIs in Node, Python od
 
 ## Pattern B — vanilla bridge repo
 
-Field Trial 7 hat einen frameworkfreien Klon validiert:
+Feldversuch 7 hat dieses Muster (ein separates Bridge-Verzeichnis) in einer Umgebung ohne Framework validiert:
 
 ```text
 my-api-bridge/
@@ -28,7 +28,7 @@ my-api-bridge/
 └── .cursor/mcp.json       # spawns vendor/bin/nene-mcp
 ```
 
-Ihre API kann in jeder Sprache bleiben; nur der MCP-Prozess benötigt PHP 8.2+.
+Ihre API kann in einer beliebigen Sprache geschrieben sein; nur der MCP-Prozess benötigt PHP 8.2+.
 
 ## Non-goals
 
@@ -37,5 +37,5 @@ Ihre API kann in jeder Sprache bleiben; nur der MCP-Prozess benötigt PHP 8.2+.
 
 ## Related
 
-- [Integrate with NeNe](/howto/integrate-nene)
-- [Tool catalog format](/reference/catalog-format)
+- [NeNe integrieren](/howto/integrate-nene)
+- [Format des Tool-Katalogs](/reference/catalog-format)

@@ -19,18 +19,18 @@ Integratoren führen `composer require hideyukimori/nene-mcp` aus, konfigurieren
 - Änderungen am Kern des NeNe-Frameworks (Issues im NeNe-Repository anlegen)
 - Automatische Codegenerierung OpenAPI → tools.json (Aufgabe des Hosts)
 - MCP-Transporte außer stdio (HTTP/SSE-Servermodus)
-- Endbenutzer-Oberfläche oder Lokalisierung von MCP-Fehlermeldungen
+- Endnutzer-Oberfläche oder Lokalisierung von MCP-Fehlermeldungen
 
 ## Philosophy
 
 Übernommen von [NeNe](https://github.com/hideyukiMORI/NeNe):
 
-- Klein, explizit, reviewbar
+- Klein, explizit, leicht zu überprüfen
 - OpenAPI bzw. Katalog als Vertrag
 - Issue-gesteuerte Änderungen, eng gefasste PRs
 - MCP als Composer-Paket im **Plugin-Stil** – nicht als Teil des Framework-Kerns
 
 ## Related
 
-- [Architecture](/explanation/architecture)
-- [Ecosystem](/integrations/ecosystem)
+- [Architektur](/explanation/architecture)
+- [Ökosystem](/integrations/ecosystem)
