@@ -8,7 +8,7 @@ nene-mcp implements a **subset** of MCP over newline-delimited JSON-RPC on stdio
 | --- | --- |
 | `initialize` | Returns server info and capabilities |
 | `tools/list` | Built-in + catalog tools |
-| `tools/call` | Execute tool (builtin or HTTP-backed) |
+| `tools/call` | Execute tool (built-in or HTTP-backed) |
 | `notifications/initialized` | Acknowledged with no response |
 
 Unsupported methods return JSON-RPC `-32601`.

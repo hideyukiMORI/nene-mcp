@@ -4,7 +4,7 @@ Configure your MCP host to spawn `vendor/bin/nene-mcp` over stdio with environme
 
 ## With tool catalog (typical)
 
-Use **absolute paths** for `php` args and `NENE_MCP_TOOLS_JSON`:
+Use **absolute paths** for the `php` args and `NENE_MCP_TOOLS_JSON`:
 
 ```json
 {

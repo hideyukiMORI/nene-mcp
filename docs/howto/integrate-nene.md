@@ -28,7 +28,7 @@ composer require hideyukimori/nene-mcp:^0.1
 1. **Expose REST endpoints** with OpenAPI documentation (NeNe convention).
 2. **Commit** `docs/mcp/tools.json` — NENE2-compatible format ([catalog reference](/reference/catalog-format)). Start from [NeNe health catalog example](/howto/health-catalog-example).
 3. **Configure MCP host** with absolute paths to `vendor/bin/nene-mcp` and `tools.json`.
-4. **Smoke** read tools ([catalog smoke test](/howto/catalog-smoke-test)) before enabling write tools.
+4. **Smoke-test** read tools ([catalog smoke test](/howto/catalog-smoke-test)) before enabling write tools.
 5. For NeNe TODO / session routes, read [NeNe catalog patterns](/howto/neene-catalog-patterns) (path params, `URI_ROOT`, session vs Bearer).
 
 ::: warning Absolute catalog path

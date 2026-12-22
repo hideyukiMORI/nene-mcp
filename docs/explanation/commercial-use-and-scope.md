@@ -8,7 +8,7 @@ From [Security model](/explanation/security-model):
 
 > nene-mcp assumes a **local-dev MCP bridge** to a **trusted base URL**.
 
-That is the starting point. Commercial viability depends on **which side of the bridge** you operate on—not on whether the package is “enterprise grade” in abstract.
+That is the starting point. Commercial viability depends on **which side of the bridge** you operate on—not on whether the package is “enterprise grade” in the abstract.
 
 ## One-line summary
 
@@ -72,7 +72,7 @@ High-frequency or multi-tenant traffic needs a **long-lived HTTP/SSE MCP server*
 
 ### 4. Observability (opt-in, v0.1.8+)
 
-`NENE_MCP_LOG=stderr` emits one safe line per HTTP call on stderr. stdout remains JSON-RPC only. No metrics/trace IDs in-package.
+`NENE_MCP_LOG=stderr` emits one safe line per HTTP call on stderr. stdout remains JSON-RPC only. The package provides no metrics or trace IDs.
 
 ### 5. No automatic retry
 
@@ -82,14 +82,14 @@ Network failures surface immediately as MCP JSON-RPC errors unless the host or u
 
 During `0.x.y` ([release policy](/development/release-policy)):
 
-- JSON-RPC behavior, env var names, and catalog schema may change with CHANGELOG notice
+- JSON-RPC behavior, env var names, and catalog schema may change with notice in the CHANGELOG
 - Do not promise multi-year API stability or SLA on `0.x` tags
 
 Pin exact versions (`0.1.8`, not floating `^0.1`) when compliance or audit requires reproducibility.
 
 ### 7. Cross-repo integration gaps
 
-Some host paths remain **verified only after host fixes**. Example: NeNe TODO Bearer E2E is gated on [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) / [#395](https://github.com/hideyukiMORI/NeNe/issues/395); nene-mcp **FT450** runs when those close. Until then, stock NeNe TODO over MCP is a documented defer—not a nene-mcp regression.
+Some host paths **can be verified only after host fixes**. Example: NeNe TODO Bearer E2E is gated on [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) / [#395](https://github.com/hideyukiMORI/NeNe/issues/395); nene-mcp **FT450** runs when those close. Until then, stock NeNe TODO over MCP is a documented deferral—not a nene-mcp regression.
 
 ---
 
@@ -111,7 +111,7 @@ Some host paths remain **verified only after host fixes**. Example: NeNe TODO Be
 Open an Issue describing the requirement. Likely outcomes:
 
 - **Host-side** reverse proxy + Bearer at the API layer (nene-mcp unchanged)
-- **Separate package** for long-lived MCP transport (HTTP/SSE)—not a bolt-on to stdio bridge
+- **Separate package** for long-lived MCP transport (HTTP/SSE)—not a bolt-on to the stdio bridge
 - **Custom `McpHttpClientInterface`** for timeouts, TLS, retries—injected outside this repo’s default bootstrap
 
 ---

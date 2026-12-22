@@ -72,11 +72,11 @@ Example catalog entry:
 
 `tools/call` with `{ "sku": "WIDGET-1" }` → `GET /api/inventory/items?sku=WIDGET-1`.
 
-POST/PUT/PATCH: remaining arguments become JSON body (not query).
+POST/PUT/PATCH: remaining arguments become the JSON body (not query).
 
 ## Safety vs HTTP method
 
-`safety` controls **nene-mcp fail-closed**, not OpenAPI security alone.
+`safety` controls **nene-mcp’s fail-closed check**; it is separate from OpenAPI security.
 
 | `source.method` | OpenAPI auth | Recommended `safety` |
 | --- | --- | --- |

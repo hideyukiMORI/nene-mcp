@@ -1,6 +1,6 @@
 # Security model
 
-nene-mcp assumes a **local-dev MCP bridge** to a trusted base URL. Threat model focuses on misconfiguration and catalog mistakes.
+nene-mcp assumes a **local-dev MCP bridge** to a trusted base URL. The threat model focuses on misconfiguration and catalog mistakes.
 
 For **commercial adoption boundaries** (developer tool vs production gateway), see [Commercial use & production scope](/explanation/commercial-use-and-scope).
 
@@ -18,9 +18,9 @@ For **commercial adoption boundaries** (developer tool vs production gateway), s
 
 ## SSRF considerations
 
-- Catalog paths append to configured base URL
-- Absolute URLs in catalog paths produce malformed requests against the base host — not arbitrary host fetch
-- Redirect following disabled after FT3 finding
+- Catalog paths are appended to the configured base URL
+- Absolute URLs in catalog paths produce malformed requests against the base host — not fetches from arbitrary hosts
+- Redirect following was disabled after an FT3 finding
 
 ## Operator responsibilities
 

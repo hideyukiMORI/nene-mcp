@@ -14,7 +14,7 @@ Documentation index for the NeNe ecosystem MCP bridge and generic HTTP app integ
 
 | Document | Contents |
 | --- | --- |
-| [`integration/nene.md`](integration/nene.md) | Add via Composer to NeNe |
+| [`integration/nene.md`](integration/nene.md) | Add nene-mcp to NeNe via Composer |
 | [`integration/other-platforms.md`](integration/other-platforms.md) | Other frameworks, vanilla PHP, other languages |
 | [`example-ne-health-catalog.md`](example-ne-health-catalog.md) | Minimal NeNe health `tools.json` |
 

@@ -42,7 +42,7 @@ tools/ft-runner.sh security-catalog /tmp/smb-sec-check
 ## Stop signals (escalate architecture)
 
 - Need connection pooling or shared session across MCP spawns → host-side API or custom client wrapper
-- Need long-lived HTTP/SSE MCP server → separate package / service — not stdio bridge
+- Need long-lived HTTP/SSE MCP server → separate package / service — not the stdio bridge
 - Need custom retry / circuit breaker → wrap upstream API or inject custom `McpHttpClientInterface` in a fork
 
 ## Related
