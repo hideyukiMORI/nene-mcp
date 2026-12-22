@@ -1,20 +1,20 @@
-# Field trials
+# Feldversuche
 
 nene-mcp übernimmt die **Methodik der Feldversuche (Field Trials, FT)** von NeNe, NENE2 und nene2-python.
 
-## Purpose
+## Zweck
 
 Feldversuche sind kleine, zeitlich begrenzte Integrationsübungen, die in einer frisch eingerichteten Umgebung beginnen. Jeder Reibungspunkt wird zu einem GitHub-Issue, das Änderungen am Paket oder an der Dokumentation anstößt.
 
 **Ziel:** die Produktqualität erhöhen – nicht die Testanwendung ausliefern.
 
-## Quality-first (FT9+)
+## Qualität zuerst (FT9+)
 
 - **Ein FT → eine Berichtsdatei**
 - Die Automatisierung (`ft-runner.sh`) ergänzt die FTs, ersetzt aber keine Einzelberichte
 - PHPUnit + CI fangen Regressionen zwischen den Versuchen ab
 
-## For contributors
+## Für Mitwirkende
 
 Die vollständige Methodik und die Zeitpläne liegen im privaten Mirror; die Berichtsvorlage liegt in diesem Repository:
 
@@ -24,9 +24,9 @@ Die vollständige Methodik und die Zeitpläne liegen im privaten Mirror; die Ber
 
 ## Status
 
-Die Einzelberichte zu FT1–FT200 liegen im privaten Mirror. Den Index zu FT10–FT200 finden Sie in `docs/field-trials/index-ft10-200.md`.
+Die Einzelberichte zu FT1–FT779 liegen im privaten Mirror. Den Index zu FT10–FT200 finden Sie in `docs/field-trials/index-ft10-200.md`.
 
-## Run automation locally
+## Automatisierung lokal ausführen
 
 ```bash
 tools/ft-individual.sh 42

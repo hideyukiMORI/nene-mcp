@@ -1,4 +1,4 @@
-# Ecosystem map
+# Carte de l'écosystème
 
 nene-mcp est l'un des éléments de l'écosystème NeNe / NENE2 de hideyukiMORI.
 
@@ -10,7 +10,7 @@ nene-mcp est l'un des éléments de l'écosystème NeNe / NENE2 de hideyukiMORI.
 | **nene2-js** | Client TypeScript pour les API JSON NENE2 | [hideyukimori.github.io/nene2-js](https://hideyukimori.github.io/nene2-js/) |
 | **nene2-python** | Portage Python de NENE2 (parité fonctionnelle) | [GitHub](https://github.com/hideyukiMORI/nene2-python) |
 
-## Boundaries
+## Répartition des responsabilités
 
 ```text
 Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agents
@@ -22,7 +22,7 @@ Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agent
 - **nene2-js** prend en charge le fetch typé depuis Node ou les navigateurs, mais pas MCP
 - **nene-mcp** prend en charge le transport MCP sur stdio et le proxy HTTP, mais pas le cœur du framework
 
-## Install matrix
+## Matrice d'installation
 
 | Objectif | Paquet |
 | --- | --- |
@@ -30,6 +30,6 @@ Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agent
 | Framework d'API PHP | `composer require hideyukimori/nene2` |
 | Client TS pour le REST de NENE2 | `npm i @hideyukimori/nene2-client` |
 
-## Cross-links
+## Liens croisés
 
 Lorsque vous documentez des intégrations, renvoyez vers la documentation des projets voisins plutôt que de dupliquer les détails internes des frameworks.

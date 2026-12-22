@@ -24,7 +24,7 @@ The full methodology and schedules live in the private mirror; the report templa
 
 ## Status
 
-Individual reports for FT1–FT200 live in the private mirror. For the FT10–FT200 index, see the private file `nene-origin/internal-docs/mcp/field-trials/index-ft10-200.md`.
+Individual reports for FT1–FT779 live in the private mirror. For the FT10–FT200 index, see the private file `nene-origin/internal-docs/mcp/field-trials/index-ft10-200.md`.
 
 ## Run automation locally
 

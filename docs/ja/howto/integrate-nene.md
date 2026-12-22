@@ -20,7 +20,7 @@ composer require hideyukimori/nene-mcp:^0.1
 ## 前提
 
 - ローカルで NeNe が動作している（Docker またはホスト上の PHP）
-- NeNe の Docker イメージを使う場合は、NeNe ホストに PHP の **ext-intl** が必要
+- Docker を使わずに NeNe を動かす場合は、ホストに PHP の **ext-intl** が必要（NeNe の Docker イメージには含まれている）
 - MCP ホストの設定では、[Cursor 設定](/ja/tutorial/cursor-setup) のとおり **絶対パス** を使う
 
 ## 手順
@@ -50,12 +50,12 @@ NeNe が実際に HTTP を提供する URL（`URI_ROOT` やリバースプロキ
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
-## Bootstrap の不足
+## 起動環境に不足がある場合
 
 NeNe Docker や PHP 拡張の前提条件が原因で統合が進まない場合は **NeNe リポジトリ** に Issue を起票してください。nene-mcp のドキュメントが扱うのはブリッジだけです。
 
 ## 関連
 
-- [その他プラットフォーム](/ja/howto/other-platforms)
+- [その他のプラットフォーム](/ja/howto/other-platforms)
 - [エコシステム](/ja/integrations/ecosystem)
 - [NeNe カタログパターン](/ja/howto/neene-catalog-patterns)

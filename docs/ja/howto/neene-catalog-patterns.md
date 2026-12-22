@@ -14,44 +14,89 @@ nene-mcp は `path` 内の `{name}` を、URL エンコードした引数の値�
 
 **よくある誤り:** 一般的な OpenAPI の書き方で `/todo/item/{id}` と書くと、NeNe のルートは `id_{id}` を期待するため **405** が返ります。
 
+```json
+{
+  "name": "getTodoById",
+  "safety": "read",
+  "source": {
+    "type": "openapi",
+    "operationId": "getTodo",
+    "method": "GET",
+    "path": "/todo/item/id_{id}"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": { "id": { "type": "string" } },
+    "required": ["id"],
+    "additionalProperties": false
+  }
+}
+```
+
+[ツールカタログ JSON — パスパラメータ](/ja/reference/catalog-format) も参照してください。
+
 ## ベース URL と `URI_ROOT`
 
 `NENE_MCP_API_BASE_URL` は NeNe が HTTP を提供する **オリジン + デプロイ prefix（ある場合）** です。その後ろにカタログの `path` が連結されます。
 
 | NeNe デプロイ | `NENE_MCP_API_BASE_URL` | カタログ path |
 | --- | --- | --- |
-| ルート | `http://localhost:8080` | `/health/index` |
-| `URI_ROOT=/mybiz/` | `http://localhost:8080/mybiz` | `/health/index` |
+| ルート（`http://localhost:8080/health/index`） | `http://localhost:8080` | `/health/index` |
+| サブディレクトリ `URI_ROOT=/mybiz/` | `http://localhost:8080/mybiz` | `/health/index` |
 
-**不一致の症状:** health や業務 API が **404**（`isError: true`）— NeNe の `URI_ROOT` とリバースプロキシの prefix を確認してください。
+**不一致の症状:** health や業務ツールが HTTP **404**（`isError: true`）を返す — NeNe の `URI_ROOT` とリバースプロキシの prefix を確認してください（[NeNe のデプロイ関連ドキュメント](https://github.com/hideyukiMORI/NeNe) を参照）。
+
+NeNe の実際のルーティングがそうなっている場合を除き、ベース URL をホストのルートにしたまま、カタログの path にだけ prefix を付けることは**しないでください**。
 
 ## セッション Cookie 認証（TODO サンプル）
 
-NeNe の OpenAPI では、`/todo/*` に **`sessionCookie`** が宣言されています（Bearer ではありません）。
+NeNe の OpenAPI では、`/todo/*` と、`/session/login` に続く呼び出しに **`sessionCookie`** が宣言されています（Bearer ではありません）。
 
 現在の nene-mcp の動作は次のとおりです:
 
 - `NENE_MCP_BEARER_TOKEN` があるとき **`Authorization: Bearer …`** を送信
 - MCP 呼び出し間で **`Set-Cookie` を保持しない**（ステートレス HTTP）
 
-そのため **login → listTodos → createTodo** の多段フローは、標準の NeNe サンプルのままでは MCP 経由で **最後まで動作しません**。
+そのため、ドキュメントだけを見て組み立てた **login → listTodos → createTodo** の多段フローは、**標準の NeNe サンプル**のままでは MCP 経由で **最後まで動作しません**。`sessionLogin` は 200 を返すことがありますが、次の呼び出しにはセッション Cookie が付きません。
 
 | 目的 | 現実的な方法 |
 | --- | --- |
 | health などの公開された読み取り | ドキュメントのとおり MCP で利用できる |
-| NeNe TODO を MCP 経由で使う | NeNe 側で Bearer 対応を追加、または Bearer 前提の API を使う |
+| NeNe TODO を MCP 経由で使う | NeNe 側で Bearer 対応を追加、または Bearer 前提のホスト / API を使う |
+| 独自のブリッジ | ADR で任意の Cookie 保存機能が追加されない限り、nene-mcp の対象外 |
+
+これは**ホストの認証モデル**による制限であり、カタログ JSON の不具合ではありません。
 
 ## CSRF（`X-CSRF-Token`）
 
-NeNe の TODO への**書き込み**には、OpenAPI の定義上 **`csrfToken`** が必須です。login 応答の `Data.csrfToken` を **`X-CSRF-Token` ヘッダ** に入れ、セッション Cookie と一緒に送る必要があります。
+NeNe の TODO の **POST/PUT/DELETE** ルートには、OpenAPI の定義上 **`csrfToken`** が必須です。login 後、API は `Data.csrfToken` を返します。データを変更するリクエストでは、セッション Cookie と一緒に次のヘッダを送る必要があります:
 
-nene-mcp は **CSRF ヘッダを送れず**、login 応答のトークンを次の HTTP リクエストに載せることもできません。Cookie 問題に加え、**書き込みは CSRF でも失敗**します。エージェント向けの任意の Bearer 認証については [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) を参照してください。
+```http
+X-CSRF-Token: <token from login>
+```
+
+**確認された動作（FT215）:** セッション Cookie を付けても `X-CSRF-Token` **なし**で `POST /todo/index` を呼ぶと、`CSRF-TOKEN-INVALID` になります。ヘッダを付けると成功します。
+
+現在の nene-mcp の動作は次のとおりです:
+
+- 送信するのは `Authorization: Bearer …`（任意）と `Content-Type` **だけ**で、`X-CSRF-Token` ヘッダには**対応していない**
+- login 応答のフィールドを、後続の HTTP ヘッダに**引き継がない**
+- カタログ JSON には、リクエストごとのヘッダを指定するフィールドがない
+
+そのため、仮にセッション Cookie を保持できたとしても、ホスト側に Bearer だけで使える書き込みを追加するか、nene-mcp にヘッダ / Cookie を扱う仕組みを追加しない限り（ADR で追加されない限り対象外）、**MCP 経由の NeNe の書き込みツールは CSRF チェックでも失敗します**。
+
+| 手順 | NeNe のブラウザアプリ | nene-mcp |
+| --- | --- | --- |
+| login | Cookie を設定し、CSRF トークンを保存する | `sessionLogin` が `csrfToken` を返すことはあるが、ツールのレスポンスボディに含まれるだけ |
+| TODO の作成 | Cookie + `X-CSRF-Token` | Cookie の保存も CSRF ヘッダもない → **失敗** |
+
+エージェント向けの任意の Bearer 認証については [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) を参照してください。
 
 ## 書き込みツールと login ブートストラップ
 
-`safety: write` のツールには、env の Bearer トークンが必須です（fail-closed）。NeNe の `/session/login` は未認証の POST を受け付けますが、カタログの login ツールも Bearer がなければ **HTTP 送信前に拒否**されます。login が公開されていて、その login エンドポイントが Bearer トークンを無視するホストに限り、**プレースホルダの Bearer トークン** を設定して fail-closed のチェックを通す方法があります。
+`"safety": "write"` のツールには、MCP プロセスの env に `NENE_MCP_BEARER_TOKEN` が必須です。設定されていなければ、**HTTP リクエストの送信前に**拒否されます（fail-closed）。NeNe の `/session/login` は未認証の POST を受け付けますが、カタログの login ツールも Bearer がなければ **HTTP 送信前に拒否**されます。login が公開されていて、その login エンドポイントが Bearer トークンを無視するホストに限り、**プレースホルダの Bearer トークン** を設定して fail-closed のチェックを通す方法があります。
 
-**MCP 引数の資格情報:** `user_id` / `user_pass` はエージェントのトランスクリプトとホストのログに残ります。開発専用のテストアカウントを使い、シークレットを git にコミットしないでください。
+**MCP 引数の資格情報:** `tools/call` の `user_id` / `user_pass` はエージェントのトランスクリプトとホストのログに残ります。開発環境では env で設定したテストアカウントを使い、シークレットは決してコミットしないでください。
 
 ## 関連
 

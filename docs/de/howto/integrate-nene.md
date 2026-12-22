@@ -20,7 +20,7 @@ composer require hideyukimori/nene-mcp:^0.1
 ## Voraussetzungen
 
 - Lokal laufende NeNe-App (Docker oder Host-PHP)
-- PHP **ext-intl** auf dem NeNe-Host, wenn Sie die NeNe-Docker-Images verwenden
+- PHP **ext-intl** auf dem Host, wenn Sie NeNe ohne Docker betreiben (die NeNe-Docker-Images enthalten es bereits)
 - **Absolute Pfade** in der MCP-Host-Konfiguration ([Cursor-Einrichtung](/de/tutorial/cursor-setup))
 
 ## Schritte
@@ -50,8 +50,12 @@ Dieser Wert muss der URL entsprechen, unter der NeNe tatsächlich HTTP bereitste
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
+## Lücken beim Bootstrap
+
+Wenn NeNe-Docker oder fehlende PHP-Erweiterungen die Integration blockieren, legen Sie Issues im **NeNe**-Repository an – nene-mcp dokumentiert nur die Bridge.
+
 ## Weiter
 
 - [Andere Plattformen](/de/howto/other-platforms)
-- [Beispiel für eine Bearer-native Bridge](/de/howto/bearer-native-bridge-example)
 - [Ökosystem](/de/integrations/ecosystem)
+- [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns)

@@ -20,7 +20,7 @@ composer require hideyukimori/nene-mcp:^0.1
 ## 前提
 
 - 本地运行的 NeNe（Docker 或本机 PHP）
-- 使用 NeNe Docker 镜像时，NeNe 主机上需要 PHP **ext-intl**
+- 不使用 Docker 运行 NeNe 时，主机上需要 PHP **ext-intl**（NeNe Docker 镜像已包含它）
 - MCP 主机配置使用 **绝对路径**（[Cursor 配置](/zh/tutorial/cursor-setup)）
 
 ## 步骤
@@ -43,14 +43,14 @@ composer require hideyukimori/nene-mcp:^0.1
 
 须与 NeNe 实际提供 HTTP 的地址一致（含 `URI_ROOT` 或反向代理前缀）。例：`NENE_MCP_API_BASE_URL=http://localhost:8080/mybiz`，目录中的路径仍写为 `/health/index`。前缀错误 → **404**。见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
 
-## 环境别名
+## 环境变量别名
 
 | nene-mcp | NENE2 别名 |
 | --- | --- |
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
-## Bootstrap 缺口
+## 启动 NeNe 时的问题
 
 如果 NeNe Docker 或扩展的前置条件阻碍了集成，请在 **NeNe 仓库**提交 Issue — nene-mcp 的文档只涵盖桥接器。
 

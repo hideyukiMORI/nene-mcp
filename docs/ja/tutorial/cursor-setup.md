@@ -1,6 +1,6 @@
 # Cursor / MCP クライアント設定
 
-MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動します。パスには**絶対パス**を使ってください。
+MCP ホスト（Cursor 等）が、環境変数を渡して stdio で `vendor/bin/nene-mcp` を起動するように設定します。パスには**絶対パス**を使ってください。
 
 ## カタログあり（通常）
 
@@ -21,7 +21,7 @@ MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動し
 }
 ```
 
-## カタログなし smoke
+## カタログなしのスモークテスト
 
 `tools.json` ができるまで `NENE_MCP_TOOLS_JSON` を省略します:
 

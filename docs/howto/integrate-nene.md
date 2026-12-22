@@ -20,7 +20,7 @@ composer require hideyukimori/nene-mcp:^0.1
 ## Prerequisites
 
 - NeNe app running locally (Docker or host PHP)
-- PHP **ext-intl** on the NeNe host when using NeNe Docker images
+- PHP **ext-intl** on the host when you run NeNe without Docker (the NeNe Docker images include it)
 - Absolute paths in MCP host config ([Cursor setup](/tutorial/cursor-setup))
 
 ## Steps

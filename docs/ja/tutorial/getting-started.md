@@ -22,6 +22,15 @@ composer require hideyukimori/nene-mcp:^0.1
 
 最新タグは [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) または [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) を確認してください。ドキュメントに Packagist より新しいバージョンが載っている場合は、Packagist に反映されるまで、公開済みの最新タグを使ってください。
 
+## 開発用の clone
+
+```bash
+git clone https://github.com/hideyukiMORI/nene-mcp.git
+cd nene-mcp
+composer install
+composer test
+```
+
 ## Day 0 — about のみ
 
 `tools.json` ができるまでは `NENE_MCP_TOOLS_JSON` を省略します。この場合、MCP サーバーは組み込みの読み取り専用ツール `nene_mcp_about` だけで起動します:

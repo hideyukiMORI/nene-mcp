@@ -1,8 +1,8 @@
-# NeNe catalog patterns
+# NeNe-Katalogmuster
 
-NeNe-spezifische Konventionen für die Abbildung von `docs/api/openapi.yaml` auf `docs/mcp/tools.json`. nene-mcp enthält keinen NeNe-Code – diese Muster stammen aus der NeNe-Beispiel-REST-API.
+Diese Seite beschreibt NeNe-spezifische Konventionen für die Abbildung von `docs/api/openapi.yaml` auf `docs/mcp/tools.json`. nene-mcp enthält keinen NeNe-Code – diese Muster stammen aus der NeNe-Beispiel-REST-API.
 
-## Path parameters (`id_{param}`)
+## Pfadparameter (`id_{param}`)
 
 NeNe verwendet häufig **Schlüssel-Wert-Pfadsegmente** statt reiner OpenAPI-Segmente der Form `{param}`.
 
@@ -35,7 +35,7 @@ nene-mcp ersetzt jedes `{name}`-Token in `path` durch den (URL-kodierten) Argume
 
 Siehe auch [Tool-Katalog-JSON – Pfadparameter](/reference/catalog-format).
 
-## Base URL and `URI_ROOT`
+## Basis-URL und `URI_ROOT`
 
 `NENE_MCP_API_BASE_URL` ist der **Origin + optionales Deployment-Präfix**, unter dem NeNe HTTP bereitstellt. Die `path`-Werte des Katalogs werden daran angehängt.
 
@@ -46,9 +46,9 @@ Siehe auch [Tool-Katalog-JSON – Pfadparameter](/reference/catalog-format).
 
 **Symptom bei Abweichung:** HTTP **404** bei Health- oder Fach-Tools mit `isError: true` – prüfen Sie `URI_ROOT` von NeNe und das Pfadpräfix des Reverse Proxys (siehe [Deployment-Dokumentation von NeNe](https://github.com/hideyukiMORI/NeNe)).
 
-Setzen Sie das Präfix **nicht** nur in die Katalogpfade, während die Basis-URL auf das Host-Root zeigt (oder umgekehrt), sofern das nicht dem tatsächlichen Routing von NeNe entspricht.
+Setzen Sie das Präfix **nicht** nur in die Katalogpfade, während die Basis-URL auf das Host-Root zeigt, sofern das nicht dem tatsächlichen Routing von NeNe entspricht.
 
-## Session cookie auth (sample TODO module)
+## Authentifizierung per Session-Cookie (Beispielmodul TODO)
 
 Die OpenAPI-Beschreibung von NeNe deklariert für `/todo/*` und die Folgeaufrufe nach `/session/login` **`sessionCookie`** – nicht Bearer.
 
@@ -67,11 +67,32 @@ Ein allein aus der Dokumentation abgeleiteter Ablauf **login → listTodos → c
 
 Dies ist eine Einschränkung des **Authentifizierungsmodells des Hosts**, kein Fehler im Katalog-JSON.
 
-## CSRF on NeNe writes (`X-CSRF-Token`)
+## CSRF bei Schreibzugriffen auf NeNe (`X-CSRF-Token`)
 
-Die **POST/PUT/DELETE**-Routen von NeNe TODO verlangen den Header **`X-CSRF-Token`** mit dem beim Login erhaltenen Token sowie das Session-Cookie. nene-mcp sendet keine CSRF-Header. Zur optionalen Bearer-Authentifizierung für Agenten siehe [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380).
+Die **POST/PUT/DELETE**-Routen von NeNe TODO deklarieren in OpenAPI die Security-Anforderung **`csrfToken`**. Nach dem Login gibt die API `Data.csrfToken` zurück und erwartet bei verändernden Anfragen zusammen mit dem Session-Cookie diesen Header:
 
-## Write tools and login bootstrap
+```http
+X-CSRF-Token: <token from login>
+```
+
+**Beobachtet (FT215):** `POST /todo/index` mit Session-Cookie, aber **ohne** `X-CSRF-Token` → `CSRF-TOKEN-INVALID`. Mit dem Header ist die Anfrage erfolgreich.
+
+nene-mcp verhält sich derzeit so:
+
+- Sendet **nur** `Authorization: Bearer …` (optional) und `Content-Type` – **keine** Unterstützung für den Header `X-CSRF-Token`
+- Überträgt Felder der Login-Antwort **nicht** in HTTP-Header der Folgeanfragen
+- Das Katalog-JSON hat kein Feld für Header einzelner Anfragen
+
+Selbst wenn Session-Cookies gespeichert würden, **würden NeNe-Schreib-Tools über MCP also weiterhin an der CSRF-Prüfung scheitern**, sofern nicht der Host reine Bearer-Schreibzugriffe ergänzt oder nene-mcp eine Header-/Cookie-Weitergabe erhält (außerhalb des Umfangs, sofern nicht ein ADR sie einführt).
+
+| Schritt | NeNe-Browser-App | nene-mcp |
+| --- | --- | --- |
+| Login | Setzt Cookie + speichert CSRF-Token | `sessionLogin` liefert möglicherweise `csrfToken`, aber nur im Body der Tool-Antwort |
+| Todo erstellen | Cookie + `X-CSRF-Token` | Kein Cookie-Speicher, kein CSRF-Header → **schlägt fehl** |
+
+Zur optionalen Bearer-Authentifizierung für Agenten siehe [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380).
+
+## Schreib-Tools und Login-Bootstrap
 
 Tools mit `"safety": "write"` verlangen `NENE_MCP_BEARER_TOKEN` in der env des MCP-Prozesses; fehlt das Token, werden sie blockiert, **bevor eine HTTP-Anfrage gesendet wird** (fail-closed).
 
@@ -79,7 +100,7 @@ Tools mit `"safety": "write"` verlangen `NENE_MCP_BEARER_TOKEN` in der env des M
 
 **Zugangsdaten in MCP-Argumenten:** `user_id` / `user_pass` in `tools/call` erscheinen in Agenten-Transkripten und Host-Logs. Verwenden Sie in der Entwicklung bevorzugt Testkonten aus der env und committen Sie niemals Secrets.
 
-## Related
+## Verwandte Themen
 
 - [NeNe integrieren](/howto/integrate-nene)
 - [Schreib-Tools & Bearer](/howto/write-tools-bearer)

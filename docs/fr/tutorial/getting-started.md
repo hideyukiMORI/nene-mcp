@@ -22,16 +22,26 @@ composer require hideyukimori/nene-mcp:^0.1
 
 Consultez [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) ou [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) pour connaître le dernier tag. Si une page de la documentation indique une version plus récente que celle de Packagist, utilisez le **dernier tag publié** jusqu’à la synchronisation de Packagist.
 
-## Day 0 — about uniquement
+## Clone de développement
 
-Sans `NENE_MCP_TOOLS_JSON`, seul l'outil intégré en lecture seule `nene_mcp_about` est exposé :
+```bash
+git clone https://github.com/hideyukiMORI/nene-mcp.git
+cd nene-mcp
+composer install
+composer test
+```
+
+## Jour 0 — test de fumée avec about uniquement
+
+Tant que `tools.json` n'existe pas, omettez `NENE_MCP_TOOLS_JSON`. Le serveur MCP démarre alors avec le seul outil intégré en lecture seule, `nene_mcp_about` :
 
 ```bash
 export NENE_MCP_API_BASE_URL=http://localhost:8080
 printf '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n' | php vendor/bin/nene-mcp
 ```
 
-## Suite
+## Étapes suivantes
 
-- [Configuration Cursor](/fr/tutorial/cursor-setup)
-- [Intégrer avec NeNe](/fr/howto/integrate-nene)
+- [Configuration Cursor / MCP](/fr/tutorial/cursor-setup)
+- [Intégrer nene-mcp à NeNe](/fr/howto/integrate-nene)
+- [Variables d'environnement](/fr/reference/environment-variables)
