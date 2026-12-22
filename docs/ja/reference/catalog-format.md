@@ -7,9 +7,9 @@ NENE2 `docs/mcp/tools.json` 互換。
 | フィールド | ルール |
 | --- | --- |
 | `name` | カタログ内で一意（v0.1.3+） |
-| `safety` | `read` または `write`（non-read は Bearer 必須） |
+| `safety` | `read` または `write`（read 以外は Bearer 必須） |
 | `source.type` | JSON カタログでは `openapi` |
-| `source.path` | ベース URL に連結される相対 path |
+| `source.path` | ベース URL に連結される path（相対指定を推奨） |
 
 ## パスパラメータ
 

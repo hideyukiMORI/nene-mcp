@@ -4,7 +4,7 @@ MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動し
 
 ## カタログあり（通常）
 
-`php` の args と `NENE_MCP_TOOLS_JSON` に **絶対パス**:
+`php` の args と `NENE_MCP_TOOLS_JSON` には **絶対パス** を指定します:
 
 ```json
 {
@@ -42,7 +42,7 @@ MCP ホスト（Cursor 等）から stdio で `vendor/bin/nene-mcp` を起動し
 プレースホルダパスを `NENE_MCP_TOOLS_JSON` に設定しないでください — ファイルが無いと `tools/list` 全体が失敗します。
 
 ::: tip 相対パスが動くことがある — それでも避ける
-MCP ホストの cwd がプロジェクトルートのとき、`docs/mcp/tools.json` が **一時的に** 解決することがあります。サブフォルダ起動・monorepo・CI では **catalog not found** になります。コミットする `.cursor/mcp.json` には **絶対パス** を使うか、開発者ごとの置換手順を書いてください。
+MCP ホストの cwd がプロジェクトルートのとき、自分のマシンでは `docs/mcp/tools.json` が **たまたま** 解決できることがあります。サブフォルダ起動・monorepo・CI では **catalog not found** になります。コミットする `.cursor/mcp.json` には **絶対パス** を使うか、開発者ごとの置換手順を書いてください。
 :::
 
 ## 書き込みツール

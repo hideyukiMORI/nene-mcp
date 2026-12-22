@@ -1,6 +1,6 @@
 # はじめに
 
-nene-mcp は NENE2 互換ツールカタログで **stdio MCP** を HTTP API に追加します。
+nene-mcp は NENE2 互換ツールカタログで **stdio MCP** を任意の HTTP API に追加します。
 
 ## 要件
 
