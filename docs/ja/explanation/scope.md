@@ -1,6 +1,6 @@
 # スコープとミッション
 
-スタンドアロン Composer MCP ブリッジ。`composer require` と設定だけで integrator がソースを読まずに使えることを目指します。
+スタンドアロン Composer MCP ブリッジ。導入する開発者が `composer require` と設定だけで、ソースを読まずに使えることを目指します。
 
 ## 対象外
 
