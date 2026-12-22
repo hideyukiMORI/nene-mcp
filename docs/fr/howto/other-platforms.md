@@ -4,10 +4,10 @@ Le même pont MCP stdio fonctionne avec **n'importe quelle API HTTP** dès lors 
 
 ## PHP frameworks
 
-| Stack | Approach |
+| Stack | Approche |
 | --- | --- |
 | Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp` ; faites pointer l'URL de base vers votre application |
-| Vanilla PHP | Dépôt passerelle ou `vendor/bin/nene-mcp` de l'application |
+| PHP sans framework | Exécutez `vendor/bin/nene-mcp` depuis un dépôt de pont ou depuis l'application elle-même |
 
 ## Other languages
 
@@ -19,7 +19,7 @@ Exécutez nene-mcp comme **processus PHP annexe (sidecar)** à côté d'API Node
 
 ## Pattern B — vanilla bridge repo
 
-L'essai sur le terrain 7 a validé un clone sans framework :
+L'essai sur le terrain 7 a validé ce modèle dans une configuration sans framework :
 
 ```text
 my-api-bridge/
@@ -28,7 +28,7 @@ my-api-bridge/
 └── .cursor/mcp.json       # spawns vendor/bin/nene-mcp
 ```
 
-Votre API peut rester dans n'importe quel langage ; seul le processus MCP requiert PHP 8.2+.
+Votre API peut être écrite dans n'importe quel langage ; seul le processus MCP requiert PHP 8.2+.
 
 ## Non-goals
 

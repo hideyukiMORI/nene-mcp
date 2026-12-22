@@ -1,10 +1,10 @@
 # Field trials
 
-nene-mcp hérite de la méthodologie **Field Trial (FT)**, les essais sur le terrain, de NeNe, NENE2 et nene2-python.
+nene-mcp hérite sa méthodologie d'essais sur le terrain (**Field Trial, FT**) de NeNe, NENE2 et nene2-python.
 
 ## Purpose
 
-De petits exercices d'intégration à durée limitée, à partir d'une installation vierge. Chaque point de friction devient une Issue GitHub qui entraîne des changements dans le paquet ou la documentation.
+Les essais sur le terrain sont de petits exercices d'intégration à durée limitée, menés à partir d'une installation vierge. Chaque point de friction devient une Issue GitHub qui entraîne des changements dans le paquet ou la documentation.
 
 **Objectif :** améliorer la qualité du produit, et non livrer l'application d'essai.
 
@@ -24,7 +24,7 @@ La méthodologie complète et les calendriers se trouvent dans le miroir privé 
 
 ## Status
 
-Les rapports individuels FT1–FT200 se trouvent dans le dépôt. Voir `docs/field-trials/index-ft10-200.md` pour l'index FT10–FT200.
+Les rapports individuels FT1–FT200 se trouvent dans le miroir privé. Voir `docs/field-trials/index-ft10-200.md` pour l'index FT10–FT200.
 
 ## Run automation locally
 

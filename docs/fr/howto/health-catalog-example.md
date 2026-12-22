@@ -1,6 +1,6 @@
 # Exemple catalogue health NeNe
 
-Copiez dans `docs/mcp/tools.json` de votre app NeNe. Aligné sur le fichier `docs/api/openapi.yaml` de NeNe (`operationId: healthCheck`).
+Copiez ce catalogue dans `docs/mcp/tools.json` de votre application NeNe. Il est aligné sur le fichier `docs/api/openapi.yaml` de NeNe (`operationId: healthCheck`).
 
 ```json
 {
@@ -29,7 +29,7 @@ Copiez dans `docs/mcp/tools.json` de votre app NeNe. Aligné sur le fichier `doc
 
 ## Déploiement sous-répertoire (`URI_ROOT`)
 
-Lorsque NeNe est servi sous un préfixe de chemin, incluez ce préfixe dans **`NENE_MCP_API_BASE_URL`** (ex. `http://localhost:8080/mybiz`). Les chemins du catalogue restent `/health/index`. Voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
+Lorsque NeNe est servi sous un préfixe de chemin, incluez ce préfixe dans **`NENE_MCP_API_BASE_URL`** (ex. `http://localhost:8080/mybiz`). Les chemins du catalogue restent relatifs à la route (`/health/index`). Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Vérifier
 

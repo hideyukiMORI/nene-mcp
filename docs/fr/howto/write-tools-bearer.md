@@ -1,6 +1,6 @@
 # Outils d’écriture & Bearer
 
-Les entrées `"safety": "write"` exigent **`NENE_MCP_BEARER_TOKEN`** dans l’environnement du serveur MCP.
+Les entrées de catalogue marquées `"safety": "write"` exigent **`NENE_MCP_BEARER_TOKEN`** dans l’environnement du serveur MCP.
 
 ## Fail-closed
 
@@ -16,15 +16,15 @@ Write tool "myTool" requires bearer authentication. Set NENE_MCP_BEARER_TOKEN in
 | --- | --- |
 | Bloc `env` de l'hôte MCP | `tools.json` |
 | Environnement OS du processus MCP | Commits git |
-| Secret manager → env runtime | Sortie `nene_mcp_about` |
+| Gestionnaire de secrets → env à l'exécution | Sortie `nene_mcp_about` |
 
 ## Obtenir un token
 
-Suivre le **schéma de sécurité OpenAPI** :
+Suivez le **schéma de sécurité OpenAPI** de votre API :
 
 - **API Bearer / JWT** : émettez ou copiez le jeton via votre flux d'authentification habituel
-- **Module TODO NeNe** : OpenAPI utilise **`sessionCookie`** — voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns)
-- **Login marqué `write`** : un Bearer dans l'env est requis même si la route HTTP est publique — sur les hôtes à cookies, une valeur **factice** est possible
+- **Module TODO NeNe** : OpenAPI utilise **`sessionCookie`**, et non Bearer — voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns) (l'accès authentifié au module TODO via MCP exige la prise en charge de Bearer côté hôte ou une autre API)
+- **Login marqué `write`** : un jeton Bearer dans l'env est requis même si la route HTTP est publique ; sur les hôtes à cookies, une valeur **factice** suffit à satisfaire le contrôle fail-closed
 
 nene-mcp envoie `Authorization: Bearer …` quand la variable est définie.
 
@@ -34,16 +34,16 @@ Les mots de passe passés dans les arguments de `tools/call` sont exposés dans 
 
 ## Outils read
 
-`safety: read` n’exige pas Bearer dans nene-mcp. Un GET protégé par Bearer renvoie **401** si la variable n’est pas définie : définissez `NENE_MCP_BEARER_TOKEN`. Voir [exemple Bearer-native](/fr/howto/bearer-native-bridge-example).
+Les outils `safety: read` n’exigent pas de jeton Bearer dans nene-mcp ; si la variable est définie, le jeton est aussi envoyé sur les requêtes GET. Un GET protégé par Bearer renvoie **401** si la variable n’est pas définie : définissez `NENE_MCP_BEARER_TOKEN`. Voir l’[exemple de pont nativement Bearer](/fr/howto/bearer-native-bridge-example).
 
 ## Libellé safety vs méthode HTTP
 
-Le fail-closed ne s'applique que si `safety` ≠ `read`. Un **POST** protégé par Bearer mais marqué `"safety": "read"` est envoyé en HTTP sans Bearer si la variable d'env n'est pas définie, et l'API répond **401**. Pour les routes de modification protégées par Bearer, utilisez **`write`**. Observé dans F-7 / FT262+.
+Le fail-closed ne s'applique que si `safety` ≠ `read`. Un **POST** protégé par Bearer mais marqué `"safety": "read"` est envoyé en HTTP sans Bearer si la variable d'env n'est pas définie, et l'API répond **401**. Pour les routes de modification protégées par Bearer, utilisez **`write`**. Cette erreur a été observée à partir de l'essai sur le terrain 262 (constat F-7).
 
-Les hôtes qui exigent des cookies de session sur les GET ne sont pas couverts par le Bearer seul : [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
+Les hôtes qui exigent des cookies de session sur les GET ne sont pas couverts par le Bearer seul : voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Voir aussi
 
 - [Modèle de sécurité](/fr/explanation/security-model)
 - [Variables d’environnement](/fr/reference/environment-variables)
-- [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns)
+- [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns)

@@ -1,36 +1,36 @@
 # Security model
 
-nene-mcp suppose un **pont MCP de développement local** vers une URL de base de confiance. Le modèle de menace porte surtout sur les erreurs de configuration et de catalogue.
+nene-mcp part du principe qu'il est utilisé comme **pont MCP de développement local** vers une URL de base de confiance. Le modèle de menace porte surtout sur les erreurs de configuration et de catalogue.
 
 ## Defaults
 
-| Control | Behavior |
+| Contrôle | Comportement |
 | --- | --- |
-| Write tools | Refusés (fail-closed) sans `NENE_MCP_BEARER_TOKEN` |
-| HTTP redirects | Désactivées (`follow_location = 0`) : empêche les SSRF internes par redirection |
-| Duplicate tool names | Rejetés au chargement du catalogue (v0.1.3+) |
+| Outils d'écriture | Refusés (fail-closed) sans `NENE_MCP_BEARER_TOKEN` |
+| Redirections HTTP | Désactivées (`follow_location = 0`) : empêche les SSRF vers des hôtes internes via des redirections |
+| Noms d'outils en double | Rejetés au chargement du catalogue (v0.1.3+) |
 | Secrets | Bearer uniquement dans l'env ; jamais dans le catalogue ni dans `nene_mcp_about` |
-| JSON-RPC errors | Messages sûrs ; aucune trace de pile sur stdout |
+| Erreurs JSON-RPC | Messages sans information sensible ; aucune trace de pile sur stdout |
 
 ## SSRF considerations
 
 - Les chemins du catalogue sont ajoutés à l'URL de base configurée
 - Les URL absolues dans les chemins du catalogue produisent des requêtes mal formées vers l'hôte de base, et non des appels vers un hôte arbitraire
-- Suivi des redirections désactivé à la suite d'un constat du FT3
+- Le suivi des redirections a été désactivé à la suite d'un constat de l'essai sur le terrain 3 (FT3)
 
 ## Operator responsibilities
 
 - Ne placez jamais de jeton Bearer dans git ni dans le JSON du catalogue
-- Figez les versions Packagist pour les essais proches de la production
+- Figez la version du paquet pour les essais proches de la production
 - Relisez les entrées `safety: write` avant de partager la configuration MCP
 
 ## Reporting
 
 Voir le `SECURITY.md` du dépôt et la [politique de sécurité](https://github.com/hideyukiMORI/nene-mcp/blob/main/docs/development/security-policy.md) destinée aux implémenteurs.
 
-Fréquence des revues de sécurité en essai sur le terrain : chaque FT où `N % 3 == 0`.
+Un essai sur le terrain sur trois comprend une revue de sécurité (`N % 3 == 0`, où N est le numéro du FT).
 
 ## Related
 
-- [Write tools & Bearer](/howto/write-tools-bearer)
-- [Field trials](/contributing/field-trials)
+- [Outils d'écriture & Bearer](/howto/write-tools-bearer)
+- [Essais sur le terrain](/contributing/field-trials)

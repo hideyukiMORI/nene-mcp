@@ -12,7 +12,7 @@ Les intégrateurs exécutent `composer require hideyukimori/nene-mcp`, configure
 - Catalogues `tools.json` versionnés, compatibles NENE2
 - Proxy HTTP vers l'URL de base configurée + les chemins du catalogue
 - Outil de métadonnées intégré `nene_mcp_about`
-- Outils d'écriture fail-closed, atténuation du SSRF par redirection, validation du catalogue
+- Outils d'écriture fail-closed, atténuation des attaques SSRF passant par des redirections, validation du catalogue
 
 ## Out of scope
 
@@ -33,4 +33,4 @@ Héritée de [NeNe](https://github.com/hideyukiMORI/NeNe) :
 ## Related
 
 - [Architecture](/explanation/architecture)
-- [Ecosystem](/integrations/ecosystem)
+- [Écosystème](/integrations/ecosystem)

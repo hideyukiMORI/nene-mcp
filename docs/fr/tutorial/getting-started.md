@@ -14,13 +14,13 @@ nene-mcp ajoute **MCP sur stdio** à toute API HTTP via un catalogue compatible 
 composer require hideyukimori/nene-mcp
 ```
 
-Publié sur [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Figez une version pour des essais sur le terrain reproductibles :
+Publié sur [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Définissez une contrainte de version pour des essais sur le terrain plus prévisibles :
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-Consultez [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) ou [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) pour connaître le dernier tag. Si les docs affichent une version plus récente que Packagist, utilisez le **dernier tag publié** jusqu’à la synchronisation de Packagist.
+Consultez [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) ou [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) pour connaître le dernier tag. Si une page de la documentation indique une version plus récente que celle de Packagist, utilisez le **dernier tag publié** jusqu’à la synchronisation de Packagist.
 
 ## Day 0 — about uniquement
 
