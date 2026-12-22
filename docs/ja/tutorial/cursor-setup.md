@@ -21,7 +21,7 @@ MCP ホスト（Cursor 等）が、環境変数を渡して stdio で `vendor/bi
 }
 ```
 
-## カタログなし smoke
+## カタログなしのスモークテスト
 
 `tools.json` ができるまで `NENE_MCP_TOOLS_JSON` を省略します:
 

@@ -1,8 +1,8 @@
-# Test smoke du catalogue
+# Test de fumée du catalogue
 
 Vérifiez la configuration MCP avant d'exposer les outils d'écriture.
 
-## 1. About-only
+## 1. About uniquement
 
 ```bash
 unset NENE_MCP_TOOLS_JSON
@@ -33,7 +33,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n' | php vend
 
 Si des outils d'inventaire ou d'écriture manquent dans cette liste, les agents ne peuvent pas les appeler : corrigez `tools.json` et redéployez la configuration MCP avant d'annoncer que « MCP est en service ». Voir l'[exemple de pont nativement Bearer](/fr/howto/bearer-native-bridge-example).
 
-## 3. Harness d'automation
+## 3. Harnais d'automatisation
 
 Depuis le dépôt nene-mcp :
 

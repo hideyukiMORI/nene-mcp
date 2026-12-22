@@ -2,7 +2,7 @@
 
 目录中标记为 `"safety": "write"` 的条目需要在 MCP 服务器环境中设置 **`NENE_MCP_BEARER_TOKEN`**。
 
-## Fail-closed 默认
+## 默认 fail-closed
 
 未设置 Bearer 时，`tools/call` 返回 JSON-RPC 错误，并且**不发送 HTTP 请求**：
 

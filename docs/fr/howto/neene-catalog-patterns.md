@@ -1,4 +1,4 @@
-# Motifs catalogue NeNe
+# Modèles de catalogue NeNe
 
 Cette page décrit les conventions propres à NeNe pour faire correspondre `docs/api/openapi.yaml` à `docs/mcp/tools.json`. nene-mcp ne contient **aucun code NeNe** ; ces modèles proviennent de l’API REST d’exemple de NeNe.
 
@@ -48,7 +48,7 @@ Voir aussi [JSON du catalogue — paramètres de chemin](/fr/reference/catalog-f
 
 Ne placez **pas** le préfixe uniquement dans les chemins du catalogue alors que l’URL de base pointe sur la racine de l’hôte, sauf si cela correspond au routage réel de NeNe.
 
-## Auth session cookie (module TODO)
+## Authentification par cookie de session (module TODO)
 
 Le document OpenAPI de NeNe déclare **`sessionCookie`** sur `/todo/*` et sur les appels qui suivent `/session/login`, et non Bearer.
 
@@ -94,7 +94,7 @@ Ainsi, même si les cookies de session étaient conservés, **les outils d’éc
 
 Voir [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) au sujet d’une authentification Bearer facultative destinée aux agents.
 
-## Outils d’écriture et bootstrap login
+## Outils d’écriture et amorçage de la connexion
 
 Les outils marqués `"safety": "write"` exigent `NENE_MCP_BEARER_TOKEN` dans l’env du processus MCP ; sans ce jeton, ils sont bloqués **avant l’envoi de toute requête HTTP** (fail-closed).
 
@@ -104,6 +104,6 @@ La route `/session/login` de NeNe accepte les POST non authentifiés, mais nene-
 
 ## Voir aussi
 
-- [Intégrer avec NeNe](/fr/howto/integrate-nene)
+- [Intégrer nene-mcp à NeNe](/fr/howto/integrate-nene)
 - [Outils d’écriture & Bearer](/fr/howto/write-tools-bearer)
 - [Exemple catalogue health](/fr/howto/health-catalog-example)

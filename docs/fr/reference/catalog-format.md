@@ -1,8 +1,8 @@
-# Tool catalog JSON
+# JSON du catalogue d'outils
 
 Format du catalogue commité dans le dépôt, compatible avec le `docs/mcp/tools.json` de NENE2.
 
-## Top-level shape
+## Structure de premier niveau
 
 ```json
 {
@@ -29,7 +29,7 @@ Format du catalogue commité dans le dépôt, compatible avec le `docs/mcp/tools
 }
 ```
 
-## Rules
+## Règles
 
 | Champ | Règle |
 | --- | --- |
@@ -40,7 +40,7 @@ Format du catalogue commité dans le dépôt, compatible avec le `docs/mcp/tools
 | `source.operationId` | Doit correspondre à l'`operationId` OpenAPI pour la traçabilité |
 | `inputSchema` | Objet JSON Schema destiné aux clients MCP |
 
-## Path parameters
+## Paramètres de chemin
 
 Utilisez `{param}` dans `path` ; fournissez les valeurs dans les arguments de `tools/call`. nene-mcp encode chaque valeur pour l'URL.
 
@@ -48,7 +48,7 @@ Utilisez `{param}` dans `path` ; fournissez les valeurs dans les arguments de `t
 
 ## Paramètres de requête (GET)
 
-Pour les outils `GET`, les arguments **non consommés** par des jetons `{path}` sont ajoutés sous forme de **chaîne de requête** (`http_build_query`).
+Pour les outils `GET`, les arguments **non consommés** par des jetons `{param}` sont ajoutés sous forme de **chaîne de requête** (`http_build_query`).
 
 Exemple d'entrée de catalogue :
 
@@ -86,10 +86,10 @@ Pour les outils POST, PUT et PATCH, les arguments restants deviennent le corps J
 
 Ne marquez **pas** `"safety": "read"` un **POST** protégé par Bearer en comptant sur le fail-closed : si aucun jeton n'est défini, nene-mcp enverra la requête sans Bearer et l'API renverra 401. Voir [Outils d'écriture & Bearer — libellé safety vs méthode HTTP](/fr/howto/write-tools-bearer#libelle-safety-vs-methode-http).
 
-## Validation errors
+## Erreurs de validation
 
 Un JSON invalide, des noms en double ou des champs obligatoires manquants font échouer `tools/list` avec une erreur JSON-RPC sans information sensible.
 
-## Sample
+## Exemple
 
 Exemple health NeNe complet : [Exemple catalogue health NeNe](/fr/howto/health-catalog-example).

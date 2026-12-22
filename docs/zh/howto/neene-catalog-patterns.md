@@ -48,7 +48,7 @@ nene-mcp 会将 `path` 中的每个 `{name}` 占位符替换为对应的参数�
 
 **不要**在基础 URL 为主机根路径时只把前缀写进目录路径，除非这与 NeNe 的实际路由方式一致。
 
-## Session Cookie 认证（TODO 示例）
+## 会话 cookie 认证（TODO 示例）
 
 NeNe 的 OpenAPI 在 `/todo/*` 以及 `/session/login` 之后的调用上声明了 **`sessionCookie`**，而不是 Bearer。
 

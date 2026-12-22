@@ -1,4 +1,4 @@
-# Environment variables
+# 环境变量
 
 | 变量 | 是否必需 | 说明 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 
 见[中小企业采用检查清单](/zh/explanation/smb-adoption-checklist)。
 
-## NENE2 aliases
+## NENE2 别名
 
 为保持兼容，也接受以下别名：
 
@@ -25,14 +25,14 @@
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
-## Behavior notes
+## 行为说明
 
 - 省略 `NENE_MCP_TOOLS_JSON` → 只列出 `nene_mcp_about`
 - 目录路径无效 → `tools/list` 失败并返回 JSON-RPC 错误
 - Bearer 令牌绝不会出现在工具响应或日志中
 - `NENE_MCP_LOG=stderr` 绝不会写入 stdout（JSON-RPC 通信保持干净）
 
-## Example (Cursor)
+## 示例（Cursor）
 
 ```json
 "env": {

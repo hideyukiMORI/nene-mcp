@@ -1,4 +1,4 @@
-# Intégrer avec NeNe
+# Intégrer nene-mcp à NeNe
 
 nene-mcp ne contient **aucun code spécifique à NeNe**. NeNe est un hôte parmi d’autres, qui fournit un document OpenAPI et `docs/mcp/tools.json`.
 
@@ -20,7 +20,7 @@ composer require hideyukimori/nene-mcp:^0.1
 ## Prérequis
 
 - Application NeNe exécutée en local (Docker ou PHP installé sur l'hôte)
-- Extension PHP **ext-intl** sur l'hôte NeNe si vous utilisez les images Docker NeNe
+- Extension PHP **ext-intl** sur l'hôte si vous exécutez NeNe sans Docker (les images Docker NeNe l'incluent)
 - Chemins **absolus** dans la configuration de l'hôte MCP ([Configuration Cursor](/fr/tutorial/cursor-setup))
 
 ## Étapes
@@ -50,7 +50,7 @@ Cette valeur doit correspondre à l’URL à laquelle NeNe répond réellement (
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
-## Lacunes bootstrap
+## Problèmes de mise en route de NeNe
 
 Si les prérequis Docker ou les extensions de NeNe bloquent l'intégration, ouvrez des Issues dans le **dépôt NeNe** : nene-mcp ne documente que le pont.
 

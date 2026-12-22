@@ -1,4 +1,4 @@
-# Ecosystem map
+# 生态系统地图
 
 nene-mcp 是 hideyukiMORI 的 NeNe / NENE2 生态系统的组成部分。
 
@@ -10,7 +10,7 @@ nene-mcp 是 hideyukiMORI 的 NeNe / NENE2 生态系统的组成部分。
 | **nene2-js** | 用于 NENE2 JSON API 的 TypeScript 客户端 | [hideyukimori.github.io/nene2-js](https://hideyukimori.github.io/nene2-js/) |
 | **nene2-python** | NENE2 的 Python 移植版（功能对等） | [GitHub](https://github.com/hideyukiMORI/nene2-python) |
 
-## Boundaries
+## 职责边界
 
 ```text
 Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agents
@@ -22,7 +22,7 @@ Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agent
 - **nene2-js** 负责在 Node/浏览器中进行带类型的 fetch 请求，不负责 MCP
 - **nene-mcp** 负责 stdio MCP 传输和 HTTP 代理，不负责框架核心
 
-## Install matrix
+## 安装对照表
 
 | 目标 | 包 |
 | --- | --- |
@@ -30,6 +30,6 @@ Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agent
 | PHP API 框架 | `composer require hideyukimori/nene2` |
 | 用于 NENE2 REST 的 TS 客户端 | `npm i @hideyukimori/nene2-client` |
 
-## Cross-links
+## 相互链接
 
 编写集成文档时，请链接到相关项目的文档，而不要重复说明框架的内部细节。

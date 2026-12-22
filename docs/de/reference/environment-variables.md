@@ -1,4 +1,4 @@
-# Environment variables
+# Umgebungsvariablen
 
 | Variable | Erforderlich | Beschreibung |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 
 Siehe [SMB-Einführungscheckliste](/explanation/smb-adoption-checklist).
 
-## NENE2 aliases
+## NENE2-Aliase
 
 Aus Kompatibilitätsgründen akzeptiert:
 
@@ -25,14 +25,14 @@ Aus Kompatibilitätsgründen akzeptiert:
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
-## Behavior notes
+## Hinweise zum Verhalten
 
 - Ohne `NENE_MCP_TOOLS_JSON` → nur `nene_mcp_about` wird aufgelistet
 - Ungültiger Katalogpfad → `tools/list` schlägt mit einem JSON-RPC-Fehler fehl
 - Das Bearer-Token erscheint nie in Tool-Antworten oder in Logs
 - `NENE_MCP_LOG=stderr` schreibt nie auf stdout (die JSON-RPC-Verbindung bleibt sauber)
 
-## Example (Cursor)
+## Beispiel (Cursor)
 
 ```json
 "env": {

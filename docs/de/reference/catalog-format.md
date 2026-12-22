@@ -48,7 +48,7 @@ Verwenden Sie `{param}` in `path` und übergeben Sie die Werte in den `tools/cal
 
 ## Query-Parameter (GET)
 
-Bei `GET`-Tools werden Argumente, die **nicht** als `{path}`-Token **verbraucht** werden, als **Query-String** angehängt (`http_build_query`).
+Bei `GET`-Tools werden Argumente, die **nicht** als `{param}`-Token **verbraucht** werden, als **Query-String** angehängt (`http_build_query`).
 
 Beispiel für einen Katalogeintrag:
 
@@ -84,7 +84,7 @@ Bei POST-, PUT- und PATCH-Tools werden die übrigen Argumente zum JSON-Body (nic
 | GET | Bearer erforderlich | `read` + `NENE_MCP_BEARER_TOKEN` in der MCP-env setzen |
 | POST / PUT / PATCH / DELETE | Bearer erforderlich | **`write`** (fail-closed ohne Bearer in der env) |
 
-Kennzeichnen Sie ein Bearer-geschütztes **POST** **nicht** als `"safety": "read"` in der Erwartung, dass es fail-closed blockiert wird – nene-mcp sendet die Anfrage ohne Bearer-Token, wenn keines gesetzt ist, und die API antwortet mit 401. Siehe [Schreib-Tools & Bearer – Safety-Label vs HTTP-Methode](/de/howto/write-tools-bearer#safety-label-vs-http-methode).
+Kennzeichnen Sie ein Bearer-geschütztes **POST** **nicht** als `"safety": "read"` in der Erwartung, dass es fail-closed blockiert wird – nene-mcp sendet die Anfrage ohne Bearer-Token, wenn keines gesetzt ist, und die API antwortet mit 401. Siehe [Schreib-Tools & Bearer – Safety-Label vs HTTP-Methode](/de/howto/write-tools-bearer#safety-label-vs-http-method).
 
 ## Validierungsfehler
 

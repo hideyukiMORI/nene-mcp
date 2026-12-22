@@ -1,4 +1,4 @@
-# Environment variables
+# Variables d'environnement
 
 | Variable | Obligatoire | Description |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 
 Voir la [liste de contrôle d'adoption pour les PME](/fr/explanation/smb-adoption-checklist).
 
-## NENE2 aliases
+## Alias NENE2
 
 Acceptés par souci de compatibilité :
 
@@ -25,14 +25,14 @@ Acceptés par souci de compatibilité :
 | `NENE_MCP_API_BASE_URL` | `NENE2_LOCAL_API_BASE_URL` |
 | `NENE_MCP_TOOLS_JSON` | `NENE2_LOCAL_TOOLS_JSON` |
 
-## Behavior notes
+## Notes sur le comportement
 
 - Sans `NENE_MCP_TOOLS_JSON` → seul `nene_mcp_about` est listé
 - Chemin de catalogue invalide → `tools/list` échoue avec une erreur JSON-RPC
 - Le jeton Bearer n'apparaît jamais dans les réponses des outils ni dans les journaux
 - `NENE_MCP_LOG=stderr` n'écrit jamais sur stdout (le flux JSON-RPC reste propre)
 
-## Example (Cursor)
+## Exemple (Cursor)
 
 ```json
 "env": {

@@ -1,15 +1,15 @@
-# Other platforms
+# Andere Plattformen
 
 Dieselbe stdio-MCP-Bridge funktioniert mit **jeder HTTP-API**, sofern Sie einen NENE2-kompatiblen Katalog bereitstellen.
 
-## PHP frameworks
+## PHP-Frameworks
 
 | Stack | Vorgehen |
 | --- | --- |
 | Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`; Basis-URL auf Ihre Anwendung richten |
 | Reines PHP | `vendor/bin/nene-mcp` aus einem Bridge-Repository oder direkt aus der Anwendung ausführen |
 
-## Other languages
+## Andere Sprachen
 
 Betreiben Sie nene-mcp als **PHP-Sidecar-Prozess** neben APIs in Node, Python oder Go:
 
@@ -17,7 +17,7 @@ Betreiben Sie nene-mcp als **PHP-Sidecar-Prozess** neben APIs in Node, Python od
 2. `tools.json` aus OpenAPI generieren oder von Hand schreiben
 3. Der MCP-Host startet `php /path/to/vendor/bin/nene-mcp`
 
-## Pattern B — vanilla bridge repo
+## Muster B – eigenständiges Bridge-Repository
 
 Feldversuch 7 hat dieses Muster (ein separates Bridge-Verzeichnis) in einer Umgebung ohne Framework validiert:
 
@@ -30,12 +30,13 @@ my-api-bridge/
 
 Ihre API kann in einer beliebigen Sprache geschrieben sein; nur der MCP-Prozess benötigt PHP 8.2+.
 
-## Non-goals
+## Nicht-Ziele
 
 - nene-mcp enthält keine Laravel-/Symfony-Adapter
 - nene-mcp generiert Kataloge nicht automatisch aus OpenAPI (nutzen Sie die Werkzeuge von NENE2/NeNe oder pflegen Sie das JSON von Hand)
 
-## Related
+## Verwandte Themen
 
 - [NeNe integrieren](/howto/integrate-nene)
+- [Beispiel für eine Bearer-native Bridge](/howto/bearer-native-bridge-example)
 - [Format des Tool-Katalogs](/reference/catalog-format)

@@ -13,7 +13,7 @@
                                             └──────────────────┘
 ```
 
-## Components
+## Composants
 
 | Élément | Rôle |
 | --- | --- |
@@ -22,7 +22,7 @@
 | `JsonToolCatalog` | Charge et valide `tools.json` |
 | `NativeMcpHttpClient` | Envoie les requêtes HTTP vers l'URL de base ; lit le jeton Bearer dans l'env ; ne suit pas les redirections |
 
-## Tool execution flow
+## Flux d'exécution d'un outil
 
 1. L'hôte MCP envoie `tools/call` avec le nom de l'outil et les arguments
 2. Le serveur résout l'outil à partir du catalogue

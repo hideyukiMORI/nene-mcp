@@ -12,7 +12,7 @@ Write tool "myTool" requires bearer authentication. Set NENE_MCP_BEARER_TOKEN in
 
 Cela évite des écritures anonymes silencieuses lorsqu’un opérateur oublie de configurer l’authentification.
 
-## Où mettre le token
+## Où placer le jeton
 
 | OK | Interdit |
 | --- | --- |
@@ -20,7 +20,7 @@ Cela évite des écritures anonymes silencieuses lorsqu’un opérateur oublie d
 | Environnement OS du processus MCP | Commits git |
 | Gestionnaire de secrets → env à l'exécution | Sortie `nene_mcp_about` |
 
-## Obtenir un token
+## Obtenir un jeton
 
 Suivez ce que définit le **schéma de sécurité OpenAPI** de votre API :
 
@@ -34,13 +34,13 @@ nene-mcp transmet le jeton sous la forme `Authorization: Bearer …` dans les ap
 
 Les mots de passe que des outils de login ou d’écriture reçoivent dans les arguments de `tools/call` sont exposés dans les **journaux de l'hôte MCP et les transcriptions de l'agent**. Utilisez uniquement des comptes de développement ; ne commitez jamais de secrets dans le JSON du catalogue ni dans git.
 
-## Outils read
+## Outils de lecture
 
 Les outils `safety: read` n’exigent pas de jeton Bearer dans nene-mcp ; si la variable est définie, le jeton est aussi envoyé sur les requêtes GET.
 
 **GET protégé par Bearer :** si l’API renvoie **401** sur un outil de lecture, définissez quand même `NENE_MCP_BEARER_TOKEN` : nene-mcp ne bloque pas l’appel en l’absence de jeton, mais l’API hôte applique toujours l’authentification. Voir l’[exemple de pont nativement Bearer](/fr/howto/bearer-native-bridge-example).
 
-## Libellé safety vs méthode HTTP
+## Libellé `safety` et méthode HTTP
 
 Le fail-closed de nene-mcp ne s’applique que si la valeur `safety` du catalogue n’est **pas** `read`. nene-mcp ne déduit **pas** l’authentification à partir d’OpenAPI : c’est l’opérateur qui définit le libellé.
 

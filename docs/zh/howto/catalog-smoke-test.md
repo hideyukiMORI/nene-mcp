@@ -1,4 +1,4 @@
-# 目录 smoke 测试
+# 目录冒烟测试
 
 在暴露写入工具前验证 MCP 的连接配置。
 
@@ -22,7 +22,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getHealt
 
 预期：结构化内容中包含 `statusCode` 和 JSON `body`。
 
-## 2b. 工具数量（部分目录）
+## 2b. 工具数量检查清单（避免目录不完整）
 
 执行 `tools/list` 后，确认团队预期的**每一个**业务工具都已列出，而不只是 health 工具：
 
@@ -50,5 +50,5 @@ tools/ft-runner.sh write-failclosed /tmp/ft-write
 | HTTP 连接被拒绝 | 应用未运行或基础 URL 错误 |
 | 名称重复错误 | 两个工具使用了相同的 `name`（v0.1.3+） |
 | 读取工具返回 HTTP 401 | GET 受 Bearer 保护 — 设置 `NENE_MCP_BEARER_TOKEN`（[原生 Bearer 桥接示例](/zh/howto/bearer-native-bridge-example)） |
-| 变更类工具返回 HTTP 401，且没有 JSON-RPC Bearer 错误 | POST/PUT 被标为 `safety: read` — 改用 `write` 或设置 `NENE_MCP_BEARER_TOKEN`（[safety 与方法的关系](/zh/howto/write-tools-bearer#safety-标签与-http-方法)） |
+| 变更类工具返回 HTTP 401，且没有 JSON-RPC Bearer 错误 | POST/PUT 被标为 `safety: read` — 改用 `write` 或设置 `NENE_MCP_BEARER_TOKEN`（[safety 与方法的关系](/zh/howto/write-tools-bearer#safety-label-vs-http-method)） |
 | AI 代理报告“工具缺失” | 部署的目录不完整 — 执行工具数量检查（§2b） |

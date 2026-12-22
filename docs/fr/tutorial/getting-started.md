@@ -31,7 +31,7 @@ composer install
 composer test
 ```
 
-## Day 0 — about uniquement
+## Jour 0 — test de fumée avec about uniquement
 
 Tant que `tools.json` n'existe pas, omettez `NENE_MCP_TOOLS_JSON`. Le serveur MCP démarre alors avec le seul outil intégré en lecture seule, `nene_mcp_about` :
 
@@ -40,8 +40,8 @@ export NENE_MCP_API_BASE_URL=http://localhost:8080
 printf '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n' | php vendor/bin/nene-mcp
 ```
 
-## Suite
+## Étapes suivantes
 
 - [Configuration Cursor / MCP](/fr/tutorial/cursor-setup)
-- [Intégrer avec NeNe](/fr/howto/integrate-nene)
+- [Intégrer nene-mcp à NeNe](/fr/howto/integrate-nene)
 - [Variables d'environnement](/fr/reference/environment-variables)

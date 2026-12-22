@@ -21,7 +21,7 @@ Utilisez des **chemins absolus** pour les arguments de `php` et pour `NENE_MCP_T
 }
 ```
 
-## Smoke sans catalogue
+## Test de fumée sans catalogue
 
 Omettez `NENE_MCP_TOOLS_JSON` tant que le fichier de catalogue n’existe pas :
 

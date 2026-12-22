@@ -1,8 +1,8 @@
-# MCP protocol surface
+# MCP-Protokolloberfläche
 
 nene-mcp implementiert eine **Teilmenge** von MCP über JSON-RPC mit Zeilenumbruch als Trennzeichen auf stdio.
 
-## Supported methods
+## Unterstützte Methoden
 
 | Methode | Beschreibung |
 | --- | --- |
@@ -13,13 +13,13 @@ nene-mcp implementiert eine **Teilmenge** von MCP über JSON-RPC mit Zeilenumbru
 
 Nicht unterstützte Methoden liefern den JSON-RPC-Fehler `-32601`.
 
-## Built-in tool
+## Integriertes Tool
 
 | Name | Safety | Beschreibung |
 | --- | --- | --- |
 | `nene_mcp_about` | read | Paketversion, PHP-Version, aufgelöste Pfade (keine Secrets) |
 
-## Tool list shape
+## Aufbau der Tool-Liste
 
 Jedes Tool enthält:
 
@@ -27,7 +27,7 @@ Jedes Tool enthält:
 - `inputSchema` (JSON Schema)
 - `annotations.readOnlyHint` – `true`, wenn `safety: read`
 
-## tools/call result
+## Ergebnis von tools/call
 
 HTTP-basierte Tools geben strukturierten Inhalt zurück:
 
@@ -47,6 +47,6 @@ Kann die TCP-/HTTP-Schicht eine Anfrage nicht abschließen (Verbindung abgelehnt
 
 Prüfen Sie `NENE_MCP_API_BASE_URL` mit dem [Katalog-Smoke-Test](/howto/catalog-smoke-test), bevor Sie Schreib-Tools aktivieren.
 
-## Protocol version
+## Protokollversion
 
 `initialize` meldet `protocolVersion: 2024-11-05`.

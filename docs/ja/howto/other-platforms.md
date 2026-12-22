@@ -1,4 +1,4 @@
-# その他プラットフォーム
+# その他のプラットフォーム
 
 NENE2 互換カタログがあれば **任意の HTTP API** で同じ stdio ブリッジが使えます。
 
@@ -19,7 +19,7 @@ Node、Python、Go などの API の隣で、nene-mcp を**サイドカーの PH
 
 ## Pattern B — 素の PHP のブリッジ用リポジトリ
 
-[Integration: other platforms（英語）](/integration/other-platforms) の Pattern B で、API とは別にブリッジ用ディレクトリを置くパターンです。これに対し Pattern A では、API のプロジェクト自体に Composer で nene-mcp をインストールします。Pattern B は、フレームワークを使わない環境で、フィールドトライアル 7（FT7）により検証済みです。**Bearer ネイティブ**な在庫管理 API の手順（NeNe のセッション Cookie との対比）は、[Bearer ネイティブ bridge 例](/ja/howto/bearer-native-bridge-example) を参照してください。
+[Integration: other platforms（英語）](/integration/other-platforms) の Pattern B で、API とは別にブリッジ用ディレクトリを置くパターンです。これに対し Pattern A では、API のプロジェクト自体に Composer で nene-mcp をインストールします。Pattern B は、フレームワークを使わない環境で、フィールドトライアル 7（FT7）により検証済みです。**Bearer ネイティブ**な在庫管理 API の手順（NeNe のセッション Cookie との対比）は、[Bearer ネイティブブリッジの例](/ja/howto/bearer-native-bridge-example) を参照してください。
 
 ```text
 my-api-bridge/
@@ -38,5 +38,5 @@ API の言語は問いません。PHP 8.2+ が必要なのは MCP プロセス�
 ## 関連
 
 - [NeNe 連携](/ja/howto/integrate-nene)
-- [Bearer ネイティブ bridge 例](/ja/howto/bearer-native-bridge-example)
+- [Bearer ネイティブブリッジの例](/ja/howto/bearer-native-bridge-example)
 - [ツールカタログ JSON](/ja/reference/catalog-format)

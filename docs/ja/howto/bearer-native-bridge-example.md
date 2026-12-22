@@ -1,4 +1,4 @@
-# Bearer ネイティブ bridge 例
+# Bearer ネイティブブリッジの例
 
 API がセッション Cookie ではなく **`Authorization: Bearer`** を使う場合は、env に設定した固定トークンで **認証付きの読み取りと書き込み** を MCP 経由で実行できます。Cookie ベースのホストについては、[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照してください。
 
@@ -21,7 +21,7 @@ mkdir inventory-bridge && cd inventory-bridge
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-サイドカー構成については、[その他プラットフォーム](/ja/howto/other-platforms) を参照してください。
+サイドカー構成については、[その他のプラットフォーム](/ja/howto/other-platforms) を参照してください。
 
 ## 2. Bearer トークンを取得する（MCP の外で）
 
@@ -162,4 +162,4 @@ GET の絞り込み（任意）— 検索ツールの `inputSchema` に `"sku"` 
 
 - [書き込みツールと Bearer](/ja/howto/write-tools-bearer)
 - [NeNe カタログパターン](/ja/howto/neene-catalog-patterns) — Cookie 認証のホスト
-- [その他プラットフォーム](/ja/howto/other-platforms)
+- [その他のプラットフォーム](/ja/howto/other-platforms)
