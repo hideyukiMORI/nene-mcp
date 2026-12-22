@@ -4,7 +4,7 @@ nene-mcp targets an **international audience**. Public surfaces use **English as
 
 ## Documentation site (VitePress)
 
-Published at [hideyukimori.github.io/nene-mcp](https://hideyukimori.github.io/nene-mcp/).
+Published at [ayane.co.jp/en/docs/nene-mcp](https://ayane.co.jp/en/docs/nene-mcp/). The old GitHub Pages site (hideyukimori.github.io/nene-mcp) now only redirects there (`tools/pages-redirect.mjs`).
 
 | Locale | Path | Role |
 | --- | --- | --- |

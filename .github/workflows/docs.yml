@@ -28,6 +28,8 @@ jobs:
       - run: npm run docs:build
         env:
           GITHUB_ACTIONS: true
+      - name: Replace site with redirects to ayane.co.jp
+        run: node tools/pages-redirect.mjs .vitepress/dist nene-mcp /nene-mcp/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
