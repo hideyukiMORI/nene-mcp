@@ -20,11 +20,11 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getHealt
   | php vendor/bin/nene-mcp
 ```
 
-Attendu : `statusCode` et JSON `body`.
+Attendu : `statusCode` et `body` JSON dans le contenu structuré.
 
 ## 2b. Nombre d'outils (catalogue partiel)
 
-Après `tools/list`, confirmez que **tous** les outils métier attendus sont présents — pas seulement health. [Exemple bridge Bearer-native](/fr/howto/bearer-native-bridge-example).
+Après `tools/list`, confirmez que **tous** les outils métier attendus sont présents — pas seulement health. Voir l'[exemple de pont nativement Bearer](/fr/howto/bearer-native-bridge-example).
 
 ## 3. Harness d'automation
 
@@ -37,8 +37,8 @@ tools/ft-runner.sh write-failclosed /tmp/ft-write
 
 | Symptôme | Cause |
 | --- | --- |
-| Erreur `tools/list` | Chemin catalogue invalide |
-| Connexion refusée | App arrêtée ou mauvaise URL |
-| Nom dupliqué | Deux tools avec le même `name` |
-| Read HTTP 401 | GET Bearer — `NENE_MCP_BEARER_TOKEN` |
+| Erreur `tools/list` au démarrage | Chemin du catalogue invalide ou manquant |
+| Connexion refusée | Application arrêtée ou URL de base erronée |
+| Nom dupliqué | Deux outils avec le même `name` |
+| HTTP 401 sur un outil de lecture | GET protégé par Bearer — définir `NENE_MCP_BEARER_TOKEN` |
 | Outil manquant | Catalogue partiel — §2b |

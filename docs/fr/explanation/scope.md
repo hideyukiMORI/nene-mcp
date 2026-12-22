@@ -1,34 +1,34 @@
 # Scope & mission
 
-nene-mcp is a **standalone Composer MCP bridge** for the NeNe ecosystem and generic HTTP apps.
+nene-mcp est un **pont MCP autonome distribué via Composer** pour l’écosystème NeNe et les applications HTTP génériques.
 
 ## Mission
 
-Integrators add `composer require hideyukimori/nene-mcp`, configure MCP, and trust read/write HTTP proxy behavior **without reading source**.
+Les intégrateurs exécutent `composer require hideyukimori/nene-mcp`, configurent MCP et peuvent se fier au comportement du proxy HTTP en lecture et en écriture **sans lire le code source**.
 
 ## In scope
 
-- stdio JSON-RPC MCP server (`initialize`, `tools/list`, `tools/call`)
-- NENE2-compatible committed `tools.json` catalogs
-- HTTP proxy to configured base URL + catalog paths
-- Built-in `nene_mcp_about` metadata tool
-- Fail-closed write tools, redirect SSRF mitigation, catalog validation
+- Serveur MCP JSON-RPC sur stdio (`initialize`, `tools/list`, `tools/call`)
+- Catalogues `tools.json` versionnés, compatibles NENE2
+- Proxy HTTP vers l'URL de base configurée + les chemins du catalogue
+- Outil de métadonnées intégré `nene_mcp_about`
+- Outils d'écriture fail-closed, atténuation du SSRF par redirection, validation du catalogue
 
 ## Out of scope
 
-- NeNe framework core changes (file Issues in NeNe repo)
-- Automatic OpenAPI → tools.json codegen (host responsibility)
-- Non-stdio MCP transports (HTTP/SSE server mode)
-- End-user UI or localization of MCP error strings
+- Modifications du cœur du framework NeNe (ouvrir des Issues dans le dépôt NeNe)
+- Génération automatique OpenAPI → tools.json (à la charge de l'hôte)
+- Transports MCP autres que stdio (mode serveur HTTP/SSE)
+- Interface pour les utilisateurs finaux ou localisation des messages d'erreur MCP
 
 ## Philosophy
 
-Inherited from [NeNe](https://github.com/hideyukiMORI/NeNe):
+Héritée de [NeNe](https://github.com/hideyukiMORI/NeNe) :
 
-- Small, explicit, reviewable
-- OpenAPI / catalog as contract
-- Issue-driven changes, narrow PRs
-- MCP as **plugin-style** Composer package — not framework core
+- Petit, explicite, facile à relire
+- OpenAPI / le catalogue comme contrat
+- Changements pilotés par les Issues, PR ciblées
+- MCP sous forme de paquet Composer **de type plugin**, hors du cœur du framework
 
 ## Related
 

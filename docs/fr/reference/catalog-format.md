@@ -1,6 +1,6 @@
 # Tool catalog JSON
 
-Committed catalog format compatible with NENE2 `docs/mcp/tools.json`.
+Format de catalogue versionné, compatible avec le `docs/mcp/tools.json` de NENE2.
 
 ## Top-level shape
 
@@ -33,17 +33,17 @@ Committed catalog format compatible with NENE2 `docs/mcp/tools.json`.
 
 | Field | Rule |
 | --- | --- |
-| `name` | Unique across catalog (enforced v0.1.3+) |
-| `safety` | `read` or `write` (non-read requires Bearer) |
-| `source.type` | Must be `openapi` in JSON catalogs |
-| `source.path` | Relative path preferred; appended to base URL |
-| `inputSchema` | JSON Schema object for MCP clients |
+| `name` | Unique dans tout le catalogue (imposé à partir de la v0.1.3) |
+| `safety` | `read` ou `write` (toute valeur autre que « read » exige un Bearer) |
+| `source.type` | Doit valoir `openapi` dans les catalogues JSON |
+| `source.path` | Chemin relatif de préférence ; ajouté à l'URL de base |
+| `inputSchema` | Objet JSON Schema destiné aux clients MCP |
 
 ## Path parameters
 
-Use `{param}` in `path`; provide values in `tools/call` arguments.
+Utilisez `{param}` dans `path` ; fournissez les valeurs dans les arguments de `tools/call`.
 
-**NeNe :** chemins comme `/todo/item/id_{id}` — copier le chemin OpenAPI tel quel. Voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
+**NeNe :** chemins comme `/todo/item/id_{id}` — copiez le chemin OpenAPI tel quel, et non `/todo/item/{id}`. Voir [Motifs catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Paramètres de requête (GET)
 
@@ -51,7 +51,7 @@ Pour les outils **GET**, les arguments non utilisés dans `{path}` deviennent un
 
 ## Validation errors
 
-Invalid JSON, duplicate names, or missing required fields fail at `tools/list` with a safe JSON-RPC error.
+Un JSON invalide, des noms en double ou des champs obligatoires manquants font échouer `tools/list` avec une erreur JSON-RPC sûre.
 
 ## Sample
 

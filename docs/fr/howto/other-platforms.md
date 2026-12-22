@@ -1,25 +1,25 @@
 # Other platforms
 
-The same stdio MCP bridge works for **any HTTP API** when you provide a NENE2-compatible catalog.
+Le même pont MCP stdio fonctionne avec **n'importe quelle API HTTP** dès lors que vous fournissez un catalogue compatible NENE2.
 
 ## PHP frameworks
 
 | Stack | Approach |
 | --- | --- |
-| Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`; point base URL at your app |
-| Vanilla PHP | Bridge repo or app `vendor/bin/nene-mcp` |
+| Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp` ; faites pointer l'URL de base vers votre application |
+| Vanilla PHP | Dépôt passerelle ou `vendor/bin/nene-mcp` de l'application |
 
 ## Other languages
 
-Run nene-mcp as a **sidecar PHP process** next to Node, Python, or Go APIs:
+Exécutez nene-mcp comme **processus PHP annexe (sidecar)** à côté d'API Node, Python ou Go :
 
-1. API exposes OpenAPI-documented REST
-2. Generate or hand-write `tools.json` from OpenAPI
-3. MCP host spawns `php /path/to/vendor/bin/nene-mcp`
+1. L'API expose des endpoints REST documentés avec OpenAPI
+2. Générez ou rédigez à la main `tools.json` à partir d'OpenAPI
+3. L'hôte MCP lance `php /path/to/vendor/bin/nene-mcp`
 
 ## Pattern B — vanilla bridge repo
 
-Field Trial 7 validated a framework-free clone:
+L'essai sur le terrain 7 a validé un clone sans framework :
 
 ```text
 my-api-bridge/
@@ -28,14 +28,14 @@ my-api-bridge/
 └── .cursor/mcp.json       # spawns vendor/bin/nene-mcp
 ```
 
-Your API stays in any language; only the MCP process requires PHP 8.2+.
+Votre API peut rester dans n'importe quel langage ; seul le processus MCP requiert PHP 8.2+.
 
 ## Non-goals
 
-- nene-mcp does not embed Laravel/Symfony adapters
-- nene-mcp does not generate catalogs from OpenAPI automatically (use NENE2/NeNe tooling or hand-maintain JSON)
+- nene-mcp n'embarque pas d'adaptateurs Laravel/Symfony
+- nene-mcp ne génère pas automatiquement de catalogues à partir d'OpenAPI (utilisez l'outillage NENE2/NeNe ou maintenez le JSON à la main)
 
 ## Related
 
-- [Integrate with NeNe](/howto/integrate-nene)
-- [Tool catalog format](/reference/catalog-format)
+- [Intégrer avec NeNe](/howto/integrate-nene)
+- [Format du catalogue d’outils](/reference/catalog-format)

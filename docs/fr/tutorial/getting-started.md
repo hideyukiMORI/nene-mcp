@@ -1,6 +1,6 @@
 # Premiers pas
 
-nene-mcp ajoute **stdio MCP** à toute API HTTP via un catalogue compatible NENE2.
+nene-mcp ajoute **MCP sur stdio** à toute API HTTP via un catalogue compatible NENE2.
 
 ## Prérequis
 
@@ -14,17 +14,17 @@ nene-mcp ajoute **stdio MCP** à toute API HTTP via un catalogue compatible NENE
 composer require hideyukimori/nene-mcp
 ```
 
-Publié sur [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Épingler une version :
+Publié sur [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Figez une version pour des essais sur le terrain reproductibles :
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-Consultez [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) ou [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases). Si les docs affichent une version plus récente que Packagist, utilisez le **dernier tag publié** jusqu’à synchronisation.
+Consultez [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) ou [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) pour connaître le dernier tag. Si les docs affichent une version plus récente que Packagist, utilisez le **dernier tag publié** jusqu’à la synchronisation de Packagist.
 
 ## Day 0 — about uniquement
 
-Sans `NENE_MCP_TOOLS_JSON`, seul `nene_mcp_about` :
+Sans `NENE_MCP_TOOLS_JSON`, seul l'outil intégré en lecture seule `nene_mcp_about` est exposé :
 
 ```bash
 export NENE_MCP_API_BASE_URL=http://localhost:8080

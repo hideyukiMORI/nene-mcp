@@ -17,21 +17,21 @@
 
 | Piece | Role |
 | --- | --- |
-| `StdioMcpServer` | JSON-RPC loop: initialize, tools/list, tools/call |
-| `MergedCatalog` | Built-in tools + optional JSON catalog |
-| `JsonToolCatalog` | Loads and validates `tools.json` |
-| `NativeMcpHttpClient` | HTTP to base URL; Bearer from env; no redirect follow |
+| `StdioMcpServer` | Boucle JSON-RPC : initialize, tools/list, tools/call |
+| `MergedCatalog` | Outils intégrés + catalogue JSON facultatif |
+| `JsonToolCatalog` | Charge et valide `tools.json` |
+| `NativeMcpHttpClient` | HTTP vers l'URL de base ; Bearer lu dans l'env ; redirections non suivies |
 
 ## Tool execution flow
 
-1. MCP host sends `tools/call` with tool name + arguments
-2. Server resolves tool from catalog
-3. **Write** tools check `hasAuthentication()` — fail if no Bearer
-4. HTTP method/path from catalog `source`; path params interpolated
-5. Response wrapped as MCP structured content (`statusCode`, `body`, …)
+1. L'hôte MCP envoie `tools/call` avec le nom de l'outil et les arguments
+2. Le serveur résout l'outil à partir du catalogue
+3. Les outils d'**écriture** vérifient `hasAuthentication()` et échouent sans Bearer
+4. La méthode et le chemin HTTP viennent de `source` dans le catalogue ; les paramètres de chemin sont interpolés
+5. La réponse est encapsulée en contenu structuré MCP (`statusCode`, `body`, …)
 
 ## Configuration
 
-All runtime config via **environment variables** — no config files in the package.
+Toute la configuration d'exécution passe par des **variables d'environnement** ; le paquet ne contient aucun fichier de configuration.
 
-See [Environment variables](/reference/environment-variables).
+Voir [Variables d'environnement](/reference/environment-variables).
