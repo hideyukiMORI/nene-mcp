@@ -1,10 +1,10 @@
 # Field trials
 
-nene-mcp inherits **Field Trial (FT)** methodology from NeNe, NENE2, and nene2-python.
+nene-mcp inherits its **Field Trial (FT)** methodology from NeNe, NENE2, and nene2-python.
 
 ## Purpose
 
-Small, time-boxed integration exercises from a fresh setup. Every friction point becomes a GitHub Issue that drives package or documentation changes.
+Field trials are small, time-boxed integration exercises that start from a fresh setup. Every friction point becomes a GitHub Issue that drives package or documentation changes.
 
 **Goal:** raise product quality — not ship the trial app.
 
@@ -16,7 +16,7 @@ Small, time-boxed integration exercises from a fresh setup. Every friction point
 
 ## For contributors
 
-Full methodology and schedules live in the private mirror; the report template stays in this repo:
+The full methodology and schedules live in the private mirror; the report template stays in this repo:
 
 - private `nene-origin/internal-docs/mcp/field-trials/README.md`
 - private `nene-origin/internal-docs/mcp/field-trials/quality-strategy.md`
@@ -24,7 +24,7 @@ Full methodology and schedules live in the private mirror; the report template s
 
 ## Status
 
-FT1–FT200 individual reports live in the private mirror. See private `nene-origin/internal-docs/mcp/field-trials/index-ft10-200.md` for the FT10–FT200 index.
+Individual reports for FT1–FT200 live in the private mirror. For the FT10–FT200 index, see the private file `nene-origin/internal-docs/mcp/field-trials/index-ft10-200.md`.
 
 ## Run automation locally
 

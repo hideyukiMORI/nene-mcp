@@ -1,6 +1,6 @@
 # NeNe health catalog example
 
-Copy this to `docs/mcp/tools.json` in your NeNe app. Aligned with NeNe `docs/api/openapi.yaml` (`operationId: healthCheck`).
+Copy this to `docs/mcp/tools.json` in your NeNe app. It is aligned with NeNe `docs/api/openapi.yaml` (`operationId: healthCheck`).
 
 ```json
 {

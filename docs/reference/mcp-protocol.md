@@ -7,11 +7,11 @@ nene-mcp implements a **subset** of MCP over newline-delimited JSON-RPC on stdio
 | Method | Description |
 | --- | --- |
 | `initialize` | Returns server info and capabilities |
-| `tools/list` | Built-in + catalog tools |
-| `tools/call` | Execute tool (built-in or HTTP-backed) |
-| `notifications/initialized` | Acknowledged with no response |
+| `tools/list` | Lists built-in and catalog tools |
+| `tools/call` | Executes a tool (built-in or HTTP-backed) |
+| `notifications/initialized` | Accepted; no response is sent |
 
-Unsupported methods return JSON-RPC `-32601`.
+Unsupported methods return JSON-RPC error `-32601`.
 
 ## Built-in tool
 
@@ -45,7 +45,7 @@ HTTP errors set `isError: true` while still returning structured content.
 
 When the TCP/HTTP layer cannot complete a request (connection refused, DNS failure, timeout), `tools/call` returns a JSON-RPC **error** (typically `-32603`) with a short message — not a `result` object with `statusCode`. This differs from HTTP 4xx/5xx responses from a reachable host, which still return structured content with `isError: true`.
 
-Verify `NENE_MCP_API_BASE_URL` with [catalog smoke test](/howto/catalog-smoke-test) before enabling write tools.
+Verify `NENE_MCP_API_BASE_URL` with the [catalog smoke test](/howto/catalog-smoke-test) before enabling write tools.
 
 ## Protocol version
 

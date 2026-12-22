@@ -28,8 +28,8 @@ Accepted for compatibility:
 ## Behavior notes
 
 - Omitting `NENE_MCP_TOOLS_JSON` → only `nene_mcp_about` is listed
-- Invalid catalog path → `tools/list` fails with JSON-RPC error
-- Bearer is never echoed in tool responses or logs on stdout
+- Invalid catalog path → `tools/list` fails with a JSON-RPC error
+- The Bearer token is never echoed in tool responses or logs
 - `NENE_MCP_LOG=stderr` never writes to stdout (JSON-RPC wire stays clean)
 
 ## Example (Cursor)

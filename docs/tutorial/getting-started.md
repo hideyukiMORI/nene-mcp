@@ -1,6 +1,6 @@
 # Getting started
 
-nene-mcp adds **stdio MCP** to any HTTP API using a NENE2-compatible tool catalog.
+nene-mcp uses a NENE2-compatible tool catalog to add **stdio MCP** support to any HTTP API.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ nene-mcp adds **stdio MCP** to any HTTP API using a NENE2-compatible tool catalo
 composer require hideyukimori/nene-mcp
 ```
 
-Published on [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Pin a version for reproducible field trials:
+Published on [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Set a version constraint for more predictable field trials:
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
@@ -33,7 +33,7 @@ composer test
 
 ## Day 0 — about-only smoke
 
-Before `tools.json` exists, omit `NENE_MCP_TOOLS_JSON`. MCP starts with only the built-in read-only tool `nene_mcp_about`:
+Before `tools.json` exists, omit `NENE_MCP_TOOLS_JSON`. The MCP server starts with only the built-in read-only tool `nene_mcp_about`:
 
 ```bash
 export NENE_MCP_API_BASE_URL=http://localhost:8080

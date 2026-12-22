@@ -1,6 +1,6 @@
 # Integrate with NeNe
 
-nene-mcp has **no NeNe-specific code**. NeNe is one host that ships OpenAPI + `docs/mcp/tools.json`.
+nene-mcp has **no NeNe-specific code**. NeNe is just one host app that ships an OpenAPI document and `docs/mcp/tools.json`.
 
 ## Bootstrap NeNe first
 
@@ -26,13 +26,13 @@ composer require hideyukimori/nene-mcp:^0.1
 ## Steps
 
 1. **Expose REST endpoints** with OpenAPI documentation (NeNe convention).
-2. **Commit** `docs/mcp/tools.json` — NENE2-compatible format ([catalog reference](/reference/catalog-format)). Start from [NeNe health catalog example](/howto/health-catalog-example).
+2. **Commit** `docs/mcp/tools.json` — NENE2-compatible format ([catalog reference](/reference/catalog-format)). Start from the [NeNe health catalog example](/howto/health-catalog-example).
 3. **Configure MCP host** with absolute paths to `vendor/bin/nene-mcp` and `tools.json`.
 4. **Smoke-test** read tools ([catalog smoke test](/howto/catalog-smoke-test)) before enabling write tools.
 5. For NeNe TODO / session routes, read [NeNe catalog patterns](/howto/neene-catalog-patterns) (path params, `URI_ROOT`, session vs Bearer).
 
 ::: warning Absolute catalog path
-Use an **absolute** path for `NENE_MCP_TOOLS_JSON`. Relative paths depend on the MCP process working directory — Cursor may start with a cwd where `docs/mcp/tools.json` does not resolve.
+Use an **absolute** path for `NENE_MCP_TOOLS_JSON`. Relative paths depend on the MCP process’s working directory — Cursor may start the process in a directory where `docs/mcp/tools.json` does not resolve.
 :::
 
 ::: info NeNe session cookie limitation
@@ -41,7 +41,7 @@ The stock NeNe sample secures `/todo/*` with **session cookies**. nene-mcp is a 
 
 ## Base URL (`NENE_MCP_API_BASE_URL`)
 
-Must match where NeNe actually serves HTTP (including `URI_ROOT` or reverse-proxy prefix). Example: app at `http://localhost:8080/mybiz/…` → set `NENE_MCP_API_BASE_URL=http://localhost:8080/mybiz` and keep catalog paths like `/health/index`. Wrong prefix → HTTP 404. See [NeNe catalog patterns](/howto/neene-catalog-patterns).
+This value must match the URL where NeNe actually serves HTTP (including any `URI_ROOT` or reverse-proxy prefix). Example: app at `http://localhost:8080/mybiz/…` → set `NENE_MCP_API_BASE_URL=http://localhost:8080/mybiz` and keep catalog paths like `/health/index`. A wrong prefix results in HTTP 404. See [NeNe catalog patterns](/howto/neene-catalog-patterns).
 
 ## Environment aliases
 

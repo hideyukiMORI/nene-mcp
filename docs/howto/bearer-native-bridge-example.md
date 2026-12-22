@@ -1,8 +1,8 @@
 # Bearer-native bridge example
 
-In contrast to [NeNe catalog patterns](/howto/neene-catalog-patterns), when your API uses **`Authorization: Bearer`** (not session cookies), nene-mcp can proxy **authenticated reads and writes** with a static env token.
+When your API uses **`Authorization: Bearer`** rather than session cookies, nene-mcp can proxy **authenticated reads and writes** with a static env token. For cookie-based hosts, see [NeNe catalog patterns](/howto/neene-catalog-patterns).
 
-This walkthrough matches Field Trial 206 — a vanilla PHP bridge + sidecar HTTP API (any language for the API; MCP process needs PHP 8.2+).
+This walkthrough matches Field Trial 206 — a vanilla PHP bridge running as a sidecar to an HTTP API (the API can be in any language; the MCP process needs PHP 8.2+).
 
 ## Pattern
 
@@ -42,7 +42,7 @@ Put the token in the MCP host env — **never** in `tools.json` or git:
 ```
 
 ::: warning Token issuance tools marked `write`
-If you catalog a **token endpoint** as `"safety": "write"`, nene-mcp still requires `NENE_MCP_BEARER_TOKEN` before HTTP (fail-closed). For public token routes, use a **placeholder** Bearer in env to satisfy fail-closed, or keep token exchange out of the catalog.
+If you catalog a **token endpoint** as `"safety": "write"`, nene-mcp still requires `NENE_MCP_BEARER_TOKEN` before it sends any HTTP request (fail-closed). For public token routes, set a **placeholder** Bearer token in env to satisfy the fail-closed check, or keep token exchange out of the catalog.
 :::
 
 ## 3. Catalog (inventory sample)
@@ -114,14 +114,14 @@ If you catalog a **token endpoint** as `"safety": "write"`, nene-mcp still requi
 
 ## 4. Bearer on protected **read** tools
 
-nene-mcp does **not** fail closed on `safety: read`, but your API may still require Bearer on GET.
+nene-mcp does **not** fail closed on `safety: read` tools, but your API may still require a Bearer token on GET requests.
 
 | Symptom | Fix |
 | --- | --- |
 | `listInventoryItems` → HTTP **401**, `isError: true` | Set `NENE_MCP_BEARER_TOKEN` in MCP env (token is sent on GET when env is set) |
 | Write tools blocked before HTTP | Expected fail-closed — set Bearer first |
 
-This is the opposite of NeNe session cookies: Bearer in env works across **stateless** MCP calls.
+Unlike NeNe session cookies, a Bearer token in env works across **stateless** MCP calls.
 
 ## 5. Smoke
 
@@ -134,9 +134,9 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"listInve
   | php vendor/bin/nene-mcp
 ```
 
-Expect HTTP **200** and JSON `items` in structured content.
+Expect HTTP **200** and a JSON body with `items` in the structured content.
 
-Write smoke:
+Write smoke test:
 
 ```bash
 printf '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"createInventoryItem","arguments":{"sku":"AGENT-1","qty":1}}}\n' \
@@ -145,7 +145,7 @@ printf '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"createIn
 
 Expect **201** (or your API’s success code).
 
-Optional GET filter — add `"sku"` to a search tool’s `inputSchema`; the remaining GET args become the query string ([catalog-format](/reference/catalog-format)).
+Optional GET filter — add `"sku"` to a search tool’s `inputSchema`; GET arguments not used as path parameters become the query string ([catalog-format](/reference/catalog-format)).
 
 ## 6. Team checklist — avoid partial catalog drift
 
@@ -156,7 +156,7 @@ Before telling agents “inventory tools are live”:
 3. Commit `tools.json` at the same path that is configured in `.cursor/mcp.json`.
 4. Mutating tools that require Bearer use `"safety": "write"` — not `read` ([safety vs method](/howto/write-tools-bearer#safety-label-vs-http-method)).
 
-Deploying health-only JSON while docs promise inventory tools is an operator mistake — MCP cannot infer missing tools.
+Deploying a health-only catalog while the docs promise inventory tools is an operator mistake — MCP cannot infer missing tools.
 
 ## Related
 
