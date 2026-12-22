@@ -40,7 +40,7 @@ Les outils `safety: read` n’exigent pas de jeton Bearer dans nene-mcp ; si la 
 
 **GET protégé par Bearer :** si l’API renvoie **401** sur un outil de lecture, définissez quand même `NENE_MCP_BEARER_TOKEN` : nene-mcp ne bloque pas l’appel en l’absence de jeton, mais l’API hôte applique toujours l’authentification. Voir l’[exemple de pont nativement Bearer](/fr/howto/bearer-native-bridge-example).
 
-## Libellé `safety` et méthode HTTP
+## Libellé `safety` et méthode HTTP {#safety-label-vs-http-method}
 
 Le fail-closed de nene-mcp ne s’applique que si la valeur `safety` du catalogue n’est **pas** `read`. nene-mcp ne déduit **pas** l’authentification à partir d’OpenAPI : c’est l’opérateur qui définit le libellé.
 

@@ -28,7 +28,7 @@ Pour les **limites d'une adoption commerciale** (outil de développement ou pass
 - Figez la version du paquet pour les essais proches de la production
 - Relisez les entrées `safety: write` avant de partager la configuration MCP
 - `nene_mcp_about` peut inclure `catalogPath` (chemin de `tools.json` dans le système de fichiers) pour aider l'opérateur à déboguer : ce n'est pas un secret, mais omettez le chemin du catalogue dans les configurations MCP partagées si sa divulgation pose problème
-- Faites correspondre `safety` à la méthode HTTP et à l'authentification OpenAPI : ne marquez pas `read` un POST protégé par Bearer ([write-tools-bearer](/howto/write-tools-bearer#libelle-safety-vs-methode-http))
+- Faites correspondre `safety` à la méthode HTTP et à l'authentification OpenAPI : ne marquez pas `read` un POST protégé par Bearer ([write-tools-bearer](/howto/write-tools-bearer#safety-label-vs-http-method))
 
 ## Signalement
 

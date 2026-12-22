@@ -50,5 +50,5 @@ tools/ft-runner.sh write-failclosed /tmp/ft-write
 | Connexion HTTP refusée | Application arrêtée ou URL de base erronée |
 | Erreur de nom dupliqué | Deux outils avec le même `name` (v0.1.3+) |
 | HTTP 401 sur un outil de lecture | GET protégé par Bearer — définir `NENE_MCP_BEARER_TOKEN` ([exemple nativement Bearer](/fr/howto/bearer-native-bridge-example)) |
-| HTTP 401 sur un outil de modification, sans erreur JSON-RPC liée au Bearer | `safety: read` sur un POST/PUT — utiliser `write` ou définir `NENE_MCP_BEARER_TOKEN` ([safety vs méthode](/fr/howto/write-tools-bearer#libelle-safety-vs-methode-http)) |
+| HTTP 401 sur un outil de modification, sans erreur JSON-RPC liée au Bearer | `safety: read` sur un POST/PUT — utiliser `write` ou définir `NENE_MCP_BEARER_TOKEN` ([safety vs méthode](/fr/howto/write-tools-bearer#safety-label-vs-http-method)) |
 | L'agent signale un « outil manquant » | Catalogue partiel déployé — vérifier le nombre d'outils (§2b) |

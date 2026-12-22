@@ -84,7 +84,7 @@ Pour les outils POST, PUT et PATCH, les arguments restants deviennent le corps J
 | GET | Bearer requis | `read` + définir `NENE_MCP_BEARER_TOKEN` dans l'env MCP |
 | POST / PUT / PATCH / DELETE | Bearer requis | **`write`** (fail-closed sans Bearer dans l'env) |
 
-Ne marquez **pas** `"safety": "read"` un **POST** protégé par Bearer en comptant sur le fail-closed : si aucun jeton n'est défini, nene-mcp enverra la requête sans Bearer et l'API renverra 401. Voir [Outils d'écriture & Bearer — libellé safety vs méthode HTTP](/fr/howto/write-tools-bearer#libelle-safety-vs-methode-http).
+Ne marquez **pas** `"safety": "read"` un **POST** protégé par Bearer en comptant sur le fail-closed : si aucun jeton n'est défini, nene-mcp enverra la requête sans Bearer et l'API renverra 401. Voir [Outils d'écriture & Bearer — libellé safety vs méthode HTTP](/fr/howto/write-tools-bearer#safety-label-vs-http-method).
 
 ## Erreurs de validation
 
