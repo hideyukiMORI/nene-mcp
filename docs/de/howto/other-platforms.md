@@ -1,25 +1,25 @@
 # Other platforms
 
-The same stdio MCP bridge works for **any HTTP API** when you provide a NENE2-compatible catalog.
+Dieselbe stdio-MCP-Bridge funktioniert mit **jeder HTTP-API**, sofern Sie einen NENE2-kompatiblen Katalog bereitstellen.
 
 ## PHP frameworks
 
 | Stack | Approach |
 | --- | --- |
-| Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`; point base URL at your app |
-| Vanilla PHP | Bridge repo or app `vendor/bin/nene-mcp` |
+| Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`; Basis-URL auf Ihre Anwendung richten |
+| Vanilla PHP | Bridge-Repository oder `vendor/bin/nene-mcp` der Anwendung |
 
 ## Other languages
 
-Run nene-mcp as a **sidecar PHP process** next to Node, Python, or Go APIs:
+Betreiben Sie nene-mcp als **PHP-Sidecar-Prozess** neben APIs in Node, Python oder Go:
 
-1. API exposes OpenAPI-documented REST
-2. Generate or hand-write `tools.json` from OpenAPI
-3. MCP host spawns `php /path/to/vendor/bin/nene-mcp`
+1. Die API stellt eine per OpenAPI dokumentierte REST-Schnittstelle bereit
+2. `tools.json` aus OpenAPI generieren oder von Hand schreiben
+3. Der MCP-Host startet `php /path/to/vendor/bin/nene-mcp`
 
 ## Pattern B — vanilla bridge repo
 
-Field Trial 7 validated a framework-free clone:
+Field Trial 7 hat einen frameworkfreien Klon validiert:
 
 ```text
 my-api-bridge/
@@ -28,12 +28,12 @@ my-api-bridge/
 └── .cursor/mcp.json       # spawns vendor/bin/nene-mcp
 ```
 
-Your API stays in any language; only the MCP process requires PHP 8.2+.
+Ihre API kann in jeder Sprache bleiben; nur der MCP-Prozess benötigt PHP 8.2+.
 
 ## Non-goals
 
-- nene-mcp does not embed Laravel/Symfony adapters
-- nene-mcp does not generate catalogs from OpenAPI automatically (use NENE2/NeNe tooling or hand-maintain JSON)
+- nene-mcp enthält keine Laravel-/Symfony-Adapter
+- nene-mcp generiert Kataloge nicht automatisch aus OpenAPI (nutzen Sie die Werkzeuge von NENE2/NeNe oder pflegen Sie das JSON von Hand)
 
 ## Related
 

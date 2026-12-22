@@ -2,13 +2,13 @@
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `NENE_MCP_API_BASE_URL` | Yes | REST base URL (e.g. `http://localhost:8080`) |
-| `NENE_MCP_TOOLS_JSON` | No | Absolute path to tool catalog JSON |
-| `NENE_MCP_BEARER_TOKEN` | For write tools | Bearer token for protected endpoints |
+| `NENE_MCP_API_BASE_URL` | Yes | REST-Basis-URL (z. B. `http://localhost:8080`) |
+| `NENE_MCP_TOOLS_JSON` | No | Absoluter Pfad zum JSON des Tool-Katalogs |
+| `NENE_MCP_BEARER_TOKEN` | Für Schreib-Tools | Bearer-Token für geschützte Endpunkte |
 
 ## NENE2 aliases
 
-Accepted for compatibility:
+Aus Kompatibilitätsgründen akzeptiert:
 
 | nene-mcp | Alias |
 | --- | --- |
@@ -17,9 +17,9 @@ Accepted for compatibility:
 
 ## Behavior notes
 
-- Omitting `NENE_MCP_TOOLS_JSON` → only `nene_mcp_about` is listed
-- Invalid catalog path → `tools/list` fails with JSON-RPC error
-- Bearer is never echoed in tool responses or logs on stdout
+- Ohne `NENE_MCP_TOOLS_JSON` → nur `nene_mcp_about` wird aufgelistet
+- Ungültiger Katalogpfad → `tools/list` schlägt mit einem JSON-RPC-Fehler fehl
+- Das Bearer-Token erscheint nie in Tool-Antworten oder in Logs auf stdout
 
 ## Example (Cursor)
 

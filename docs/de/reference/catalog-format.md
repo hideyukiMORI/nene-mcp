@@ -10,7 +10,7 @@ NENE2-kompatibles Format für `docs/mcp/tools.json`.
 
 ## Pfadparameter
 
-`{param}` in `path`. **NeNe:** `/todo/item/id_{id}` — [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns).
+Verwenden Sie `{param}` in `path` und übergeben Sie die Werte in den `tools/call`-Argumenten; nene-mcp URL-kodiert jede Ersetzung. **NeNe:** `/todo/item/id_{id}` — [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns).
 
 ## Beispiel
 

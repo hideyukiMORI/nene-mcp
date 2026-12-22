@@ -1,22 +1,22 @@
 # Field trials
 
-nene-mcp inherits **Field Trial (FT)** methodology from NeNe, NENE2, and nene2-python.
+nene-mcp übernimmt die **Field-Trial-Methodik (FT)** von NeNe, NENE2 und nene2-python.
 
 ## Purpose
 
-Small, time-boxed integration exercises from a fresh setup. Every friction point becomes a GitHub Issue driving package or documentation changes.
+Kleine, zeitlich begrenzte Integrationsübungen auf einem frischen Setup. Jeder Reibungspunkt wird zu einem GitHub-Issue, das Änderungen am Paket oder an der Dokumentation anstößt.
 
-**Goal:** raise product quality — not ship the trial app.
+**Ziel:** die Produktqualität erhöhen – nicht die Testanwendung ausliefern.
 
 ## Quality-first (FT9+)
 
-- **One FT → one report file**
-- Automation (`ft-runner.sh`) supplements FT — does not replace individual reports
-- PHPUnit + CI catch regressions between trials
+- **Ein FT → eine Berichtsdatei**
+- Die Automatisierung (`ft-runner.sh`) ergänzt die FTs, ersetzt aber keine Einzelberichte
+- PHPUnit + CI fangen Regressionen zwischen den Versuchen ab
 
 ## For contributors
 
-Full methodology, schedules, and report templates live in the repository:
+Die vollständige Methodik, Zeitpläne und Berichtsvorlagen liegen im Repository:
 
 - `docs/field-trials/README.md`
 - `docs/field-trials/quality-strategy.md`
@@ -24,7 +24,7 @@ Full methodology, schedules, and report templates live in the repository:
 
 ## Status
 
-FT1–FT200 individual reports exist in the repository. See `docs/field-trials/index-ft10-200.md` for the FT10–FT200 index.
+Die Einzelberichte FT1–FT200 liegen im Repository. Den Index zu FT10–FT200 finden Sie in `docs/field-trials/index-ft10-200.md`.
 
 ## Run automation locally
 

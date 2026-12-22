@@ -1,6 +1,6 @@
 # Katalog-Smoke-Test
 
-MCP-Verkabelung prüfen, bevor Write-Tools freigegeben werden.
+MCP-Verkabelung prüfen, bevor Schreib-Tools freigegeben werden.
 
 ## 1. Nur about
 
@@ -14,16 +14,16 @@ Erwartet: genau `nene_mcp_about`.
 
 ## 2. Mit Katalog
 
-Read-Tool `tools/call` → `statusCode` + JSON `body`.
+`tools/call` auf ein Read-Tool → `statusCode` + JSON `body`.
 
 ## 2b. Tool-Anzahl (partieller Katalog)
 
-Nach `tools/list` prüfen, ob **alle** erwarteten Business-Tools gelistet sind — nicht nur Health. Fehlende Tools können Agents nicht aufrufen. Siehe [Bearer-native Bridge](/de/howto/bearer-native-bridge-example).
+Nach `tools/list` prüfen, ob **alle** erwarteten Business-Tools gelistet sind — nicht nur Health. Agenten können fehlende Tools nicht aufrufen. Siehe [Bearer-native Bridge](/de/howto/bearer-native-bridge-example).
 
 ## Häufige Fehler
 
 | Symptom | Ursache |
 | --- | --- |
 | Read-Tool HTTP 401 | Bearer-geschütztes GET — `NENE_MCP_BEARER_TOKEN` setzen |
-| Agent „Tool fehlt“ | Partieller Katalog — Tool-Liste prüfen (§2b) |
+| Agent meldet „Tool fehlt“ | Partieller Katalog — Tool-Liste prüfen (§2b) |
 | Doppelter Name | Zwei Tools mit gleichem `name` |
