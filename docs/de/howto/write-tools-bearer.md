@@ -10,15 +10,15 @@ Ohne Bearer: JSON-RPC-Fehler, **kein HTTP**.
 
 - **Bearer-/JWT-APIs**: üblicher Auth-Flow
 - **NeNe TODO-Beispiel**: OpenAPI nutzt **`sessionCookie`** — [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns)
-- **Öffentlicher Login als `write`**: ggf. **Platzhalter-Bearer** für fail-closed
+- **Öffentlicher Login als `write`**: ggf. einen **Platzhalter-Bearer** setzen, um die Fail-closed-Prüfung zu erfüllen
 
 ## Geschützte GET (Read-Tools)
 
-`safety: read` erfordert in nene-mcp kein Bearer, aber Ihre API kann GET mit Bearer schützen → **401** ohne env. Dann `NENE_MCP_BEARER_TOKEN` setzen. Siehe [Bearer-native Bridge-Beispiel](/de/howto/bearer-native-bridge-example).
+`safety: read` erfordert in nene-mcp kein Bearer-Token, aber Ihre API kann GET mit Bearer schützen → ohne Bearer in der env **401**. Dann `NENE_MCP_BEARER_TOKEN` setzen. Siehe [Bearer-native Bridge-Beispiel](/de/howto/bearer-native-bridge-example).
 
 ## Safety-Label vs HTTP-Methode
 
-Fail-closed nur bei `safety` ≠ `read`. Bearer-geschütztes **POST** als `"safety": "read"` → HTTP ohne env Bearer, API **401** (kein JSON-RPC-Fehler). Mutierende Bearer-Routen: **`write`** verwenden. Siehe [Schreib-Tools](/de/howto/write-tools-bearer).
+Fail-closed nur bei `safety` ≠ `read`. Bearer-geschütztes **POST** als `"safety": "read"` → HTTP-Anfrage ohne Bearer aus der env, die API antwortet mit **401** (kein JSON-RPC-Fehler). Mutierende Bearer-Routen: **`write`** verwenden. Siehe [Schreib-Tools](/de/howto/write-tools-bearer).
 
 Session-Cookie-Hosts: [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns).
 

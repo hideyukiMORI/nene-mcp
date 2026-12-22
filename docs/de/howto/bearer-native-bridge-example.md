@@ -1,8 +1,8 @@
 # Bearer-native bridge example
 
-Contrast with [NeNe catalog patterns](/howto/neene-catalog-patterns): when your API uses **`Authorization: Bearer`** (not session cookies), nene-mcp can proxy **authenticated reads and writes** with a static env token.
+Im Gegensatz zu den [NeNe-Katalogmustern](/howto/neene-catalog-patterns) gilt: Wenn Ihre API **`Authorization: Bearer`** verwendet (keine Session-Cookies), kann nene-mcp **authentifizierte Lese- und Schreibzugriffe** mit einem statischen Token aus der env weiterleiten.
 
-This walkthrough matches Field Trial 206 — a vanilla PHP bridge + sidecar HTTP API (any language for the API; MCP process needs PHP 8.2+).
+Diese Anleitung entspricht Field Trial 206 – eine Bridge in reinem PHP + Sidecar-HTTP-API (API in beliebiger Sprache; der MCP-Prozess benötigt PHP 8.2+).
 
 ## Pattern
 
@@ -21,17 +21,17 @@ mkdir inventory-bridge && cd inventory-bridge
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-See [Other platforms](/howto/other-platforms) for the sidecar model.
+Zum Sidecar-Modell siehe [Andere Plattformen](/howto/other-platforms).
 
 ## 2. Obtain a Bearer token (out of band)
 
-Use your API’s normal client-credentials or login flow **outside** MCP first (curl, CI secret, admin UI). Example response shape:
+Verwenden Sie zuerst **außerhalb** von MCP den üblichen Client-Credentials- oder Login-Flow Ihrer API (curl, CI-Secret, Admin-Oberfläche). Beispiel für die Form der Antwort:
 
 ```json
 { "token": "your-agent-token", "token_type": "Bearer" }
 ```
 
-Put the token in the MCP host env — **never** in `tools.json` or git:
+Legen Sie das Token in der env des MCP-Hosts ab – **niemals** in `tools.json` oder git:
 
 ```json
 "env": {
@@ -42,7 +42,7 @@ Put the token in the MCP host env — **never** in `tools.json` or git:
 ```
 
 ::: warning Token issuance tools marked `write`
-If you catalog a **token endpoint** as `"safety": "write"`, nene-mcp still requires `NENE_MCP_BEARER_TOKEN` before HTTP (fail-closed). For public token routes, use a **placeholder** Bearer in env to satisfy fail-closed, or keep token exchange out of the catalog.
+Wenn Sie einen **Token-Endpunkt** mit `"safety": "write"` in den Katalog aufnehmen, verlangt nene-mcp dennoch `NENE_MCP_BEARER_TOKEN`, bevor eine HTTP-Anfrage gesendet wird (fail-closed). Setzen Sie bei öffentlichen Token-Routen einen **Platzhalter**-Bearer in der env, um die Fail-closed-Prüfung zu erfüllen, oder lassen Sie den Token-Austausch aus dem Katalog heraus.
 :::
 
 ## 3. Catalog (inventory sample)
@@ -114,14 +114,14 @@ If you catalog a **token endpoint** as `"safety": "write"`, nene-mcp still requi
 
 ## 4. Bearer on protected **read** tools
 
-nene-mcp does **not** fail-closed on `safety: read`, but your API may still require Bearer on GET.
+nene-mcp blockiert bei `safety: read` **nicht** (kein Fail-closed), Ihre API kann aber bei GET dennoch ein Bearer-Token verlangen.
 
 | Symptom | Fix |
 | --- | --- |
-| `listInventoryItems` → HTTP **401**, `isError: true` | Set `NENE_MCP_BEARER_TOKEN` in MCP env (token is sent on GET when env is set) |
-| Write tools blocked before HTTP | Expected fail-closed — set Bearer first |
+| `listInventoryItems` → HTTP **401**, `isError: true` | `NENE_MCP_BEARER_TOKEN` in der MCP-env setzen (ist die Variable gesetzt, wird das Token auch bei GET gesendet) |
+| Write tools blocked before HTTP | Erwartetes Fail-closed – zuerst Bearer setzen |
 
-This is the opposite of NeNe session cookies: Bearer in env works across **stateless** MCP calls.
+Das ist das Gegenteil der NeNe-Session-Cookies: Ein Bearer in der env funktioniert über **zustandslose** MCP-Aufrufe hinweg.
 
 ## 5. Smoke
 
@@ -134,7 +134,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"listInve
   | php vendor/bin/nene-mcp
 ```
 
-Expect HTTP **200** and JSON `items` in structured content.
+Erwartet: HTTP **200** und JSON-`items` im strukturierten Inhalt.
 
 Write smoke:
 
@@ -143,17 +143,17 @@ printf '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"createIn
   | php vendor/bin/nene-mcp
 ```
 
-Expect **201** (or your API’s success code).
+Erwartet: **201** (bzw. der Erfolgscode Ihrer API).
 
 ## 6. Team checklist — avoid partial catalog drift
 
-Before telling agents “inventory tools are live”:
+Bevor Sie Agenten mitteilen, dass die Inventar-Tools verfügbar sind:
 
-1. `tools/list` shows **every** tool name you expect (not only `getHealth`).
-2. Run [catalog smoke test](/howto/catalog-smoke-test) on **each** read and write tool.
-3. Commit the same `tools.json` path configured in `.cursor/mcp.json`.
+1. `tools/list` zeigt **jeden** erwarteten Tool-Namen (nicht nur `getHealth`).
+2. Führen Sie den [Katalog-Smoke-Test](/howto/catalog-smoke-test) für **jedes** Read- und Schreib-Tool aus.
+3. Committen Sie `tools.json` unter demselben Pfad, der in `.cursor/mcp.json` konfiguriert ist.
 
-Deploying health-only JSON while docs promise inventory tools is an operator mistake — MCP cannot infer missing tools.
+Ein JSON nur mit Health-Tool auszuliefern, obwohl die Dokumentation Inventar-Tools verspricht, ist ein Betreiberfehler – MCP kann fehlende Tools nicht erschließen.
 
 ## Related
 

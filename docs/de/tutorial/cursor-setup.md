@@ -1,6 +1,6 @@
 # Cursor / MCP-Client einrichten
 
-MCP-Host startet `vendor/bin/nene-mcp` per stdio. **Absolute Pfade** verwenden.
+Der MCP-Host startet `vendor/bin/nene-mcp` per stdio mit Umgebungsvariablen. **Absolute Pfade** verwenden.
 
 ## Mit Katalog
 
@@ -20,7 +20,7 @@ MCP-Host startet `vendor/bin/nene-mcp` per stdio. **Absolute Pfade** verwenden.
 ```
 
 ::: tip Relative Pfade — cwd-Falle
-Relativ kann funktionieren, wenn MCP-cwd = Projektroot. Sonst Katalog fehlt. **Absolute Pfade** in `.cursor/mcp.json`.
+Relative Pfade können funktionieren, wenn das cwd des MCP-Prozesses das Projektroot ist. Andernfalls wird der Katalog nicht gefunden. Verwenden Sie in `.cursor/mcp.json` **absolute Pfade**.
 :::
 
 ## Schreib-Tools
@@ -29,9 +29,9 @@ Bearer nur im MCP-`env`-Block. Siehe [Schreib-Tools & Bearer](/de/howto/write-to
 
 ## Prüfen
 
-1. Start ohne stderr-Stacktrace
+1. Der MCP-Server startet ohne Stacktraces auf stderr
 2. `tools/list` → `nene_mcp_about` (+ Katalog-Tools)
-3. Read-`tools/call` → HTTP-Status + JSON
+3. `tools/call` auf ein Read-Tool → HTTP-Status + JSON-Body
 
 ## Weiter
 

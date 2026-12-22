@@ -1,34 +1,34 @@
 # Scope & mission
 
-nene-mcp is a **standalone Composer MCP bridge** for the NeNe ecosystem and generic HTTP apps.
+nene-mcp ist eine **eigenständige Composer-MCP-Bridge** für das NeNe-Ökosystem und generische HTTP-Anwendungen.
 
 ## Mission
 
-Integrators add `composer require hideyukimori/nene-mcp`, configure MCP, and trust read/write HTTP proxy behavior **without reading source**.
+Integratoren führen `composer require hideyukimori/nene-mcp` aus, konfigurieren MCP und können sich auf das Lese-/Schreibverhalten des HTTP-Proxys verlassen, **ohne den Quellcode zu lesen**.
 
 ## In scope
 
-- stdio JSON-RPC MCP server (`initialize`, `tools/list`, `tools/call`)
-- NENE2-compatible committed `tools.json` catalogs
-- HTTP proxy to configured base URL + catalog paths
-- Built-in `nene_mcp_about` metadata tool
-- Fail-closed write tools, redirect SSRF mitigation, catalog validation
+- stdio-JSON-RPC-MCP-Server (`initialize`, `tools/list`, `tools/call`)
+- NENE2-kompatible, committete `tools.json`-Kataloge
+- HTTP-Proxy zur konfigurierten Basis-URL + Katalogpfaden
+- Eingebautes Metadaten-Tool `nene_mcp_about`
+- Fail-closed-Schreib-Tools, Schutz vor SSRF über Redirects, Katalogvalidierung
 
 ## Out of scope
 
-- NeNe framework core changes (file Issues in NeNe repo)
-- Automatic OpenAPI → tools.json codegen (host responsibility)
-- Non-stdio MCP transports (HTTP/SSE server mode)
-- End-user UI or localization of MCP error strings
+- Änderungen am Kern des NeNe-Frameworks (Issues im NeNe-Repository anlegen)
+- Automatische Codegenerierung OpenAPI → tools.json (Aufgabe des Hosts)
+- MCP-Transporte außer stdio (HTTP/SSE-Servermodus)
+- Endbenutzer-Oberfläche oder Lokalisierung von MCP-Fehlermeldungen
 
 ## Philosophy
 
-Inherited from [NeNe](https://github.com/hideyukiMORI/NeNe):
+Übernommen von [NeNe](https://github.com/hideyukiMORI/NeNe):
 
-- Small, explicit, reviewable
-- OpenAPI / catalog as contract
-- Issue-driven changes, narrow PRs
-- MCP as **plugin-style** Composer package — not framework core
+- Klein, explizit, reviewbar
+- OpenAPI bzw. Katalog als Vertrag
+- Issue-gesteuerte Änderungen, eng gefasste PRs
+- MCP als Composer-Paket im **Plugin-Stil** – nicht als Teil des Framework-Kerns
 
 ## Related
 

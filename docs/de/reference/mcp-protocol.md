@@ -1,35 +1,35 @@
 # MCP protocol surface
 
-nene-mcp implements a **subset** of MCP over newline-delimited JSON-RPC on stdio.
+nene-mcp implementiert eine **Teilmenge** von MCP über zeilenweise getrenntes JSON-RPC auf stdio.
 
 ## Supported methods
 
 | Method | Description |
 | --- | --- |
-| `initialize` | Returns server info and capabilities |
-| `tools/list` | Built-in + catalog tools |
-| `tools/call` | Execute tool (builtin or HTTP-backed) |
-| `notifications/initialized` | Acknowledged with no response |
+| `initialize` | Gibt Serverinformationen und Capabilities zurück |
+| `tools/list` | Eingebaute Tools + Katalog-Tools |
+| `tools/call` | Tool ausführen (eingebaut oder HTTP-basiert) |
+| `notifications/initialized` | Wird ohne Antwort zur Kenntnis genommen |
 
-Unsupported methods return JSON-RPC `-32601`.
+Nicht unterstützte Methoden liefern den JSON-RPC-Fehler `-32601`.
 
 ## Built-in tool
 
 | Name | Safety | Description |
 | --- | --- | --- |
-| `nene_mcp_about` | read | Package version, PHP version, resolved paths (no secrets) |
+| `nene_mcp_about` | read | Paketversion, PHP-Version, aufgelöste Pfade (keine Secrets) |
 
 ## Tool list shape
 
-Each tool includes:
+Jedes Tool enthält:
 
 - `name`, `title`, `description`
 - `inputSchema` (JSON Schema)
-- `annotations.readOnlyHint` — `true` when `safety: read`
+- `annotations.readOnlyHint` — `true`, wenn `safety: read`
 
 ## tools/call result
 
-HTTP-backed tools return structured content:
+HTTP-basierte Tools geben strukturierten Inhalt zurück:
 
 ```json
 {
@@ -39,8 +39,8 @@ HTTP-backed tools return structured content:
 }
 ```
 
-HTTP errors set `isError: true` while still returning structured content.
+Bei HTTP-Fehlern wird `isError: true` gesetzt; der strukturierte Inhalt wird trotzdem zurückgegeben.
 
 ## Protocol version
 
-`initialize` reports `protocolVersion: 2024-11-05`.
+`initialize` meldet `protocolVersion: 2024-11-05`.

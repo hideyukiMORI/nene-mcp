@@ -1,18 +1,18 @@
 # NeNe catalog patterns
 
-NeNe-specific conventions when mapping `docs/api/openapi.yaml` to `docs/mcp/tools.json`. nene-mcp has no NeNe code — these patterns come from the sample NeNe REST API.
+NeNe-spezifische Konventionen für die Abbildung von `docs/api/openapi.yaml` auf `docs/mcp/tools.json`. nene-mcp enthält keinen NeNe-Code – diese Muster stammen aus der NeNe-Beispiel-REST-API.
 
 ## Path parameters (`id_{param}`)
 
-NeNe often uses **key-value path segments**, not OpenAPI `{param}` templates alone.
+NeNe verwendet häufig **Schlüssel-Wert-Pfadsegmente** und nicht nur OpenAPI-Templates der Form `{param}`.
 
 | OpenAPI path | Catalog `path` | `tools/call` arguments |
 | --- | --- | --- |
 | `/todo/item/id_{id}` | `/todo/item/id_{id}` | `{ "id": "42" }` → HTTP `/todo/item/id_42` |
 
-nene-mcp replaces each `{name}` token in `path` with the argument value (URL-encoded).
+nene-mcp ersetzt jedes `{name}`-Token in `path` durch den (URL-kodierten) Argumentwert.
 
-**Common mistake:** copying `/todo/item/{id}` from generic OpenAPI style → NeNe returns **405** because the route expects `id_{id}`.
+**Häufiger Fehler:** `/todo/item/{id}` aus dem generischen OpenAPI-Stil übernehmen → NeNe liefert **405**, weil die Route `id_{id}` erwartet.
 
 ```json
 {
@@ -33,51 +33,51 @@ nene-mcp replaces each `{name}` token in `path` with the argument value (URL-enc
 }
 ```
 
-See also [Tool catalog JSON — path parameters](/reference/catalog-format).
+Siehe auch [Tool-Katalog JSON – Pfadparameter](/reference/catalog-format).
 
 ## Base URL and `URI_ROOT`
 
-`NENE_MCP_API_BASE_URL` is the **origin + optional deployment prefix** where NeNe serves HTTP. Catalog `path` values are appended to it.
+`NENE_MCP_API_BASE_URL` ist der **Origin + optionales Deployment-Präfix**, unter dem NeNe HTTP bereitstellt. Die `path`-Werte des Katalogs werden daran angehängt.
 
 | NeNe deployment | `NENE_MCP_API_BASE_URL` | Catalog path |
 | --- | --- | --- |
 | Root (`http://localhost:8080/health/index`) | `http://localhost:8080` | `/health/index` |
 | Subdirectory `URI_ROOT=/mybiz/` | `http://localhost:8080/mybiz` | `/health/index` |
 
-**Mismatch symptom:** HTTP **404** on health or business tools with `isError: true` — check NeNe `URI_ROOT` and reverse-proxy path prefix in [NeNe deployment docs](https://github.com/hideyukiMORI/NeNe).
+**Symptom bei Abweichung:** HTTP **404** bei Health- oder Fach-Tools mit `isError: true` – prüfen Sie `URI_ROOT` von NeNe und das Pfadpräfix des Reverse Proxys in der [Deployment-Dokumentation von NeNe](https://github.com/hideyukiMORI/NeNe).
 
-Do **not** put the prefix only in catalog paths while the base URL is the host root (or the reverse) unless that matches how NeNe actually routes.
+Setzen Sie das Präfix **nicht** nur in die Katalogpfade, während die Basis-URL auf das Host-Root zeigt (oder umgekehrt), sofern das nicht dem tatsächlichen Routing von NeNe entspricht.
 
 ## Session cookie auth (sample TODO module)
 
-NeNe OpenAPI declares **`sessionCookie`** on `/todo/*` and `/session/login` follow-up calls — not Bearer.
+Die OpenAPI-Beschreibung von NeNe deklariert für `/todo/*` und die Folgeaufrufe nach `/session/login` **`sessionCookie`** – nicht Bearer.
 
-nene-mcp today:
+nene-mcp verhält sich derzeit so:
 
-- Sends **`Authorization: Bearer …`** when `NENE_MCP_BEARER_TOKEN` is set
-- Does **not** store `Set-Cookie` between MCP `tools/call` requests (stateless HTTP)
+- Sendet **`Authorization: Bearer …`**, wenn `NENE_MCP_BEARER_TOKEN` gesetzt ist
+- Speichert `Set-Cookie` **nicht** zwischen MCP-`tools/call`-Anfragen (zustandsloses HTTP)
 
-So a docs-only flow **login → listTodos → createTodo** on the **stock NeNe sample** will not work end-to-end via MCP alone: `sessionLogin` may return 200, but the next call has no session cookie.
+Ein allein aus der Dokumentation abgeleiteter Ablauf **login → listTodos → createTodo** funktioniert daher mit dem **unveränderten NeNe-Beispiel** über MCP allein nicht durchgängig: `sessionLogin` liefert zwar möglicherweise 200, aber der nächste Aufruf hat kein Session-Cookie.
 
 | Goal | Practical approach |
 | --- | --- |
-| Health / public reads | Works with MCP as documented |
-| NeNe TODO module over MCP | Add Bearer-compatible auth in NeNe, or use a host/API designed for Bearer tokens |
-| Custom bridge | Out of nene-mcp scope unless an ADR adds optional cookie storage |
+| Health / public reads | Funktioniert mit MCP wie dokumentiert |
+| NeNe TODO module over MCP | Bearer-kompatible Authentifizierung in NeNe ergänzen oder einen Host bzw. eine API verwenden, die für Bearer-Tokens ausgelegt ist |
+| Custom bridge | Außerhalb des Umfangs von nene-mcp, sofern nicht ein ADR eine optionale Cookie-Speicherung einführt |
 
-This is a **host auth model** limitation, not a catalog JSON bug.
+Dies ist eine Einschränkung des **Authentifizierungsmodells des Hosts**, kein Fehler im Katalog-JSON.
 
 ## CSRF on NeNe writes (`X-CSRF-Token`)
 
-NeNe TODO **POST/PUT/DELETE** routes require **`X-CSRF-Token`** from login plus session cookie. nene-mcp does not send CSRF headers. See [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380).
+Die **POST/PUT/DELETE**-Routen von NeNe TODO verlangen den beim Login erhaltenen **`X-CSRF-Token`** sowie das Session-Cookie. nene-mcp sendet keine CSRF-Header. Siehe [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380).
 
 ## Write tools and login bootstrap
 
-Tools with `"safety": "write"` require `NENE_MCP_BEARER_TOKEN` in the MCP process env **before HTTP** (fail-closed).
+Tools mit `"safety": "write"` verlangen `NENE_MCP_BEARER_TOKEN` in der env des MCP-Prozesses, **bevor HTTP gesendet wird** (fail-closed).
 
-NeNe `/session/login` accepts unauthenticated POST, but nene-mcp still blocks the catalog login tool without env Bearer. Operators may set a **placeholder** token to satisfy fail-closed while the HTTP login endpoint ignores Bearer — only for hosts where login is public.
+`/session/login` von NeNe akzeptiert POST ohne Authentifizierung, nene-mcp blockiert das Login-Tool aus dem Katalog ohne Bearer in der env jedoch trotzdem. Betreiber können ein **Platzhalter**-Token setzen, um die Fail-closed-Prüfung zu erfüllen, während der HTTP-Login-Endpunkt Bearer ignoriert – nur bei Hosts mit öffentlichem Login.
 
-**Credentials in MCP arguments:** `user_id` / `user_pass` in `tools/call` appear in agent transcripts and host logs. Prefer env-based test accounts in dev; never commit secrets.
+**Zugangsdaten in MCP-Argumenten:** `user_id` / `user_pass` in `tools/call` erscheinen in Agenten-Transkripten und Host-Logs. Verwenden Sie in der Entwicklung bevorzugt Testkonten aus der env und committen Sie niemals Secrets.
 
 ## Related
 

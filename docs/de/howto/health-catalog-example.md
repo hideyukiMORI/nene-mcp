@@ -1,6 +1,6 @@
 # NeNe Health-Katalog Beispiel
 
-In `docs/mcp/tools.json` kopieren. OpenAPI `operationId: healthCheck`.
+Kopieren Sie dies in Ihrer NeNe-App nach `docs/mcp/tools.json`. Abgestimmt auf NeNe `docs/api/openapi.yaml` (`operationId: healthCheck`).
 
 ```json
 {
@@ -29,7 +29,7 @@ In `docs/mcp/tools.json` kopieren. OpenAPI `operationId: healthCheck`.
 
 ## URI_ROOT
 
-`NENE_MCP_API_BASE_URL` muss den Deployment-Prefix enthalten — [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns).
+`NENE_MCP_API_BASE_URL` muss das Deployment-Präfix enthalten — [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns).
 
 ## Weiter
 
