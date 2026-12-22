@@ -1,35 +1,35 @@
 # MCP protocol surface
 
-nene-mcp implements a **subset** of MCP over newline-delimited JSON-RPC on stdio.
+nene-mcp 通过 stdio 上以换行符分隔的 JSON-RPC，实现了 MCP 的一个**子集**。
 
 ## Supported methods
 
-| Method | Description |
+| 方法 | 说明 |
 | --- | --- |
-| `initialize` | Returns server info and capabilities |
-| `tools/list` | Built-in + catalog tools |
-| `tools/call` | Execute tool (builtin or HTTP-backed) |
-| `notifications/initialized` | Acknowledged with no response |
+| `initialize` | 返回服务器信息和能力 |
+| `tools/list` | 列出内置工具和目录中的工具 |
+| `tools/call` | 执行工具（内置工具或基于 HTTP 的工具） |
+| `notifications/initialized` | 接受该通知，但不发送响应 |
 
-Unsupported methods return JSON-RPC `-32601`.
+不支持的方法会返回 JSON-RPC 错误 `-32601`。
 
 ## Built-in tool
 
-| Name | Safety | Description |
+| 名称 | Safety | 说明 |
 | --- | --- | --- |
-| `nene_mcp_about` | read | Package version, PHP version, resolved paths (no secrets) |
+| `nene_mcp_about` | read | 包版本、PHP 版本、解析后的路径（不含密钥） |
 
 ## Tool list shape
 
-Each tool includes:
+每个工具包含：
 
 - `name`, `title`, `description`
 - `inputSchema` (JSON Schema)
-- `annotations.readOnlyHint` — `true` when `safety: read`
+- `annotations.readOnlyHint` — 当 `safety: read` 时为 `true`
 
 ## tools/call result
 
-HTTP-backed tools return structured content:
+基于 HTTP 的工具返回结构化内容：
 
 ```json
 {
@@ -39,8 +39,8 @@ HTTP-backed tools return structured content:
 }
 ```
 
-HTTP errors set `isError: true` while still returning structured content.
+发生 HTTP 错误时，会设置 `isError: true`，但仍返回结构化内容。
 
 ## Protocol version
 
-`initialize` reports `protocolVersion: 2024-11-05`.
+`initialize` 返回 `protocolVersion: 2024-11-05`。

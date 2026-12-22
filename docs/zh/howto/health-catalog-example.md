@@ -1,6 +1,6 @@
 # NeNe health 目录示例
 
-将以下内容复制到 NeNe 应用的 `docs/mcp/tools.json`。与 NeNe 的 `docs/api/openapi.yaml`（`operationId: healthCheck`）保持一致。
+将以下内容复制到 NeNe 应用的 `docs/mcp/tools.json`。该示例与 NeNe 的 `docs/api/openapi.yaml`（`operationId: healthCheck`）一致。
 
 ```json
 {
@@ -29,7 +29,7 @@
 
 ## 子目录部署（`URI_ROOT`）
 
-NeNe 使用路径前缀时，在 **`NENE_MCP_API_BASE_URL`** 中包含该前缀（如 `http://localhost:8080/mybiz`）。目录路径仍相对于路由（`/health/index`）。见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
+当 NeNe 部署在某个路径前缀下时，请在 **`NENE_MCP_API_BASE_URL`** 中包含该前缀（如 `http://localhost:8080/mybiz`）。目录中的路径仍只写路由本身（`/health/index`），不含前缀。见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
 
 ## 验证
 
