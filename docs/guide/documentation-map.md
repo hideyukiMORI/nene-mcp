@@ -26,10 +26,8 @@ See [`development/`](development/) for workflow, security, release policy, and q
 
 See private `nene-origin/internal-docs/mcp/field-trials/README.md`.
 
-## VitePress site
+## Documentation site
 
 Public integrator docs: `docs/index.md`, `docs/tutorial/`, `docs/howto/`, … plus locale dirs `ja/`, `fr/`, `zh/`, `pt-br/`, `de/`.
 
-```bash
-npm run docs:dev
-```
+Published at <https://ayane.co.jp/en/docs/nene-mcp/>. The Markdown previews on GitHub.

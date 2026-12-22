@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate translated VitePress pages from locale TSV manifests.
+# Generate translated documentation pages from locale TSV manifests.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DOCS="$ROOT/docs"

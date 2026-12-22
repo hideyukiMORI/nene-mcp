@@ -1,8 +1,8 @@
 # Language Policy
 
-nene-mcp targets an **international audience**. Public surfaces use **English as the primary source language**, with **translated user documentation** on the VitePress site (same six locales as NENE2 and nene2-js).
+nene-mcp targets an **international audience**. Public surfaces use **English as the primary source language**, with **translated user documentation** on the documentation site (same six locales as NENE2 and nene2-js).
 
-## Documentation site (VitePress)
+## Documentation site
 
 Published at [ayane.co.jp/en/docs/nene-mcp](https://ayane.co.jp/en/docs/nene-mcp/). The old GitHub Pages site (hideyukimori.github.io/nene-mcp) now only redirects there (`tools/pages-redirect.mjs`).
 
@@ -15,13 +15,7 @@ Published at [ayane.co.jp/en/docs/nene-mcp](https://ayane.co.jp/en/docs/nene-mcp
 | Português (Brasil) | `/pt-br/` | Integrator translation |
 | Deutsch | `/de/` | Integrator translation |
 
-Build locally:
-
-```bash
-npm ci
-npm run docs:dev    # http://localhost:5176
-npm run docs:build
-```
+The Markdown under `docs/` previews on GitHub; there is no local site build in this repository.
 
 Contributor-only paths (`docs/development/`, raw field-trial reports, ADRs) stay **English only** and are excluded from the public site build.
 
@@ -40,7 +34,7 @@ Use English for:
 
 ## Translations
 
-- Integrator-facing VitePress pages (`docs/tutorial/`, `docs/howto/`, etc.) may be translated per locale directories (`docs/ja/`, …).
+- Integrator-facing pages (`docs/tutorial/`, `docs/howto/`, etc.) may be translated per locale directories (`docs/ja/`, …).
 - **When English integrator pages change, update `docs/ja/` (and other locales) in the same PR when practical** — FT203 showed lag on `/ja/` vs FT201 English fixes.
 - Do not translate MCP wire error strings or code identifiers for localization alone.
 
@@ -50,7 +44,7 @@ Japanese is welcome in **translated docs** and maintainer chat. Do not add Japan
 
 ## Source of truth
 
-- **Integrator UX:** English pages under `docs/` (VitePress root locale)
+- **Integrator UX:** English pages under `docs/` (root locale)
 - **Governance / FT / ADR:** English files excluded from or linked from the site
 - `.cursor/rules/` summarizes but must not be the only copy of a rule
 
