@@ -1,5 +1,5 @@
 [![CI](https://github.com/hideyukiMORI/nene-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/hideyukiMORI/nene-mcp/actions/workflows/ci.yml)
-[![Docs](https://github.com/hideyukiMORI/nene-mcp/actions/workflows/docs.yml/badge.svg)](https://hideyukimori.github.io/nene-mcp/)
+[![Docs](https://github.com/hideyukiMORI/nene-mcp/actions/workflows/docs.yml/badge.svg)](https://ayane.co.jp/en/docs/nene-mcp/)
 [![Packagist Version](https://img.shields.io/packagist/v/hideyukimori/nene-mcp)](https://packagist.org/packages/hideyukimori/nene-mcp)
 
 # NeNe MCP
@@ -8,7 +8,7 @@ A small PHP library that adds **stdio MCP (Model Context Protocol)** to [NeNe](h
 
 Developers familiar with legacy PHP can run it with **Composer and environment variables only**. It works **standalone** without importing NeNe or NENE2 source. Any HTTP API—Laravel, vanilla PHP, Node, etc.—can use the same bridge when you provide a NENE2-compatible `docs/mcp/tools.json`.
 
-**Learn more:** [Documentation site](https://hideyukimori.github.io/nene-mcp/) · [docs/project.md](docs/project.md) · [NeNe integration](docs/integration/nene.md)
+**Learn more:** [Documentation site](https://ayane.co.jp/en/docs/nene-mcp/) · [docs/project.md](docs/project.md) · [NeNe integration](docs/integration/nene.md)
 
 ## Features
 
@@ -16,10 +16,10 @@ Developers familiar with legacy PHP can run it with **Composer and environment v
 - **NENE2-compatible wire**: newline-delimited JSON-RPC with `initialize` / `tools/list` / `tools/call`.
 - **Committed catalog JSON** (optional) adds OpenAPI-aligned tool entries.
 - **Security defaults**: write fail-closed, no redirect following, catalog validation (`safety: read|write`).
-- **SMB / staging operators** (v0.1.8+): configurable HTTP timeout, optional TLS CA bundle, opt-in stderr HTTP log — see [SMB adoption checklist](https://hideyukimori.github.io/nene-mcp/explanation/smb-adoption-checklist).
+- **SMB / staging operators** (v0.1.8+): configurable HTTP timeout, optional TLS CA bundle, opt-in stderr HTTP log — see [SMB adoption checklist](https://ayane.co.jp/en/docs/nene-mcp/explanation/smb-adoption-checklist.html).
 - Shared **[Issue-driven workflow + Conventional Commits](docs/development/commit-conventions.md)** with NeNe and NENE2.
 
-**Scope:** MCP sidecar for developers and small teams (Cursor, Claude Desktop, internal staging)—not a customer-facing API gateway. See [Commercial use & scope](https://hideyukimori.github.io/nene-mcp/explanation/commercial-use-and-scope).
+**Scope:** MCP sidecar for developers and small teams (Cursor, Claude Desktop, internal staging)—not a customer-facing API gateway. See [Commercial use & scope](https://ayane.co.jp/en/docs/nene-mcp/explanation/commercial-use-and-scope.html).
 
 ## Install
 
@@ -101,7 +101,7 @@ Optional (SMB / staging — v0.1.8+):
 | `NENE_MCP_TLS_CA_FILE` | PEM CA bundle path for `https://` base URLs |
 | `NENE_MCP_LOG` | Set to `stderr` for safe per-request HTTP lines (never stdout) |
 
-Full reference: [Environment variables](https://hideyukimori.github.io/nene-mcp/reference/environment-variables).
+Full reference: [Environment variables](https://ayane.co.jp/en/docs/nene-mcp/reference/environment-variables.html).
 
 ## Composer scripts
 
