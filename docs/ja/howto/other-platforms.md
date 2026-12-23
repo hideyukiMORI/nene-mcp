@@ -19,7 +19,7 @@ Node、Python、Go などの API の隣で、nene-mcp を**サイドカーの PH
 
 ## Pattern B — 素の PHP のブリッジ用リポジトリ
 
-[Integration: other platforms（英語）](/integration/other-platforms) の Pattern B で、API とは別にブリッジ用ディレクトリを置くパターンです。これに対し Pattern A では、API のプロジェクト自体に Composer で nene-mcp をインストールします。Pattern B は、フレームワークを使わない環境で、フィールドトライアル 7（FT7）により検証済みです。**Bearer ネイティブ**な在庫管理 API の手順（NeNe のセッション Cookie との対比）は、[Bearer ネイティブブリッジの例](/ja/howto/bearer-native-bridge-example) を参照してください。
+[Integration: other platforms（英語）](/integration/other-platforms) の Pattern B で、API とは別にブリッジ用ディレクトリを置くパターンです。これに対し Pattern A では、API のプロジェクト自体に Composer で nene-mcp をインストールします。Pattern B は、フレームワークを使わない環境で、Field Trial 7（FT7）により検証済みです。**Bearer ネイティブ**な在庫管理 API の手順（NeNe のセッション Cookie との対比）は、[Bearer ネイティブブリッジの例](/ja/howto/bearer-native-bridge-example) を参照してください。
 
 ```text
 my-api-bridge/
@@ -30,9 +30,9 @@ my-api-bridge/
 
 API の言語は問いません。PHP 8.2+ が必要なのは MCP プロセスだけです。
 
-## 目標としないこと
+## 目指さないこと
 
-- nene-mcp は Laravel/Symfony 用のアダプタを内蔵しない
+- nene-mcp は Laravel/Symfony 用のアダプターを内蔵しない
 - nene-mcp は OpenAPI からカタログを自動生成しない（NENE2/NeNe のツールを使うか、JSON を手作業で保守する）
 
 ## 関連

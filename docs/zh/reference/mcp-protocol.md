@@ -4,7 +4,7 @@ nene-mcp 通过 stdio 上以换行符分隔的 JSON-RPC，实现了 MCP 的一�
 
 ## 支持的方法
 
-| 方法 | 说明 |
+| 方法 | 描述 |
 | --- | --- |
 | `initialize` | 返回服务器信息和能力 |
 | `tools/list` | 列出内置工具和目录中的工具 |
@@ -15,7 +15,7 @@ nene-mcp 通过 stdio 上以换行符分隔的 JSON-RPC，实现了 MCP 的一�
 
 ## 内置工具
 
-| 名称 | Safety | 说明 |
+| 名称 | Safety | 描述 |
 | --- | --- | --- |
 | `nene_mcp_about` | read | 包版本、PHP 版本、解析后的路径（不含密钥） |
 
@@ -25,7 +25,7 @@ nene-mcp 通过 stdio 上以换行符分隔的 JSON-RPC，实现了 MCP 的一�
 
 - `name`, `title`, `description`
 - `inputSchema` (JSON Schema)
-- `annotations.readOnlyHint` — 当 `safety: read` 时为 `true`
+- `annotations.readOnlyHint`——当 `safety: read` 时为 `true`
 
 ## tools/call 的结果
 

@@ -4,7 +4,7 @@
 
 ## PHP 框架
 
-| 技术栈 | 做法 |
+| 技术栈 | 方案 |
 | --- | --- |
 | Laravel / Symfony / CodeIgniter | `composer require hideyukimori/nene-mcp`；将基础 URL 指向你的应用 |
 | 原生 PHP | 从桥接仓库或应用自身运行 `vendor/bin/nene-mcp` |
@@ -17,9 +17,9 @@
 2. 根据 OpenAPI 生成或手写 `tools.json`
 3. MCP 主机启动 `php /path/to/vendor/bin/nene-mcp`
 
-## 模式 B — 原生 PHP 桥接仓库
+## 模式 B——原生 PHP 桥接仓库
 
-现场试验 7 在不使用框架的环境中验证了这一模式：
+Field Trial 7 在不使用框架的环境中验证了这一模式：
 
 ```text
 my-api-bridge/

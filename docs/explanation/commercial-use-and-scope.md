@@ -1,6 +1,6 @@
 # Commercial use & production scope
 
-This page states **what nene-mcp is for** and **what it is not**, so teams can decide whether to adopt it without misreading the security model or field-trial coverage.
+This page states **what nene-mcp is for** and **what it is not**, so teams can decide whether to adopt it without misreading the security model or Field Trial coverage.
 
 ## Design premise
 
@@ -22,7 +22,7 @@ That is the starting point. Commercial viability depends on **which side of the 
 
 | Use case | Commercial use | Notes |
 | --- | --- | --- |
-| Developer tool (Cursor / Claude Desktop / IDE MCP) | **Yes** | Matches design intent; fail-closed writes, SSRF mitigation, and secret handling validated in field trials |
+| Developer tool (Cursor / Claude Desktop / IDE MCP) | **Yes** | Matches design intent; fail-closed writes, SSRF mitigation, and secret handling validated in Field Trials |
 | Internal AI workflow (dev / QA teams) | **Yes** | Pin the package version in Composer; keep the Bearer token in the host env; use only a trusted API base URL |
 | **SMB internal / staging** (checklist) | **Yes with checklist** | v0.1.8+: timeout, TLS CA, stderr HTTP log — see [SMB adoption checklist](/explanation/smb-adoption-checklist) |
 | Staging demos & verification | **Yes** | Same constraints as local dev; pin versions for reproducibility |
@@ -42,7 +42,7 @@ These scenarios align with how the package is built and tested:
 
 Quality signals for this tier:
 
-- 500+ individual field-trial reports with adversarial bands (L6–L9)
+- 500+ individual Field Trial reports with adversarial bands (L6–L9)
 - PHPUnit + PHPStan level 8 in CI (`composer check`)
 - Documented security defaults (redirect off, Bearer fail-closed, catalog validation)
 

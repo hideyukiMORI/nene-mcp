@@ -2,7 +2,7 @@
 
 nene-mcp は NENE2 互換のツールカタログを使って、任意の HTTP API に **stdio MCP** 対応を追加します。
 
-## 要件
+## 前提条件
 
 - PHP **8.2+**
 - [Composer](https://getcomposer.org/)

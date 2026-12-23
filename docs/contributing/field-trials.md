@@ -1,10 +1,10 @@
-# Field trials
+# Field Trials
 
 nene-mcp inherits its **Field Trial (FT)** methodology from NeNe, NENE2, and nene2-python.
 
 ## Purpose
 
-Field trials are small, time-boxed integration exercises that start from a fresh setup. Every friction point becomes a GitHub Issue that drives package or documentation changes.
+Field Trials are small, time-boxed integration exercises that start from a fresh setup. Every friction point becomes a GitHub Issue that drives package or documentation changes.
 
 **Goal:** raise product quality — not ship the trial app.
 

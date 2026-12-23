@@ -1,4 +1,4 @@
-# Test de fumée du catalogue
+# Smoke test du catalogue
 
 Vérifiez la configuration MCP avant d'exposer les outils d'écriture.
 

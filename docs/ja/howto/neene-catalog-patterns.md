@@ -2,7 +2,7 @@
 
 `docs/api/openapi.yaml` を `docs/mcp/tools.json` にマッピングするときの NeNe 固有の規約を説明します。nene-mcp に NeNe 専用コードはなく、ここで紹介するパターンは NeNe のサンプル REST API に基づいています。
 
-## パスパラメータ（`id_{param}`）
+## パスパラメーター（`id_{param}`）
 
 NeNe では、OpenAPI の `{param}` だけのセグメントではなく、**key-value 形式のパスセグメント** をよく使います。
 
@@ -33,7 +33,7 @@ nene-mcp は `path` 内の `{name}` を、URL エンコードした引数の値�
 }
 ```
 
-[ツールカタログ JSON — パスパラメータ](/ja/reference/catalog-format) も参照してください。
+[ツールカタログ JSON — パスパラメーター](/ja/reference/catalog-format) も参照してください。
 
 ## ベース URL と `URI_ROOT`
 
@@ -69,34 +69,34 @@ NeNe の OpenAPI では、`/todo/*` と、`/session/login` に続く呼び出し
 
 ## CSRF（`X-CSRF-Token`）
 
-NeNe の TODO の **POST/PUT/DELETE** ルートには、OpenAPI の定義上 **`csrfToken`** が必須です。login 後、API は `Data.csrfToken` を返します。データを変更するリクエストでは、セッション Cookie と一緒に次のヘッダを送る必要があります:
+NeNe の TODO の **POST/PUT/DELETE** ルートには、OpenAPI の定義上 **`csrfToken`** が必須です。login 後、API は `Data.csrfToken` を返します。データを変更するリクエストでは、セッション Cookie と一緒に次のヘッダーを送る必要があります:
 
 ```http
 X-CSRF-Token: <token from login>
 ```
 
-**確認された動作（FT215）:** セッション Cookie を付けても `X-CSRF-Token` **なし**で `POST /todo/index` を呼ぶと、`CSRF-TOKEN-INVALID` になります。ヘッダを付けると成功します。
+**確認された動作（FT215）:** セッション Cookie を付けても `X-CSRF-Token` **なし**で `POST /todo/index` を呼ぶと、`CSRF-TOKEN-INVALID` になります。ヘッダーを付けると成功します。
 
 現在の nene-mcp の動作は次のとおりです:
 
-- 送信するのは `Authorization: Bearer …`（任意）と `Content-Type` **だけ**で、`X-CSRF-Token` ヘッダには**対応していない**
-- login レスポンスのフィールドを、後続の HTTP ヘッダに**引き継がない**
-- カタログ JSON には、リクエストごとのヘッダを指定するフィールドがない
+- 送信するのは `Authorization: Bearer …`（任意）と `Content-Type` **だけ**で、`X-CSRF-Token` ヘッダーには**対応していない**
+- login レスポンスのフィールドを、後続の HTTP ヘッダーに**引き継がない**
+- カタログ JSON には、リクエストごとのヘッダーを指定するフィールドがない
 
-そのため、仮にセッション Cookie を保持できたとしても、ホスト側に Bearer だけで使える書き込みを追加するか、nene-mcp にヘッダ / Cookie を扱う仕組みを追加するか（ADR で追加されない限り対象外）のどちらかを行わない限り、**MCP 経由の NeNe の書き込みツールは CSRF チェックでも失敗します**。
+そのため、仮にセッション Cookie を保持できたとしても、ホスト側に Bearer だけで使える書き込みを追加するか、nene-mcp にヘッダー / Cookie を扱う仕組みを追加するか（ADR で追加されない限り対象外）のどちらかを行わない限り、**MCP 経由の NeNe の書き込みツールは CSRF チェックでも失敗します**。
 
 | 手順 | NeNe のブラウザアプリ | nene-mcp |
 | --- | --- | --- |
 | login | Cookie を設定し、CSRF トークンを保存する | `sessionLogin` が `csrfToken` を返すことはあるが、ツールのレスポンスボディに含まれるだけ |
-| TODO の作成 | Cookie + `X-CSRF-Token` | Cookie の保存も CSRF ヘッダもない → **失敗** |
+| TODO の作成 | Cookie + `X-CSRF-Token` | Cookie の保存も CSRF ヘッダーもない → **失敗** |
 
 エージェント向けの任意の Bearer 認証については [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) を参照してください。
 
 ## 書き込みツールと login ブートストラップ
 
-`"safety": "write"` のツールには、MCP プロセスの env に `NENE_MCP_BEARER_TOKEN` が必須です。設定されていなければ、**HTTP リクエストの送信前に**拒否されます（fail-closed）。NeNe の `/session/login` は未認証の POST を受け付けますが、カタログの login ツールも Bearer がなければ **HTTP 送信前に拒否**されます。login が公開されていて、その login エンドポイントが Bearer トークンを無視するホストに限り、**プレースホルダの Bearer トークン** を設定して fail-closed のチェックを通す方法があります。
+`"safety": "write"` のツールには、MCP プロセスの env に `NENE_MCP_BEARER_TOKEN` が必須です。設定されていなければ、**HTTP リクエストの送信前に**拒否されます（フェイルクローズ）。NeNe の `/session/login` は未認証の POST を受け付けますが、カタログの login ツールも Bearer がなければ **HTTP 送信前に拒否**されます。login が公開されていて、その login エンドポイントが Bearer トークンを無視するホストに限り、**プレースホルダーの Bearer トークン** を設定してフェイルクローズのチェックを通す方法があります。
 
-**MCP 引数の資格情報:** `tools/call` の `user_id` / `user_pass` はエージェントのトランスクリプトとホストのログに残ります。開発環境では env で設定したテストアカウントを使い、シークレットは決してコミットしないでください。
+**MCP 引数の認証情報:** `tools/call` の `user_id` / `user_pass` はエージェントのトランスクリプトとホストのログに残ります。開発環境では env で設定したテストアカウントを使い、シークレットは決してコミットしないでください。
 
 ## 関連
 

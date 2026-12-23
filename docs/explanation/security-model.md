@@ -34,9 +34,9 @@ For **commercial adoption boundaries** (developer tool vs production gateway), s
 
 See `SECURITY.md` in the repository; implementers should also read the [security policy](https://github.com/hideyukiMORI/nene-mcp/blob/main/docs/development/security-policy.md).
 
-Every third field trial includes a security review (`N % 3 == 0`, where `N` is the FT number).
+Every third Field Trial includes a security review (`N % 3 == 0`, where `N` is the FT number).
 
 ## Related
 
 - [Write tools & Bearer](/howto/write-tools-bearer)
-- [Field trials](/contributing/field-trials)
+- [Field Trials](/contributing/field-trials)

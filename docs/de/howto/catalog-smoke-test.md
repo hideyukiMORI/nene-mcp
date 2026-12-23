@@ -51,4 +51,4 @@ tools/ft-runner.sh write-failclosed /tmp/ft-write
 | Fehler wegen eines doppelten Namens | Zwei Tools mit gleichem `name` (v0.1.3+) |
 | HTTP 401 bei einem Lese-Tool | Bearer-geschütztes GET – `NENE_MCP_BEARER_TOKEN` setzen ([Bearer-natives Beispiel](/de/howto/bearer-native-bridge-example)) |
 | HTTP 401 bei einem verändernden Tool, kein JSON-RPC-Bearer-Fehler | `safety: read` bei POST/PUT – `write` verwenden oder `NENE_MCP_BEARER_TOKEN` setzen ([Safety und Methode](/de/howto/write-tools-bearer#safety-label-vs-http-method)) |
-| Agent meldet „Tool fehlt“ | Unvollständiger Katalog bereitgestellt – Tool-Liste prüfen (§2b) |
+| Agent meldet „Tool fehlt“ | Unvollständiger Katalog bereitgestellt – Tool-Liste prüfen (2b) |

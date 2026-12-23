@@ -54,7 +54,7 @@ Dieser Wert muss der URL entsprechen, unter der NeNe tatsächlich HTTP bereitste
 
 Wenn NeNe-Docker oder fehlende PHP-Erweiterungen die Integration blockieren, legen Sie Issues im **NeNe**-Repository an – nene-mcp dokumentiert nur die Bridge.
 
-## Weiter
+## Verwandte Themen
 
 - [Andere Plattformen](/de/howto/other-platforms)
 - [Ökosystem](/de/integrations/ecosystem)

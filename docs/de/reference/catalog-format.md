@@ -1,4 +1,4 @@
-# Tool-Katalog JSON
+# Tool-Katalog-JSON
 
 Format für committete Kataloge, kompatibel mit `docs/mcp/tools.json` von NENE2.
 

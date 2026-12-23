@@ -1,6 +1,6 @@
 # NeNe 目录模式
 
-本页介绍将 `docs/api/openapi.yaml` 映射到 `docs/mcp/tools.json` 时的 NeNe 约定。nene-mcp **不含** NeNe 专用代码 — 这些模式来自 NeNe 的示例 REST API。
+本页介绍将 `docs/api/openapi.yaml` 映射到 `docs/mcp/tools.json` 时的 NeNe 约定。nene-mcp **不含** NeNe 专用代码——这些模式来自 NeNe 的示例 REST API。
 
 ## 路径参数（`id_{param}`）
 
@@ -33,7 +33,7 @@ nene-mcp 会将 `path` 中的每个 `{name}` 占位符替换为对应的参数�
 }
 ```
 
-另见[工具目录 JSON — 路径参数](/zh/reference/catalog-format)。
+另见[工具目录 JSON——路径参数](/zh/reference/catalog-format)。
 
 ## 基础 URL 与 `URI_ROOT`
 
@@ -44,7 +44,7 @@ nene-mcp 会将 `path` 中的每个 `{name}` 占位符替换为对应的参数�
 | 根路径（`http://localhost:8080/health/index`） | `http://localhost:8080` | `/health/index` |
 | 子目录 `URI_ROOT=/mybiz/` | `http://localhost:8080/mybiz` | `/health/index` |
 
-**不匹配时的症状：** health 或业务工具返回 HTTP **404**，并带有 `isError: true` — 请检查 NeNe 的 `URI_ROOT` 和反向代理的路径前缀（见 [NeNe 部署文档](https://github.com/hideyukiMORI/NeNe)）。
+**不匹配时的症状：** health 或业务工具返回 HTTP **404**，并带有 `isError: true`——请检查 NeNe 的 `URI_ROOT` 和反向代理的路径前缀（见 [NeNe 部署文档](https://github.com/hideyukiMORI/NeNe)）。
 
 **不要**在基础 URL 为主机根路径时只把前缀写进目录路径，除非这与 NeNe 的实际路由方式一致。
 
@@ -79,7 +79,7 @@ X-CSRF-Token: <token from login>
 
 nene-mcp 目前的行为：
 
-- **只**发送 `Authorization: Bearer …`（可选）和 `Content-Type` — **不支持** `X-CSRF-Token` 请求头
+- **只**发送 `Authorization: Bearer …`（可选）和 `Content-Type`——**不支持** `X-CSRF-Token` 请求头
 - **不会**将登录响应中的字段映射到后续请求的 HTTP 头
 - 目录 JSON 没有用于设置单次请求头的字段
 
@@ -87,10 +87,10 @@ nene-mcp 目前的行为：
 
 | 步骤 | NeNe 浏览器应用 | nene-mcp |
 | --- | --- | --- |
-| 登录 | 设置 cookie 并保存 CSRF 令牌 | `sessionLogin` 可能返回 `csrfToken`，但只出现在工具响应正文中 |
+| 登录 | 设置 cookie 并保存 CSRF 令牌 | `sessionLogin` 可能返回 `csrfToken`，但只出现在工具响应体中 |
 | 创建 todo | cookie + `X-CSRF-Token` | 没有 cookie 存储，也没有 CSRF 请求头 → **失败** |
 
-关于面向 AI 代理的可选 Bearer 认证，见 [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380)。
+关于面向 AI 智能体的可选 Bearer 认证，见 [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380)。
 
 ## 写入工具与 login 引导
 
@@ -98,9 +98,9 @@ nene-mcp 目前的行为：
 
 NeNe 的 `/session/login` 接受未认证的 POST，但如果 env 中没有 Bearer 令牌，nene-mcp 仍会拦截目录中的登录工具。如果主机的登录端点是公开的且会忽略 Bearer 令牌，运维人员可设置一个**占位**令牌来通过 fail-closed 检查。
 
-**MCP 参数中的凭据：** `tools/call` 中的 `user_id` / `user_pass` 会出现在 AI 代理对话记录和主机日志中。开发环境中请优先使用通过 env 配置的测试账号；切勿提交密钥。
+**MCP 参数中的凭据：** `tools/call` 中的 `user_id` / `user_pass` 会出现在 AI 智能体对话记录和主机日志中。开发环境中请优先使用通过 env 配置的测试账号；切勿提交密钥。
 
-## 相关
+## 相关内容
 
 - [集成 NeNe](/zh/howto/integrate-nene)
 - [写入工具与 Bearer](/zh/howto/write-tools-bearer)

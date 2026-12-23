@@ -26,22 +26,22 @@ composer require hideyukimori/nene-mcp:^0.1
 ## Étapes
 
 1. Exposer des endpoints REST documentés avec OpenAPI (convention NeNe).
-2. Commiter `docs/mcp/tools.json` — format compatible NENE2 ([référence catalogue](/fr/reference/catalog-format)). Commencer par l'[exemple health](/fr/howto/health-catalog-example).
+2. Committer `docs/mcp/tools.json` — format compatible NENE2 ([référence catalogue](/fr/reference/catalog-format)). Commencer par l'[exemple health](/fr/howto/health-catalog-example).
 3. Configurer l'hôte MCP avec des chemins absolus vers `vendor/bin/nene-mcp` et `tools.json`.
-4. **Tester** les outils de lecture ([test de fumée](/fr/howto/catalog-smoke-test)) avant d'activer les outils d'écriture.
-5. Pour les routes TODO et de session de NeNe, lire les [modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns) (paramètres de chemin, préfixe de déploiement, session ou Bearer).
+4. **Tester** les outils de lecture ([smoke test](/fr/howto/catalog-smoke-test)) avant d'activer les outils d'écriture.
+5. Pour les routes TODO et de session de NeNe, lire les [patterns de catalogue NeNe](/fr/howto/neene-catalog-patterns) (paramètres de chemin, préfixe de déploiement, session ou Bearer).
 
 ::: warning Chemin absolu du catalogue
 Utilisez un chemin **absolu** pour `NENE_MCP_TOOLS_JSON`. Les chemins relatifs dépendent du répertoire de travail du processus MCP : Cursor peut le démarrer dans un répertoire où le catalogue est introuvable.
 :::
 
 ::: info Limite liée aux cookies de session de NeNe
-L'application d'exemple NeNe protège `/todo/*` par **cookies de session**. nene-mcp est un **proxy Bearer sans état** : il ne conserve pas les cookies entre les appels MCP. Le health et les autres lectures publiques fonctionnent ; en revanche, l'enchaînement **login → liste → création** sur le module TODO d'exemple ne fonctionne pas de bout en bout sans modifier l'authentification côté hôte. Détails : [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
+L'application d'exemple NeNe protège `/todo/*` par **cookies de session**. nene-mcp est un **proxy Bearer sans état** : il ne conserve pas les cookies entre les appels MCP. Le health et les autres lectures publiques fonctionnent ; en revanche, l'enchaînement **login → liste → création** sur le module TODO d'exemple ne fonctionne pas de bout en bout sans modifier l'authentification côté hôte. Détails : [Patterns de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 :::
 
 ## URL de base (`NENE_MCP_API_BASE_URL`)
 
-Cette valeur doit correspondre à l'URL à laquelle NeNe répond réellement (préfixe `URI_ROOT` ou de reverse proxy inclus). Par exemple, définissez `http://localhost:8080/mybiz` et conservez des chemins de catalogue comme `/health/index`. Un préfixe erroné provoque une erreur HTTP **404**. Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
+Cette valeur doit correspondre à l'URL à laquelle NeNe répond réellement (préfixe `URI_ROOT` ou de reverse proxy inclus). Par exemple, définissez `http://localhost:8080/mybiz` et conservez des chemins de catalogue comme `/health/index`. Un préfixe erroné provoque une erreur HTTP **404**. Voir [Patterns de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Alias d'environnement
 
@@ -58,4 +58,4 @@ Si les prérequis Docker ou les extensions de NeNe bloquent l'intégration, ouvr
 
 - [Autres plateformes](/fr/howto/other-platforms)
 - [Écosystème](/fr/integrations/ecosystem)
-- [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns)
+- [Patterns de catalogue NeNe](/fr/howto/neene-catalog-patterns)

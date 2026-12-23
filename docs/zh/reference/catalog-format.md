@@ -72,7 +72,7 @@
 
 以 `{ "sku": "WIDGET-1" }` 执行 `tools/call` → `GET /api/inventory/items?sku=WIDGET-1`。
 
-对于 POST、PUT 和 PATCH 工具，其余参数会成为 JSON 请求正文（而不是查询字符串）。
+对于 POST、PUT 和 PATCH 工具，其余参数会成为 JSON 请求体（而不是查询字符串）。
 
 ## Safety 与 HTTP 方法
 
@@ -84,7 +84,7 @@
 | GET | 需要 Bearer | `read` + 在 MCP env 中设置 `NENE_MCP_BEARER_TOKEN` |
 | POST / PUT / PATCH / DELETE | 需要 Bearer | **`write`**（env 中没有 Bearer 时 fail-closed） |
 
-**不要**将受 Bearer 保护的 **POST** 标为 `"safety": "read"` 并期望它会 fail-closed — 如果未设置令牌，nene-mcp 会发送不带 Bearer 令牌的请求，API 将返回 401。见[写入工具与 Bearer — safety 标签与 HTTP 方法](/zh/howto/write-tools-bearer#safety-label-vs-http-method)。
+**不要**将受 Bearer 保护的 **POST** 标为 `"safety": "read"` 并期望它会 fail-closed——如果未设置令牌，nene-mcp 会发送不带 Bearer 令牌的请求，API 将返回 401。见[写入工具与 Bearer——safety 标签与 HTTP 方法](/zh/howto/write-tools-bearer#safety-label-vs-http-method)。
 
 ## 校验错误
 

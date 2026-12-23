@@ -1,10 +1,10 @@
-# 现场试验
+# Field Trial
 
-nene-mcp 的**现场试验**（Field Trial，FT）方法论沿袭自 NeNe、NENE2 和 nene2-python。
+nene-mcp 的**Field Trial**（Field Trial，FT）方法论沿袭自 NeNe、NENE2 和 nene2-python。
 
 ## 目的
 
-现场试验是从全新环境开始、限定时间的小型集成练习。每个摩擦点都会成为一个 GitHub Issue，推动对包或文档的改进。
+Field Trial 是从全新环境开始、限定时间的小型集成练习。每个摩擦点都会成为一个 GitHub Issue，推动对包或文档的改进。
 
 **目标：** 提升产品质量，而不是发布试验应用。
 

@@ -1,10 +1,10 @@
-# Feldversuche
+# Field Trials
 
-nene-mcp übernimmt die **Methodik der Feldversuche (Field Trials, FT)** von NeNe, NENE2 und nene2-python.
+nene-mcp übernimmt die **Methodik der Field Trials (Field Trials, FT)** von NeNe, NENE2 und nene2-python.
 
 ## Zweck
 
-Feldversuche sind kleine, zeitlich begrenzte Integrationsübungen, die in einer frisch eingerichteten Umgebung beginnen. Jeder Reibungspunkt wird zu einem GitHub-Issue, das Änderungen am Paket oder an der Dokumentation anstößt.
+Field Trials sind kleine, zeitlich begrenzte Integrationsübungen, die in einer frisch eingerichteten Umgebung beginnen. Jeder Reibungspunkt wird zu einem GitHub-Issue, das Änderungen am Paket oder an der Dokumentation anstößt.
 
 **Ziel:** die Produktqualität erhöhen – nicht die Testanwendung ausliefern.
 

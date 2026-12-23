@@ -1,6 +1,6 @@
 # JSON du catalogue d'outils
 
-Format du catalogue commité dans le dépôt, compatible avec le `docs/mcp/tools.json` de NENE2.
+Format du catalogue committé dans le dépôt, compatible avec le `docs/mcp/tools.json` de NENE2.
 
 ## Structure de premier niveau
 
@@ -34,7 +34,7 @@ Format du catalogue commité dans le dépôt, compatible avec le `docs/mcp/tools
 | Champ | Règle |
 | --- | --- |
 | `name` | Unique dans tout le catalogue (imposé à partir de la v0.1.3) |
-| `safety` | **`read` ou `write` uniquement** (contrôlé au chargement du catalogue ; `write` exige un jeton Bearer dans l'env **avant toute requête HTTP**) |
+| `safety` | **`read` ou `write` uniquement** (contrôlé au chargement du catalogue ; `write` exige un token Bearer dans l'env **avant toute requête HTTP**) |
 | `source.type` | Doit valoir `openapi` dans les catalogues JSON |
 | `source.path` | Chemin relatif de préférence ; ajouté à l'URL de base |
 | `source.operationId` | Doit correspondre à l'`operationId` OpenAPI pour la traçabilité |
@@ -44,11 +44,11 @@ Format du catalogue commité dans le dépôt, compatible avec le `docs/mcp/tools
 
 Utilisez `{param}` dans `path` ; fournissez les valeurs dans les arguments de `tools/call`. nene-mcp encode chaque valeur pour l'URL.
 
-**Convention NeNe :** pour les chemins comme `/todo/item/id_{id}`, copiez le chemin OpenAPI tel quel ; ne le remplacez pas par `/todo/item/{id}`. Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
+**Convention NeNe :** pour les chemins comme `/todo/item/id_{id}`, copiez le chemin OpenAPI tel quel ; ne le remplacez pas par `/todo/item/{id}`. Voir [Patterns de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Paramètres de requête (GET)
 
-Pour les outils `GET`, les arguments **non consommés** par des jetons `{param}` sont ajoutés sous forme de **chaîne de requête** (`http_build_query`).
+Pour les outils `GET`, les arguments **non consommés** par des tokens `{param}` sont ajoutés sous forme de **chaîne de requête** (`http_build_query`).
 
 Exemple d'entrée de catalogue :
 
@@ -84,7 +84,7 @@ Pour les outils POST, PUT et PATCH, les arguments restants deviennent le corps J
 | GET | Bearer requis | `read` + définir `NENE_MCP_BEARER_TOKEN` dans l'env MCP |
 | POST / PUT / PATCH / DELETE | Bearer requis | **`write`** (fail-closed sans Bearer dans l'env) |
 
-Ne marquez **pas** `"safety": "read"` un **POST** protégé par Bearer en comptant sur le fail-closed : si aucun jeton n'est défini, nene-mcp enverra la requête sans Bearer et l'API renverra 401. Voir [Outils d'écriture & Bearer — libellé `safety` et méthode HTTP](/fr/howto/write-tools-bearer#safety-label-vs-http-method).
+Ne marquez **pas** `"safety": "read"` un **POST** protégé par Bearer en comptant sur le fail-closed : si aucun token n'est défini, nene-mcp enverra la requête sans Bearer et l'API retournera 401. Voir [Outils d'écriture & Bearer — libellé `safety` et méthode HTTP](/fr/howto/write-tools-bearer#safety-label-vs-http-method).
 
 ## Erreurs de validation
 

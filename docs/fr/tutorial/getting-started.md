@@ -14,7 +14,7 @@ nene-mcp ajoute **MCP sur stdio** à toute API HTTP via un catalogue compatible 
 composer require hideyukimori/nene-mcp
 ```
 
-Publié sur [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Définissez une contrainte de version pour des essais sur le terrain plus prévisibles :
+Publié sur [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Définissez une contrainte de version pour des Field Trials plus prévisibles :
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
@@ -31,7 +31,7 @@ composer install
 composer test
 ```
 
-## Jour 0 — test de fumée avec about uniquement
+## Jour 0 — smoke test avec about uniquement
 
 Tant que `tools.json` n'existe pas, omettez `NENE_MCP_TOOLS_JSON`. Le serveur MCP démarre alors avec le seul outil intégré en lecture seule, `nene_mcp_about` :
 

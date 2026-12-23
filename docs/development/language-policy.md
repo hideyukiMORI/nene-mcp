@@ -17,7 +17,7 @@ Published at [ayane.co.jp/en/docs/nene-mcp](https://ayane.co.jp/en/docs/nene-mcp
 
 The Markdown under `docs/` previews on GitHub; there is no local site build in this repository.
 
-Contributor-only paths (`docs/development/`, raw field-trial reports, ADRs) stay **English only** and are excluded from the public site build.
+Contributor-only paths (`docs/development/`, raw Field Trial reports, ADRs) stay **English only** and are excluded from the public site build.
 
 ## English required (repository governance)
 
@@ -52,6 +52,6 @@ When `.cursor/rules/` and `docs/` conflict, **update `docs/` first**, then sync 
 
 ## Non-goals
 
-- Translating every historical field-trial report
+- Translating every historical Field Trial report
 - Localized MCP runtime error strings
 - Blocking Japanese in maintainer chat

@@ -16,21 +16,21 @@ hero:
       link: https://hideyukimori.github.io/NENE2/
 features:
   - icon: 📦
-    title: Composer
-    details: composer require hideyukimori/nene-mcp — stdio MCP for Cursor and Claude Desktop.
+    title: Installation über Composer
+    details: 'composer require hideyukimori/nene-mcp — kein NeNe-Fork nötig. vendor/bin/nene-mcp startet über stdio für Cursor, Claude Desktop und andere MCP-Hosts.'
   - icon: 🔌
-    title: NENE2 catalogs
-    details: OpenAPI-aligned tools.json with NENE2 env aliases.
+    title: NENE2-kompatible Kataloge
+    details: Die eingecheckte docs/mcp/tools.json bildet OpenAPI-Operationen auf MCP-Tools ab. NENE2_LOCAL_*-Aliasse für Umgebungsvariablen werden akzeptiert und erleichtern die Angleichung.
   - icon: 🛡️
-    title: Secure defaults
-    details: Fail-closed writes, no redirect follow, duplicate name rejection.
+    title: Sichere Standardwerte
+    details: Schreib-Tools arbeiten ohne Bearer-Token fail-closed. HTTP-Weiterleitungen wird nicht gefolgt. Doppelte Katalognamen werden beim Laden abgelehnt.
   - icon: ⚡
-    title: Minimal
-    details: nene_mcp_about on Day 0; add catalog when ready.
+    title: Minimale Oberfläche
+    details: Das eingebaute Tool nene_mcp_about genügt für den Smoke-Test am ersten Tag. Den Katalog ergänzen Sie, sobald HTTP-Tools bereitstehen — bis dahin lassen Sie TOOLS_JSON weg.
   - icon: 🔗
-    title: Ecosystem
-    details: NENE2 PHP, nene2-js TypeScript, MCP here.
+    title: Teil des Ökosystems
+    details: PHP-Laufzeit in NENE2/NeNe; TypeScript-Client in nene2-js; MCP bleibt in diesem Paket — kein Framework-Fork.
   - icon: 🔬
-    title: Field trials
-    details: Quality-first methodology with CI regression.
+    title: Geprüft durch Field Trials
+    details: Qualitätsorientierte Field-Trial-Methodik mit Einzelberichten, PHPUnit, Regressionsprüfung in der CI und Issue-gesteuerten Korrekturen.
 ---

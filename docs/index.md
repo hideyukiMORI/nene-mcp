@@ -38,6 +38,6 @@ features:
     details: PHP runtime in NENE2/NeNe; TypeScript client in nene2-js; MCP stays in this package — not a framework fork.
 
   - icon: 🔬
-    title: Field-trial driven
+    title: Field Trial-driven
     details: Quality-first FT methodology with individual reports, PHPUnit, CI regression, and Issue-driven fixes.
 ---

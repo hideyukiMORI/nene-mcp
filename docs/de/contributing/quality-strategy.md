@@ -1,6 +1,6 @@
 # Qualitätsstrategie
 
-Feldversuche sind eines der **Qualitätsinstrumente**. Ziel sind eine bessere Produktqualität und Qualitätssicherung – nicht bloß eine hohe Zahl von Feldversuchen (FT) oder eine fehlerfrei durchlaufende Automatisierung.
+Field Trials sind eines der **Qualitätsinstrumente**. Ziel sind eine bessere Produktqualität und Qualitätssicherung – nicht bloß eine hohe Zahl von Field Trials (FT) oder eine fehlerfrei durchlaufende Automatisierung.
 
 ## Instrumente
 

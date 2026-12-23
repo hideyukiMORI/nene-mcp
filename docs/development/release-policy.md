@@ -2,14 +2,14 @@
 
 Versioning, tagging, and Composer distribution for nene-mcp. Inherited from [NENE2 release-ci](https://github.com/hideyukiMORI/NENE2/blob/main/docs/development/release-ci.md) at library scale.
 
-**Establish this policy before running field trials at scale** so FT reports record stable baselines (tag or commit) and `composer require` paths stay consistent.
+**Establish this policy before running Field Trials at scale** so FT reports record stable baselines (tag or commit) and `composer require` paths stay consistent.
 
 ## Position
 
 - nene-mcp is a **Composer library** (`type: library`), not an application repo.
 - **Git tags on `main`** are the release source of truth.
 - **GitHub Releases** publish human-readable notes and trigger Packagist webhooks later.
-- **Packagist** is a goal after early field trials—not a blocker for FT1.
+- **Packagist** is a goal after early Field Trials—not a blocker for FT1.
 - During `0.x.y`, public contracts (MCP wire, env vars, catalog schema) may still change; document breaking changes in CHANGELOG and ADRs.
 
 ## Versioning (SemVer)
@@ -47,7 +47,7 @@ Non-breaking: documentation-only fixes, new optional env aliases, additive catal
 4. Get **explicit maintainer approval** before creating a tag (no drive-by releases).
 5. Tag from current `main` only—never unmerged PR branches.
 6. Push tag and create **GitHub Release** (required for Packagist webhook later).
-7. Field trials after a release should cite the **tag** in baseline (fallback: commit hash).
+7. Field Trials after a release should cite the **tag** in baseline (fallback: commit hash).
 
 ```bash
 git switch main
@@ -62,7 +62,7 @@ gh release create vX.Y.Z --title "vX.Y.Z — short title" --notes-file ...
 
 ### Phase A — Before Packagist (FT period)
 
-Preferred for field trials and early adopters:
+Preferred for Field Trials and early adopters:
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
@@ -108,7 +108,7 @@ Packagist setup (maintainer):
 2. Enable GitHub webhook (GitHub Release creation is the reliable trigger)
 3. Update README to drop VCS-only instructions when stable
 
-## Relationship to field trials
+## Relationship to Field Trials
 
 | When | Release action |
 | --- | --- |
@@ -136,7 +136,7 @@ See [`quality-tools.md`](quality-tools.md) and [`../review/release-ci.md`](../re
 ## Non-goals
 
 - Automatic release on every merged PR
-- Packagist before first field trial baseline exists
+- Packagist before first Field Trial baseline exists
 - Tagging from feature branches
 - Claiming `1.0.0` stability during initial FT series
 

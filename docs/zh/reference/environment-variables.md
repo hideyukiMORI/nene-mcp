@@ -1,6 +1,6 @@
 # 环境变量
 
-| 变量 | 是否必需 | 说明 |
+| 变量 | 必填 | 描述 |
 | --- | --- | --- |
 | `NENE_MCP_API_BASE_URL` | 是 | REST 基础 URL（例如 `http://localhost:8080`） |
 | `NENE_MCP_TOOLS_JSON` | 否 | 工具目录 JSON 的绝对路径 |
@@ -8,11 +8,11 @@
 
 ## 中小企业 / staging 运维（可选）
 
-| 变量 | 默认值 | 说明 |
+| 变量 | 默认值 | 描述 |
 | --- | --- | --- |
 | `NENE_MCP_HTTP_TIMEOUT_SEC` | `10` | HTTP 流超时时间，单位为秒（`1`–`120`；无效值会回退为 `10`） |
 | `NENE_MCP_TLS_CA_FILE` | 未设置 | 用于 `https://` 基础 URL 的 PEM CA 证书包的绝对路径（内部/staging CA） |
-| `NENE_MCP_LOG` | 未设置 | 设为 `stderr` 时，每次 HTTP 调用会在 **stderr** 上记录一行不含敏感信息的日志（方法、路径、状态码、耗时 — 绝不包含 Bearer 令牌或正文） |
+| `NENE_MCP_LOG` | 未设置 | 设为 `stderr` 时，每次 HTTP 调用会在 **stderr** 上记录一行不含敏感信息的日志（方法、路径、状态码、耗时——绝不包含 Bearer 令牌或正文） |
 
 见[中小企业采用检查清单](/zh/explanation/smb-adoption-checklist)。
 

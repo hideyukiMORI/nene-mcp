@@ -20,7 +20,7 @@ nene-mcp 是面向 NeNe 生态系统和通用 HTTP 应用的**独立 Composer MC
 - 从 OpenAPI 自动生成 tools.json（由主机应用负责）
 - stdio 以外的 MCP 传输方式（HTTP/SSE 服务器模式）
 - 面向最终用户的 UI，或 MCP 错误消息的本地化
-- **生产环境 API 网关 / 带 SLA 的托管 MCP 服务** — 参见[商业使用与生产环境适用范围](/explanation/commercial-use-and-scope)
+- **生产环境 API 网关 / 带 SLA 的托管 MCP 服务**——参见[商业使用与生产环境适用范围](/explanation/commercial-use-and-scope)
 
 ## 理念
 

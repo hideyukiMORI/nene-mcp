@@ -2,7 +2,7 @@
 
 nene-mcp 通过与 NENE2 兼容的工具目录，为任意 HTTP API 添加 **stdio MCP** 支持。
 
-## 要求
+## 前提条件
 
 - PHP **8.2+**
 - [Composer](https://getcomposer.org/)
@@ -14,7 +14,7 @@ nene-mcp 通过与 NENE2 兼容的工具目录，为任意 HTTP API 添加 **std
 composer require hideyukimori/nene-mcp
 ```
 
-已在 [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) 发布。如需让现场试验的结果更可预测，请设置版本约束：
+已在 [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) 发布。如需让 Field Trial 的结果更可预测，请设置版本约束：
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
@@ -31,7 +31,7 @@ composer install
 composer test
 ```
 
-## Day 0 — 仅 about
+## Day 0——仅 about
 
 在 `tools.json` 就绪之前，请省略 `NENE_MCP_TOOLS_JSON`。MCP 服务器启动后仅提供内置的只读工具 `nene_mcp_about`：
 
