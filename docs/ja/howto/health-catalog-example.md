@@ -29,7 +29,7 @@
 
 ## サブディレクトリへのデプロイ（`URI_ROOT`）
 
-NeNe をパスの prefix 配下で動かす場合は、その prefix を含めて **`NENE_MCP_API_BASE_URL`** を設定します（例: `http://localhost:8080/mybiz`）。カタログの path はルート相対（`/health/index`）のままにします。詳細: [NeNe カタログパターン](/ja/howto/neene-catalog-patterns)。
+NeNe をパスのプレフィックス配下で動かす場合は、そのプレフィックスを含めて **`NENE_MCP_API_BASE_URL`** を設定します（例: `http://localhost:8080/mybiz`）。カタログの path はルート相対（`/health/index`）のままにします。詳細: [NeNe カタログパターン](/ja/howto/neene-catalog-patterns)。
 
 ## 確認
 

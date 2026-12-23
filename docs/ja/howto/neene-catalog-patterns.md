@@ -37,16 +37,16 @@ nene-mcp は `path` 内の `{name}` を、URL エンコードした引数の値�
 
 ## ベース URL と `URI_ROOT`
 
-`NENE_MCP_API_BASE_URL` は NeNe が HTTP を提供する **オリジン + デプロイ prefix（ある場合）** です。その後ろにカタログの `path` が連結されます。
+`NENE_MCP_API_BASE_URL` は NeNe が HTTP を提供する **オリジン + デプロイ先のプレフィックス（ある場合）** です。その後ろにカタログの `path` が連結されます。
 
 | NeNe デプロイ | `NENE_MCP_API_BASE_URL` | カタログ path |
 | --- | --- | --- |
 | ルート（`http://localhost:8080/health/index`） | `http://localhost:8080` | `/health/index` |
 | サブディレクトリ `URI_ROOT=/mybiz/` | `http://localhost:8080/mybiz` | `/health/index` |
 
-**不一致の症状:** health や業務ツールが HTTP **404**（`isError: true`）を返す — NeNe の `URI_ROOT` とリバースプロキシの prefix を確認してください（[NeNe のデプロイ関連ドキュメント](https://github.com/hideyukiMORI/NeNe) を参照）。
+**不一致の症状:** health や業務ツールが HTTP **404**（`isError: true`）を返す — NeNe の `URI_ROOT` とリバースプロキシのプレフィックスを確認してください（[NeNe のデプロイ関連ドキュメント](https://github.com/hideyukiMORI/NeNe) を参照）。
 
-NeNe の実際のルーティングがそうなっている場合を除き、ベース URL をホストのルートにしたまま、カタログの path にだけ prefix を付けることは**しないでください**。
+NeNe の実際のルーティングがそうなっている場合を除き、ベース URL をホストのルートにしたまま、カタログの path にだけプレフィックスを付けることは**しないでください**。
 
 ## セッション Cookie 認証（TODO サンプル）
 
@@ -80,10 +80,10 @@ X-CSRF-Token: <token from login>
 現在の nene-mcp の動作は次のとおりです:
 
 - 送信するのは `Authorization: Bearer …`（任意）と `Content-Type` **だけ**で、`X-CSRF-Token` ヘッダには**対応していない**
-- login 応答のフィールドを、後続の HTTP ヘッダに**引き継がない**
+- login レスポンスのフィールドを、後続の HTTP ヘッダに**引き継がない**
 - カタログ JSON には、リクエストごとのヘッダを指定するフィールドがない
 
-そのため、仮にセッション Cookie を保持できたとしても、ホスト側に Bearer だけで使える書き込みを追加するか、nene-mcp にヘッダ / Cookie を扱う仕組みを追加しない限り（ADR で追加されない限り対象外）、**MCP 経由の NeNe の書き込みツールは CSRF チェックでも失敗します**。
+そのため、仮にセッション Cookie を保持できたとしても、ホスト側に Bearer だけで使える書き込みを追加するか、nene-mcp にヘッダ / Cookie を扱う仕組みを追加するか（ADR で追加されない限り対象外）のどちらかを行わない限り、**MCP 経由の NeNe の書き込みツールは CSRF チェックでも失敗します**。
 
 | 手順 | NeNe のブラウザアプリ | nene-mcp |
 | --- | --- | --- |

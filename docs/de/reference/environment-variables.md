@@ -6,15 +6,15 @@
 | `NENE_MCP_TOOLS_JSON` | Nein | Absoluter Pfad zur JSON-Datei des Tool-Katalogs |
 | `NENE_MCP_BEARER_TOKEN` | Für Schreib-Tools | Bearer-Token für geschützte Endpunkte |
 
-## SMB- / Staging-Betreiber (optional)
+## Betrieb in KMU / Staging (optional)
 
 | Variable | Standard | Beschreibung |
 | --- | --- | --- |
 | `NENE_MCP_HTTP_TIMEOUT_SEC` | `10` | HTTP-Stream-Timeout in Sekunden (`1`–`120`; bei ungültigen Werten gilt `10`) |
 | `NENE_MCP_TLS_CA_FILE` | nicht gesetzt | Absoluter Pfad zum PEM-CA-Bundle für `https://`-Basis-URLs (interne/Staging-CAs) |
-| `NENE_MCP_LOG` | nicht gesetzt | Auf `stderr` setzen, um pro HTTP-Aufruf eine sichere Zeile auf **stderr** zu protokollieren (Methode, Pfad, Status, Dauer – niemals Bearer oder Bodies) |
+| `NENE_MCP_LOG` | nicht gesetzt | Auf `stderr` setzen, um pro HTTP-Aufruf eine sichere Zeile auf **stderr** zu protokollieren (Methode, Pfad, Status, Dauer – niemals Bearer oder Bodys) |
 
-Siehe [SMB-Einführungscheckliste](/explanation/smb-adoption-checklist).
+Siehe [Einführungs-Checkliste für KMU](/explanation/smb-adoption-checklist).
 
 ## NENE2-Aliase
 

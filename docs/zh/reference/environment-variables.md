@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `NENE_MCP_HTTP_TIMEOUT_SEC` | `10` | HTTP 流超时时间，单位为秒（`1`–`120`；无效值会回退为 `10`） |
 | `NENE_MCP_TLS_CA_FILE` | 未设置 | 用于 `https://` 基础 URL 的 PEM CA 证书包的绝对路径（内部/staging CA） |
-| `NENE_MCP_LOG` | 未设置 | 设为 `stderr` 时，每次 HTTP 调用会在 **stderr** 上记录一行安全日志（方法、路径、状态码、耗时 — 绝不包含 Bearer 令牌或正文） |
+| `NENE_MCP_LOG` | 未设置 | 设为 `stderr` 时，每次 HTTP 调用会在 **stderr** 上记录一行不含敏感信息的日志（方法、路径、状态码、耗时 — 绝不包含 Bearer 令牌或正文） |
 
 见[中小企业采用检查清单](/zh/explanation/smb-adoption-checklist)。
 

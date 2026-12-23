@@ -1,6 +1,6 @@
 # Périmètre et mission
 
-nene-mcp est un **pont MCP autonome distribué via Composer** pour l’écosystème NeNe et les applications HTTP génériques.
+nene-mcp est un **pont MCP autonome distribué via Composer** pour l'écosystème NeNe et les applications HTTP génériques.
 
 ## Mission
 

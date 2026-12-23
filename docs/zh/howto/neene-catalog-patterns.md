@@ -37,7 +37,7 @@ nene-mcp 会将 `path` 中的每个 `{name}` 占位符替换为对应的参数�
 
 ## 基础 URL 与 `URI_ROOT`
 
-`NENE_MCP_API_BASE_URL` 是 NeNe 提供 HTTP 服务的**源站 + 可选的部署前缀**。目录 `path` 追加在其后。
+`NENE_MCP_API_BASE_URL` 是 NeNe 提供 HTTP 服务的**源（origin）+ 可选的部署前缀**。目录 `path` 追加在其后。
 
 | NeNe 部署 | `NENE_MCP_API_BASE_URL` | 目录 path |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ nene-mcp 目前的行为：
 
 这是**主机认证模型**的限制，而不是目录 JSON 的缺陷。
 
-## CSRF（`X-CSRF-Token`）
+## NeNe 写入操作的 CSRF（`X-CSRF-Token`）
 
 NeNe TODO 的 **POST/PUT/DELETE** 路由在 OpenAPI 中声明了 **`csrfToken`** 安全方案。登录后，API 会返回 `Data.csrfToken`，并要求变更类请求在携带会话 cookie 的同时发送以下请求头：
 

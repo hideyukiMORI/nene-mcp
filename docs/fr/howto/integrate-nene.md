@@ -1,14 +1,14 @@
 # Intégrer nene-mcp à NeNe
 
-nene-mcp ne contient **aucun code spécifique à NeNe**. NeNe est un hôte parmi d’autres, qui fournit un document OpenAPI et `docs/mcp/tools.json`.
+nene-mcp ne contient **aucun code spécifique à NeNe**. NeNe est un hôte parmi d'autres, qui fournit un document OpenAPI et `docs/mcp/tools.json`.
 
-## Démarrer NeNe d’abord
+## Démarrer NeNe d'abord
 
 La documentation de nene-mcp suppose une **application HTTP NeNe en cours d'exécution**. Si vous n'en avez pas encore :
 
 1. Cloner NeNe : [github.com/hideyukiMORI/NeNe](https://github.com/hideyukiMORI/NeNe)
 2. `composer install` à la racine
-3. Démarrer l’app — Docker (`compose.yaml`) ou PHP installé sur l’hôte ; voir `docs/development/docker.md` dans NeNe
+3. Démarrer l'app — Docker (`compose.yaml`) ou PHP installé sur l'hôte ; voir `docs/development/docker.md` dans NeNe
 4. Vérifier que l'application répond en HTTP (par ex. `GET /health/index` sur votre URL de base)
 
 Ajoutez ensuite nene-mcp au **même projet** (ou à un dépôt de pont ayant accès au même répertoire vendor) :
@@ -36,14 +36,14 @@ Utilisez un chemin **absolu** pour `NENE_MCP_TOOLS_JSON`. Les chemins relatifs d
 :::
 
 ::: info Limite liée aux cookies de session de NeNe
-L’application d’exemple NeNe protège `/todo/*` par **cookies de session**. nene-mcp est un **proxy Bearer sans état** : il ne conserve pas les cookies entre les appels MCP. Le health et les autres lectures publiques fonctionnent ; en revanche, l’enchaînement **login → liste → création** sur le module TODO d’exemple ne fonctionne pas de bout en bout sans modifier l’authentification côté hôte. Détails : [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
+L'application d'exemple NeNe protège `/todo/*` par **cookies de session**. nene-mcp est un **proxy Bearer sans état** : il ne conserve pas les cookies entre les appels MCP. Le health et les autres lectures publiques fonctionnent ; en revanche, l'enchaînement **login → liste → création** sur le module TODO d'exemple ne fonctionne pas de bout en bout sans modifier l'authentification côté hôte. Détails : [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 :::
 
 ## URL de base (`NENE_MCP_API_BASE_URL`)
 
-Cette valeur doit correspondre à l’URL à laquelle NeNe répond réellement (préfixe `URI_ROOT` ou de reverse proxy inclus). Par exemple, définissez `http://localhost:8080/mybiz` et conservez des chemins de catalogue comme `/health/index`. Un préfixe erroné provoque une erreur HTTP **404**. Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
+Cette valeur doit correspondre à l'URL à laquelle NeNe répond réellement (préfixe `URI_ROOT` ou de reverse proxy inclus). Par exemple, définissez `http://localhost:8080/mybiz` et conservez des chemins de catalogue comme `/health/index`. Un préfixe erroné provoque une erreur HTTP **404**. Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
-## Alias d’environnement
+## Alias d'environnement
 
 | nene-mcp | NENE2 |
 | --- | --- |

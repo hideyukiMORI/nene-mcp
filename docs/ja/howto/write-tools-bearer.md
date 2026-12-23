@@ -36,7 +36,7 @@ nene-mcp は、Bearer トークンの環境変数が設定されていれば、H
 
 `safety: read` のツールは、nene-mcp では Bearer を必要としません。ただし、環境変数を設定している場合は GET リクエストにも Bearer を送信します。
 
-**Bearer 必須 GET:** read でも API が **401** を返すなら `NENE_MCP_BEARER_TOKEN` を設定してください。トークンがなくても nene-mcp は呼び出しをブロックしませんが、ホスト API 側の認証は適用されます。詳しくは [Bearer ネイティブ bridge 例](/ja/howto/bearer-native-bridge-example) を参照してください。
+**Bearer 必須 GET:** read でも API が **401** を返すなら `NENE_MCP_BEARER_TOKEN` を設定してください。トークンがなくても nene-mcp は呼び出しをブロックしませんが、ホスト API 側の認証は適用されます。詳しくは [Bearer ネイティブブリッジの例](/ja/howto/bearer-native-bridge-example) を参照してください。
 
 ## safety ラベルと HTTP メソッド {#safety-label-vs-http-method}
 
