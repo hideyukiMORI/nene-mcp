@@ -41,7 +41,7 @@ composer require hideyukimori/nene-mcp:^0.1
 
 ## ベース URL（`NENE_MCP_API_BASE_URL`）
 
-NeNe が実際に HTTP を提供する URL（`URI_ROOT` やリバースプロキシの prefix を含む）と一致させます。例: `http://localhost:8080/mybiz/…` → `NENE_MCP_API_BASE_URL=http://localhost:8080/mybiz` とし、カタログの path は `/health/index` のままにします。prefix が一致しないと **404** になります。[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照。
+NeNe が実際に HTTP を提供する URL（`URI_ROOT` やリバースプロキシのプレフィックスを含む）と一致させます。例: `http://localhost:8080/mybiz/…` → `NENE_MCP_API_BASE_URL=http://localhost:8080/mybiz` とし、カタログの path は `/health/index` のままにします。プレフィックスが一致しないと **404** になります。[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照。
 
 ## エイリアス
 

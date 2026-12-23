@@ -152,7 +152,7 @@ Bevor Sie Agenten mitteilen, dass die Inventar-Tools verfügbar sind:
 1. `tools/list` zeigt **jeden** erwarteten Tool-Namen (nicht nur `getHealth`).
 2. Führen Sie den [Katalog-Smoke-Test](/howto/catalog-smoke-test) für **jedes** Lese- und Schreib-Tool aus.
 3. Committen Sie `tools.json` unter demselben Pfad, der in `.cursor/mcp.json` konfiguriert ist.
-4. Verändernde Tools, die Bearer erfordern, verwenden `"safety": "write"` – nicht `read` ([Safety-Label vs HTTP-Methode](/howto/write-tools-bearer#safety-label-vs-http-method)).
+4. Verändernde Tools, die Bearer erfordern, verwenden `"safety": "write"` – nicht `read` ([Safety-Label vs. HTTP-Methode](/howto/write-tools-bearer#safety-label-vs-http-method)).
 
 Einen Katalog bereitzustellen, der nur das Health-Tool enthält, obwohl die Dokumentation Inventar-Tools verspricht, ist ein Betreiberfehler – MCP kann fehlende Tools nicht erschließen.
 

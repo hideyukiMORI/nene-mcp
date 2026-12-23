@@ -2,7 +2,7 @@
 
 nene-mcp geht davon aus, dass es als **MCP-Bridge für die lokale Entwicklung** zu einer vertrauenswürdigen Basis-URL eingesetzt wird. Das Bedrohungsmodell konzentriert sich auf Fehlkonfigurationen und Katalogfehler.
 
-Zu den **Grenzen des kommerziellen Einsatzes** (Entwicklerwerkzeug oder Produktions-Gateway) siehe [Kommerzielle Nutzung & Produktionsumfang](/explanation/commercial-use-and-scope).
+Zu den **Grenzen des kommerziellen Einsatzes** (Entwicklerwerkzeug oder Produktions-Gateway) siehe [Kommerzielle Nutzung und Einsatzbereich in der Produktion](/explanation/commercial-use-and-scope).
 
 ## Standardverhalten
 
@@ -13,7 +13,7 @@ Zu den **Grenzen des kommerziellen Einsatzes** (Entwicklerwerkzeug oder Produkti
 | Doppelte Tool-Namen | Werden beim Laden des Katalogs abgelehnt (v0.1.3+) |
 | Ungültiger `safety`-Wert | Wird beim Laden des Katalogs abgelehnt – muss `read` oder `write` sein (v0.1.7+) |
 | Secrets | Bearer nur in der env; niemals im Katalog oder in `nene_mcp_about` |
-| HTTP-Log auf stderr | Opt-in (`NENE_MCP_LOG=stderr`); nur Methode/Pfad/Status/Dauer – kein Bearer und keine Bodies |
+| HTTP-Log auf stderr | Opt-in (`NENE_MCP_LOG=stderr`); nur Methode/Pfad/Status/Dauer – kein Bearer und keine Bodys |
 | JSON-RPC-Fehler | Sichere Meldungen; keine Stacktraces auf stdout |
 
 ## Überlegungen zu SSRF

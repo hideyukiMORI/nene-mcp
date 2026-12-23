@@ -23,7 +23,7 @@ Utilisez des **chemins absolus** pour les arguments de `php` et pour `NENE_MCP_T
 
 ## Test de fumée sans catalogue
 
-Omettez `NENE_MCP_TOOLS_JSON` tant que le fichier de catalogue n’existe pas :
+Omettez `NENE_MCP_TOOLS_JSON` tant que le fichier de catalogue n'existe pas :
 
 ```json
 {
@@ -45,9 +45,9 @@ Ne faites **pas** pointer `NENE_MCP_TOOLS_JSON` vers un chemin provisoire : si l
 Si l'hôte MCP démarre avec la racine de votre projet comme répertoire de travail (cwd), `docs/mcp/tools.json` peut être résolu, mais **uniquement sur votre machine**. Les collègues qui ouvrent un sous-dossier ou un paquet d'un monorepo, ainsi que les agents de CI dont le cwd est différent, obtiendront **catalogue introuvable**, sans erreur HTTP. Utilisez des **chemins absolus** dans les modèles `.cursor/mcp.json` commités, ou documentez comment chaque développeur doit y substituer son propre chemin.
 :::
 
-## Outils d’écriture
+## Outils d'écriture
 
-Lorsque le catalogue contient des entrées `"safety": "write"`, placez le jeton Bearer uniquement dans le bloc `env` de l’hôte MCP, jamais dans git :
+Lorsque le catalogue contient des entrées `"safety": "write"`, placez le jeton Bearer uniquement dans le bloc `env` de l'hôte MCP, jamais dans git :
 
 ```json
 "env": {
@@ -57,7 +57,7 @@ Lorsque le catalogue contient des entrées `"safety": "write"`, placez le jeton 
 }
 ```
 
-Voir [Outils d’écriture & Bearer](/fr/howto/write-tools-bearer).
+Voir [Outils d'écriture & Bearer](/fr/howto/write-tools-bearer).
 
 ## Vérifier
 

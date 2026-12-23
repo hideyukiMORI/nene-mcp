@@ -2,7 +2,7 @@
 
 nene-mcp part du principe qu'il est utilisé comme **pont MCP de développement local** vers une URL de base de confiance. Le modèle de menace porte surtout sur les erreurs de configuration et de catalogue.
 
-Pour les **limites d'une adoption commerciale** (outil de développement ou passerelle de production), voir [Usage commercial et périmètre de production](/explanation/commercial-use-and-scope).
+Pour les **limites d'une adoption commerciale** (outil de développement ou passerelle de production), voir [Usage commercial et périmètre en production](/explanation/commercial-use-and-scope).
 
 ## Valeurs par défaut
 

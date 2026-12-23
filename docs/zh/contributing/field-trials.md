@@ -18,13 +18,13 @@ nene-mcp 的**现场试验**（Field Trial，FT）方法论沿袭自 NeNe、NENE
 
 完整的方法论和计划存放在私有镜像中；报告模板保留在本仓库中：
 
-- `docs/field-trials/README.md`
-- `docs/field-trials/quality-strategy.md`
+- 私有文件 `nene-origin/internal-docs/mcp/field-trials/README.md`
+- 私有文件 `nene-origin/internal-docs/mcp/field-trials/quality-strategy.md`
 - `docs/templates/field-trial-report.md`
 
 ## 状态
 
-FT1–FT779 的单项报告存放在私有镜像中。FT10–FT200 的索引参见 `docs/field-trials/index-ft10-200.md`。
+FT1–FT779 的单项报告存放在私有镜像中。FT10–FT200 的索引参见私有文件 `nene-origin/internal-docs/mcp/field-trials/index-ft10-200.md`。
 
 ## 在本地运行自动化脚本
 

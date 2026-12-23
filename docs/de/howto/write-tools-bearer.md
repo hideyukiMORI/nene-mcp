@@ -40,7 +40,7 @@ Tools mit `safety: read` erfordern in nene-mcp kein Bearer-Token; ist die Umgebu
 
 **Bearer-geschütztes GET:** Antwortet die API bei einem Lese-Tool mit **401**, setzen Sie `NENE_MCP_BEARER_TOKEN` trotzdem – nene-mcp blockiert den Aufruf bei fehlendem Token nicht, die Host-API erzwingt die Authentifizierung aber weiterhin. Siehe [Beispiel für eine Bearer-native Bridge](/de/howto/bearer-native-bridge-example).
 
-## Safety-Label vs HTTP-Methode {#safety-label-vs-http-method}
+## Safety-Label vs. HTTP-Methode {#safety-label-vs-http-method}
 
 nene-mcp blockiert Aufrufe nur dann (fail-closed), wenn `safety` im Katalog **nicht** `read` ist. Die Authentifizierung wird **nicht** aus OpenAPI abgeleitet – das Label legt der Betreiber fest.
 

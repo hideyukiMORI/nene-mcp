@@ -18,13 +18,13 @@ Feldversuche sind kleine, zeitlich begrenzte Integrationsübungen, die in einer 
 
 Die vollständige Methodik und die Zeitpläne liegen im privaten Mirror; die Berichtsvorlage liegt in diesem Repository:
 
-- `docs/field-trials/README.md`
-- `docs/field-trials/quality-strategy.md`
+- privat: `nene-origin/internal-docs/mcp/field-trials/README.md`
+- privat: `nene-origin/internal-docs/mcp/field-trials/quality-strategy.md`
 - `docs/templates/field-trial-report.md`
 
 ## Status
 
-Die Einzelberichte zu FT1–FT779 liegen im privaten Mirror. Den Index zu FT10–FT200 finden Sie in `docs/field-trials/index-ft10-200.md`.
+Die Einzelberichte zu FT1–FT779 liegen im privaten Mirror. Den Index zu FT10–FT200 finden Sie in der privaten Datei `nene-origin/internal-docs/mcp/field-trials/index-ft10-200.md`.
 
 ## Automatisierung lokal ausführen
 

@@ -18,13 +18,13 @@ Les essais sur le terrain sont de petits exercices d'intégration à durée limi
 
 La méthodologie complète et les calendriers se trouvent dans le miroir privé ; le modèle de rapport reste dans ce dépôt :
 
-- `docs/field-trials/README.md`
-- `docs/field-trials/quality-strategy.md`
+- fichier privé `nene-origin/internal-docs/mcp/field-trials/README.md`
+- fichier privé `nene-origin/internal-docs/mcp/field-trials/quality-strategy.md`
 - `docs/templates/field-trial-report.md`
 
 ## État
 
-Les rapports individuels FT1–FT779 se trouvent dans le miroir privé. Voir `docs/field-trials/index-ft10-200.md` pour l'index FT10–FT200.
+Les rapports individuels FT1–FT779 se trouvent dans le miroir privé. Pour l'index FT10–FT200, voir le fichier privé `nene-origin/internal-docs/mcp/field-trials/index-ft10-200.md`.
 
 ## Exécuter l'automatisation en local
 

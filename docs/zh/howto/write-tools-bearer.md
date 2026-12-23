@@ -51,7 +51,7 @@ Write tool "myTool" requires bearer authentication. Set NENE_MCP_BEARER_TOKEN in
 
 **规则：** 对于变更类路由，`safety` 应与 API 实际执行的认证方式一致，而不是依据业务语义上的“只读”。需要 Bearer 的变更类路由应使用 `"safety": "write"`（或者，即使标为 read，也要设置 `NENE_MCP_BEARER_TOKEN` — 与受保护的 GET 相同）。
 
-从现场试验 262 起的对抗性探测中观察到了这种错误标注（发现项 F-7）。
+自现场试验 262 起，在对抗性探测中观察到了这种错误标注（发现项 F-7）。
 
 要求会话 cookie 的 GET 请求无法仅靠 Bearer 通过认证 — 参见 [NeNe 目录模式](/zh/howto/neene-catalog-patterns)。
 

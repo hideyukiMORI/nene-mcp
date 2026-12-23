@@ -33,7 +33,7 @@ composer test
 
 ## Day 0
 
-Solange `tools.json` noch nicht existiert, lassen Sie `NENE_MCP_TOOLS_JSON` weg. Der MCP-Server startet dann nur mit dem eingebauten schreibgeschützten Tool `nene_mcp_about`:
+Solange `tools.json` noch nicht existiert, lassen Sie `NENE_MCP_TOOLS_JSON` weg. Der MCP-Server startet dann nur mit dem eingebauten, rein lesenden Tool `nene_mcp_about`:
 
 ```bash
 export NENE_MCP_API_BASE_URL=http://localhost:8080

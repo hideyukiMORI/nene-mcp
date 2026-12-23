@@ -39,4 +39,4 @@ Votre API peut être écrite dans n'importe quel langage ; seul le processus MCP
 
 - [Intégrer nene-mcp à NeNe](/howto/integrate-nene)
 - [Exemple de pont nativement Bearer](/howto/bearer-native-bridge-example)
-- [Format du catalogue d’outils](/reference/catalog-format)
+- [Format du catalogue d'outils](/reference/catalog-format)

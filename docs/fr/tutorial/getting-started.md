@@ -20,7 +20,7 @@ Publié sur [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). D
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-Consultez [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) ou [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) pour connaître le dernier tag. Si une page de la documentation indique une version plus récente que celle de Packagist, utilisez le **dernier tag publié** jusqu’à la synchronisation de Packagist.
+Consultez [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp) ou [GitHub Releases](https://github.com/hideyukiMORI/nene-mcp/releases) pour connaître le dernier tag. Si une page de la documentation indique une version plus récente que celle de Packagist, utilisez le **dernier tag publié** jusqu'à la synchronisation de Packagist.
 
 ## Clone de développement
 
