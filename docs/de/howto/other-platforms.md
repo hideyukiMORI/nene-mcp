@@ -19,7 +19,7 @@ Betreiben Sie nene-mcp als **PHP-Sidecar-Prozess** neben APIs in Node, Python od
 
 ## Muster B – eigenständiges Bridge-Repository
 
-Feldversuch 7 hat dieses Muster (ein separates Bridge-Verzeichnis) in einer Umgebung ohne Framework validiert:
+Field Trial 7 hat dieses Muster (ein separates Bridge-Verzeichnis) in einer Umgebung ohne Framework validiert:
 
 ```text
 my-api-bridge/

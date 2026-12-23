@@ -40,13 +40,13 @@
 | `source.operationId` | 追跡できるように、OpenAPI の `operationId` と一致させる |
 | `inputSchema` | MCP クライアント向けの JSON Schema オブジェクト |
 
-## パスパラメータ
+## パスパラメーター
 
 `path` に `{param}` を書き、値は `tools/call` の引数で渡します。nene-mcp は置き換える値をそれぞれ URL エンコードします。
 
 **NeNe の規約:** `/todo/item/id_{id}` のようなパスは、OpenAPI の記載どおりに書いてください。`/todo/item/{id}` に変更しないでください。[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照してください。
 
-## クエリパラメータ（GET）
+## クエリパラメーター（GET）
 
 `GET` ツールでは、`{param}` のトークンとして**使われなかった**引数が **クエリ文字列** として追加されます（`http_build_query`）。
 
@@ -76,17 +76,17 @@ POST、PUT、PATCH のツールでは、残りの引数が JSON ボディにな�
 
 ## safety と HTTP メソッド
 
-`safety` が制御するのは **nene-mcp の fail-closed チェック**です。OpenAPI の security とは別のものです。
+`safety` が制御するのは **nene-mcp のフェイルクローズチェック**です。OpenAPI の security とは別のものです。
 
 | `source.method` | OpenAPI の認証 | 推奨する `safety` |
 | --- | --- | --- |
 | GET | 公開 | `read` |
 | GET | Bearer 必須 | `read` + MCP の env に `NENE_MCP_BEARER_TOKEN` を設定 |
-| POST / PUT / PATCH / DELETE | Bearer 必須 | **`write`**（env に Bearer がなければ fail-closed） |
+| POST / PUT / PATCH / DELETE | Bearer 必須 | **`write`**（env に Bearer がなければフェイルクローズ） |
 
-fail-closed になることを期待して、Bearer で保護された **POST** に `"safety": "read"` を指定**しないでください**。Bearer トークンが設定されていなければ、nene-mcp はトークンなしでリクエストを送信し、API は 401 を返します。[書き込みツールと Bearer — safety ラベルと HTTP メソッド](/ja/howto/write-tools-bearer#safety-label-vs-http-method) を参照してください。
+フェイルクローズになることを期待して、Bearer で保護された **POST** に `"safety": "read"` を指定**しないでください**。Bearer トークンが設定されていなければ、nene-mcp はトークンなしでリクエストを送信し、API は 401 を返します。[書き込みツールと Bearer — safety ラベルと HTTP メソッド](/ja/howto/write-tools-bearer#safety-label-vs-http-method) を参照してください。
 
-## 検証エラー
+## バリデーションエラー
 
 JSON が不正な場合、名前が重複している場合、必須フィールドが欠けている場合は、`tools/list` が安全な JSON-RPC エラーで失敗します。
 

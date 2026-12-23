@@ -1,6 +1,6 @@
-# Modèles de catalogue NeNe
+# Patterns de catalogue NeNe
 
-Cette page décrit les conventions propres à NeNe pour faire correspondre `docs/api/openapi.yaml` à `docs/mcp/tools.json`. nene-mcp ne contient **aucun code NeNe** ; ces modèles proviennent de l'API REST d'exemple de NeNe.
+Cette page décrit les conventions propres à NeNe pour faire correspondre `docs/api/openapi.yaml` à `docs/mcp/tools.json`. nene-mcp ne contient **aucun code NeNe** ; ces patterns proviennent de l'API REST d'exemple de NeNe.
 
 ## Paramètres de chemin (`id_{param}`)
 
@@ -10,7 +10,7 @@ NeNe utilise souvent des segments **clé-valeur**, et non de simples segments Op
 | --- | --- | --- |
 | `/todo/item/id_{id}` | `/todo/item/id_{id}` | `{ "id": "42" }` → HTTP `/todo/item/id_42` |
 
-nene-mcp remplace chaque jeton `{name}` de `path` par la valeur de l'argument (encodée pour l'URL).
+nene-mcp remplace chaque token `{name}` de `path` par la valeur de l'argument (encodée pour l'URL).
 
 **Erreur fréquente :** écrire `/todo/item/{id}` dans le style OpenAPI générique → NeNe répond **405**, car la route attend `id_{id}`.
 
@@ -57,19 +57,19 @@ Le document OpenAPI de NeNe déclare **`sessionCookie`** sur `/todo/*` et sur le
 - Envoie **`Authorization: Bearer …`** si `NENE_MCP_BEARER_TOKEN` est défini
 - **Ne conserve pas** `Set-Cookie` entre les requêtes MCP `tools/call` (HTTP sans état)
 
-Un flux construit à partir de la seule documentation (**login → listTodos → createTodo**) ne fonctionne donc pas de bout en bout via MCP seul sur l'**application d'exemple NeNe standard** : `sessionLogin` peut renvoyer 200, mais l'appel suivant n'a pas de cookie de session.
+Un flux construit à partir de la seule documentation (**login → listTodos → createTodo**) ne fonctionne donc pas de bout en bout via MCP seul sur l'**application d'exemple NeNe standard** : `sessionLogin` peut retourner 200, mais l'appel suivant n'a pas de cookie de session.
 
 | Objectif | Approche pratique |
 | --- | --- |
 | Health / lectures publiques | Fonctionne avec MCP comme documenté |
-| Module TODO de NeNe via MCP | Ajouter à NeNe une authentification compatible Bearer, ou utiliser un hôte ou une API conçus pour les jetons Bearer |
+| Module TODO de NeNe via MCP | Ajouter à NeNe une authentification compatible Bearer, ou utiliser un hôte ou une API conçus pour les tokens Bearer |
 | Pont personnalisé | Hors périmètre de nene-mcp, sauf si un ADR ajoute un stockage facultatif des cookies |
 
 Il s'agit d'une limite du **modèle d'authentification de l'hôte**, et non d'un bug du JSON du catalogue.
 
 ## CSRF (`X-CSRF-Token`)
 
-Les routes TODO **POST/PUT/DELETE** de NeNe déclarent la sécurité **`csrfToken`** dans OpenAPI. Après le login, l'API renvoie `Data.csrfToken` et attend cet en-tête :
+Les routes TODO **POST/PUT/DELETE** de NeNe déclarent la sécurité **`csrfToken`** dans OpenAPI. Après le login, l'API retourne `Data.csrfToken` et attend cet en-tête :
 
 ```http
 X-CSRF-Token: <token from login>
@@ -89,18 +89,18 @@ Ainsi, même si les cookies de session étaient conservés, **les outils d'écri
 
 | Étape | Application NeNe dans le navigateur | nene-mcp |
 | --- | --- | --- |
-| Login | Définit le cookie + stocke le jeton CSRF | `sessionLogin` peut renvoyer `csrfToken`, mais uniquement dans le corps de la réponse de l'outil |
+| Login | Définit le cookie + stocke le token CSRF | `sessionLogin` peut retourner `csrfToken`, mais uniquement dans le corps de la réponse de l'outil |
 | Créer un todo | Cookie + `X-CSRF-Token` | Ni stockage de cookies ni en-tête CSRF → **échec** |
 
 Voir [NeNe #380](https://github.com/hideyukiMORI/NeNe/issues/380) au sujet d'une authentification Bearer facultative destinée aux agents.
 
 ## Outils d'écriture et amorçage de la connexion
 
-Les outils marqués `"safety": "write"` exigent `NENE_MCP_BEARER_TOKEN` dans l'env du processus MCP ; sans ce jeton, ils sont bloqués **avant l'envoi de toute requête HTTP** (fail-closed).
+Les outils marqués `"safety": "write"` exigent `NENE_MCP_BEARER_TOKEN` dans l'env du processus MCP ; sans ce token, ils sont bloqués **avant l'envoi de toute requête HTTP** (fail-closed).
 
-La route `/session/login` de NeNe accepte les POST non authentifiés, mais nene-mcp bloque quand même l'outil de login du catalogue si aucun jeton Bearer n'est défini dans l'env. Sur les hôtes où le login est public et où son endpoint ignore les jetons Bearer, les opérateurs peuvent définir un jeton **factice** pour satisfaire le contrôle fail-closed.
+La route `/session/login` de NeNe accepte les POST non authentifiés, mais nene-mcp bloque quand même l'outil de login du catalogue si aucun token Bearer n'est défini dans l'env. Sur les hôtes où le login est public et où son endpoint ignore les tokens Bearer, les opérateurs peuvent définir un token **factice** pour satisfaire le contrôle fail-closed.
 
-**Identifiants dans les arguments MCP :** les valeurs `user_id` / `user_pass` passées à `tools/call` apparaissent dans les transcriptions de l'agent et les journaux de l'hôte. En développement, préférez des comptes de test définis par l'env ; ne commitez jamais de secrets.
+**Identifiants dans les arguments MCP :** les valeurs `user_id` / `user_pass` passées à `tools/call` apparaissent dans les transcriptions de l'agent et les journaux de l'hôte. En développement, préférez des comptes de test définis par l'env ; ne committez jamais de secrets.
 
 ## Voir aussi
 

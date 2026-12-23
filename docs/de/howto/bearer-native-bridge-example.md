@@ -1,8 +1,8 @@
 # Beispiel für eine Bearer-native Bridge
 
-Wenn Ihre API **`Authorization: Bearer`** statt Session-Cookies verwendet, kann nene-mcp **authentifizierte Lese- und Schreibzugriffe** mit einem statischen Token aus der env weiterleiten. Informationen zu Cookie-basierten Hosts finden Sie unter [NeNe-Katalogmuster](/howto/neene-catalog-patterns).
+Wenn Ihre API **`Authorization: Bearer`** statt Session-Cookies verwendet, kann nene-mcp **authentifizierte Lese- und Schreibzugriffe** mit einem statischen Token aus der env weiterleiten. Informationen zu cookiebasierten Hosts finden Sie unter [NeNe-Katalogmuster](/howto/neene-catalog-patterns).
 
-Diese Anleitung entspricht Feldversuch 206 – einer Bridge in reinem PHP, die als Sidecar neben einer HTTP-API läuft (die API kann in einer beliebigen Sprache geschrieben sein; der MCP-Prozess benötigt PHP 8.2+).
+Diese Anleitung entspricht Field Trial 206 – einer Bridge in reinem PHP, die als Sidecar neben einer HTTP-API läuft (die API kann in einer beliebigen Sprache geschrieben sein; der MCP-Prozess benötigt PHP 8.2+).
 
 ## Muster
 

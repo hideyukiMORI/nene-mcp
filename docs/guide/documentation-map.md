@@ -22,7 +22,7 @@ This page lists all markdown under `docs/` for contributors. **Integrators** sho
 
 See [`development/`](development/) for workflow, security, release policy, and quality tools.
 
-## Field trials
+## Field Trials
 
 See private `nene-origin/internal-docs/mcp/field-trials/README.md`.
 

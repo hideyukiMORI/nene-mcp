@@ -1,4 +1,4 @@
-# NeNe Health-Katalog Beispiel
+# Beispiel für den NeNe-Health-Katalog
 
 Kopieren Sie dies in Ihrer NeNe-App nach `docs/mcp/tools.json`. Der Katalog ist auf `docs/api/openapi.yaml` von NeNe abgestimmt (`operationId: healthCheck`).
 
@@ -42,7 +42,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getHealt
 
 Erwartet: `statusCode` 200 im strukturierten Inhalt.
 
-## Weiter
+## Verwandte Themen
 
 - [Katalog-JSON](/de/reference/catalog-format)
 - [NeNe integrieren](/de/howto/integrate-nene)

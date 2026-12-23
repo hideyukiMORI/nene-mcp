@@ -1,6 +1,6 @@
 # Quality strategy
 
-Field trials are one **quality instrument**. The goal is better product quality and assurance — not just a high FT count or passing automation.
+Field Trials are one **quality instrument**. The goal is better product quality and assurance — not just a high FT count or passing automation.
 
 ## Instruments
 

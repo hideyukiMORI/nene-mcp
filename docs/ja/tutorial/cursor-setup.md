@@ -39,10 +39,10 @@ MCP ホスト（Cursor 等）が、環境変数を渡して stdio で `vendor/bi
 }
 ```
 
-プレースホルダパスを `NENE_MCP_TOOLS_JSON` に設定しないでください — ファイルが無いと `tools/list` 全体が失敗します。
+プレースホルダーパスを `NENE_MCP_TOOLS_JSON` に設定しないでください — ファイルがないと `tools/list` 全体が失敗します。
 
 ::: tip 相対パスが動くことがある — それでも避ける
-MCP ホストの cwd がプロジェクトルートのとき、自分のマシンでは `docs/mcp/tools.json` が **たまたま** 解決できることがあります。サブフォルダや monorepo 内のパッケージを開いたメンバーの環境や、cwd が異なる CI では、HTTP エラーも出ないまま **catalog not found** になります。コミットする `.cursor/mcp.json` には **絶対パス** を使うか、開発者ごとの置換手順を書いてください。
+MCP ホストの cwd がプロジェクトルートのとき、自分のマシンでは `docs/mcp/tools.json` が **たまたま** 解決できることがあります。サブフォルダーや monorepo 内のパッケージを開いたメンバーの環境や、cwd が異なる CI では、HTTP エラーも出ないまま **catalog not found** になります。コミットする `.cursor/mcp.json` には **絶対パス** を使うか、開発者ごとの置換手順を書いてください。
 :::
 
 ## 書き込みツール

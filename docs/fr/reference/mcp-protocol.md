@@ -6,12 +6,12 @@ nene-mcp implémente un **sous-ensemble** de MCP via JSON-RPC délimité par des
 
 | Méthode | Description |
 | --- | --- |
-| `initialize` | Renvoie les informations et les capacités du serveur |
+| `initialize` | Retourne les informations et les capacités du serveur |
 | `tools/list` | Répertorie les outils intégrés et ceux du catalogue |
 | `tools/call` | Exécute un outil (intégré ou adossé à HTTP) |
 | `notifications/initialized` | Acceptée ; aucune réponse n'est envoyée |
 
-Les méthodes non prises en charge renvoient l'erreur JSON-RPC `-32601`.
+Les méthodes non prises en charge retournent l'erreur JSON-RPC `-32601`.
 
 ## Outil intégré
 
@@ -29,7 +29,7 @@ Chaque outil comprend :
 
 ## Résultat de tools/call
 
-Les outils adossés à HTTP renvoient un contenu structuré :
+Les outils adossés à HTTP retournent un contenu structuré :
 
 ```json
 {
@@ -43,9 +43,9 @@ En cas d'erreur HTTP, le résultat contient `isError: true` ainsi que le contenu
 
 ## Échecs de transport et de connexion
 
-Lorsque la couche TCP/HTTP ne peut pas mener une requête à terme (connexion refusée, échec DNS, délai d'attente dépassé), `tools/call` renvoie une **erreur** JSON-RPC (généralement `-32603`) avec un message court, et non un objet `result` contenant `statusCode`. Ce cas diffère des réponses HTTP 4xx/5xx d'un hôte joignable, qui renvoient toujours un contenu structuré avec `isError: true`.
+Lorsque la couche TCP/HTTP ne peut pas mener une requête à terme (connexion refusée, échec DNS, délai d'expiration dépassé), `tools/call` retourne une **erreur** JSON-RPC (généralement `-32603`) avec un message court, et non un objet `result` contenant `statusCode`. Ce cas diffère des réponses HTTP 4xx/5xx d'un hôte joignable, qui retournent toujours un contenu structuré avec `isError: true`.
 
-Vérifiez `NENE_MCP_API_BASE_URL` avec le [test de fumée du catalogue](/fr/howto/catalog-smoke-test) avant d'activer les outils d'écriture.
+Vérifiez `NENE_MCP_API_BASE_URL` avec le [smoke test du catalogue](/fr/howto/catalog-smoke-test) avant d'activer les outils d'écriture.
 
 ## Version du protocole
 

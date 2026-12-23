@@ -6,7 +6,7 @@ nene-mcp ist eine **eigenständige Composer-MCP-Bridge** für das NeNe-Ökosyste
 
 Integratoren führen `composer require hideyukimori/nene-mcp` aus, konfigurieren MCP und können sich auf das Lese-/Schreibverhalten des HTTP-Proxys verlassen, **ohne den Quellcode zu lesen**.
 
-## Im Umfang
+## Im Umfang enthalten
 
 - stdio-JSON-RPC-MCP-Server (`initialize`, `tools/list`, `tools/call`)
 - NENE2-kompatible, committete `tools.json`-Kataloge
@@ -14,7 +14,7 @@ Integratoren führen `composer require hideyukimori/nene-mcp` aus, konfigurieren
 - Eingebautes Metadaten-Tool `nene_mcp_about`
 - Fail-closed-Schreib-Tools, Schutz vor SSRF über Redirects, Katalogvalidierung
 
-## Außerhalb des Umfangs
+## Nicht im Umfang enthalten
 
 - Änderungen am Kern des NeNe-Frameworks (Issues im NeNe-Repository anlegen)
 - Automatische Codegenerierung OpenAPI → tools.json (Aufgabe des Hosts)

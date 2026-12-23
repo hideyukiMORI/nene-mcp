@@ -61,6 +61,6 @@ Siehe [Schreib-Tools & Bearer](/de/howto/write-tools-bearer).
 
 ## Prüfen
 
-1. Der MCP-Server startet ohne Stacktraces auf stderr
+1. Der MCP-Server startet ohne Stack-Traces auf stderr
 2. `tools/list` → `nene_mcp_about` (+ Katalog-Tools, sofern konfiguriert)
 3. `tools/call` auf ein Lese-Tool → HTTP-Status + JSON-Body

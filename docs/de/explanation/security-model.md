@@ -14,13 +14,13 @@ Zu den **Grenzen des kommerziellen Einsatzes** (Entwicklerwerkzeug oder Produkti
 | Ungültiger `safety`-Wert | Wird beim Laden des Katalogs abgelehnt – muss `read` oder `write` sein (v0.1.7+) |
 | Secrets | Bearer nur in der env; niemals im Katalog oder in `nene_mcp_about` |
 | HTTP-Log auf stderr | Opt-in (`NENE_MCP_LOG=stderr`); nur Methode/Pfad/Status/Dauer – kein Bearer und keine Bodys |
-| JSON-RPC-Fehler | Sichere Meldungen; keine Stacktraces auf stdout |
+| JSON-RPC-Fehler | Sichere Meldungen; keine Stack-Traces auf stdout |
 
 ## Überlegungen zu SSRF
 
 - Katalogpfade werden an die konfigurierte Basis-URL angehängt
 - Absolute URLs in Katalogpfaden erzeugen fehlerhafte Anfragen an den Basis-Host – keine Abrufe von beliebigen Hosts
-- Das Folgen von Redirects wurde nach einem Befund in Feldversuch 3 (FT3) deaktiviert
+- Das Folgen von Redirects wurde nach einem Befund in Field Trial 3 (FT3) deaktiviert
 
 ## Pflichten des Betreibers
 
@@ -34,9 +34,9 @@ Zu den **Grenzen des kommerziellen Einsatzes** (Entwicklerwerkzeug oder Produkti
 
 Siehe `SECURITY.md` im Repository; Implementierende sollten außerdem die [Sicherheitsrichtlinie](https://github.com/hideyukiMORI/nene-mcp/blob/main/docs/development/security-policy.md) lesen.
 
-Jeder dritte Feldversuch umfasst eine Sicherheitsprüfung (`N % 3 == 0`, wobei `N` die FT-Nummer ist).
+Jeder dritte Field Trial umfasst eine Sicherheitsprüfung (`N % 3 == 0`, wobei `N` die FT-Nummer ist).
 
 ## Verwandte Themen
 
 - [Schreib-Tools & Bearer](/howto/write-tools-bearer)
-- [Feldversuche](/contributing/field-trials)
+- [Field Trials](/contributing/field-trials)

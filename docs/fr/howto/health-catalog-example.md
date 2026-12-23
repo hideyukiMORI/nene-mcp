@@ -29,7 +29,7 @@ Copiez ce catalogue dans `docs/mcp/tools.json` de votre application NeNe. Il est
 
 ## Déploiement dans un sous-répertoire (`URI_ROOT`)
 
-Lorsque NeNe est servi sous un préfixe de chemin, incluez ce préfixe dans **`NENE_MCP_API_BASE_URL`** (ex. `http://localhost:8080/mybiz`). Les chemins du catalogue restent relatifs à la route (`/health/index`). Voir [Modèles de catalogue NeNe](/fr/howto/neene-catalog-patterns).
+Lorsque NeNe est servi sous un préfixe de chemin, incluez ce préfixe dans **`NENE_MCP_API_BASE_URL`** (ex. `http://localhost:8080/mybiz`). Les chemins du catalogue restent relatifs à la route (`/health/index`). Voir [Patterns de catalogue NeNe](/fr/howto/neene-catalog-patterns).
 
 ## Vérifier
 

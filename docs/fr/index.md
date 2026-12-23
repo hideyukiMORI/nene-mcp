@@ -31,6 +31,6 @@ features:
     title: Ecosystem
     details: NENE2 PHP, nene2-js TypeScript, MCP here.
   - icon: 🔬
-    title: Field trials
+    title: Field Trials
     details: Quality-first methodology with CI regression.
 ---

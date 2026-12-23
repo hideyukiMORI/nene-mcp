@@ -10,7 +10,7 @@ nene-mcp ist ein Baustein des NeNe-/NENE2-Ökosystems von hideyukiMORI.
 | **nene2-js** | TypeScript-Client für NENE2-JSON-APIs | [hideyukimori.github.io/nene2-js](https://hideyukimori.github.io/nene2-js/) |
 | **nene2-python** | Funktionsgleiche Python-Portierung von NENE2 | [GitHub](https://github.com/hideyukiMORI/nene2-python) |
 
-## Abgrenzung
+## Grenzen
 
 ```text
 Your HTTP API  ←—— nene-mcp (stdio MCP)  ←—— Cursor / Claude / agents

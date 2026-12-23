@@ -16,7 +16,7 @@ Write tool "myTool" requires bearer authentication. Set NENE_MCP_BEARER_TOKEN in
 | --- | --- |
 | MCP ホストの `env`（Cursor 等） | `tools.json` |
 | MCP プロセスの OS 環境 | git コミット |
-| シークレットマネージャ → 実行時 env | `nene_mcp_about` 出力 |
+| シークレットマネージャー → 実行時 env | `nene_mcp_about` 出力 |
 
 ## トークンの取得
 
@@ -24,11 +24,11 @@ Write tool "myTool" requires bearer authentication. Set NENE_MCP_BEARER_TOKEN in
 
 - **Bearer / JWT API**: 通常の認証フローでトークンを取得
 - **NeNe TODO サンプル**: OpenAPI は **`sessionCookie`** — [NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照（認証付きの TODO を MCP 経由で使うには、ホスト側の Bearer 対応か別の API が必要です）
-- **`write` の login ツール**: HTTP の login ルートが公開されていても、env に Bearer トークンが必須 — Cookie 認証のホストでは、**プレースホルダ** の値を設定して fail-closed のチェックを通すこともできる
+- **`write` の login ツール**: HTTP の login ルートが公開されていても、env に Bearer トークンが必須 — Cookie 認証のホストでは、**プレースホルダー** の値を設定してフェイルクローズのチェックを通すこともできる
 
 nene-mcp は、Bearer トークンの環境変数が設定されていれば、HTTP リクエストに `Authorization: Bearer …` を付与します。
 
-## MCP 引数の資格情報
+## MCP 引数の認証情報
 
 `tools/call` の引数で渡した `user_id` / `user_pass` は、**MCP ホストのログとエージェントのトランスクリプト** に残ります。開発専用のアカウントを使い、シークレットをカタログ JSON や git に含めないでください。
 
@@ -40,14 +40,14 @@ nene-mcp は、Bearer トークンの環境変数が設定されていれば、H
 
 ## safety ラベルと HTTP メソッド {#safety-label-vs-http-method}
 
-fail-closed になるのは、カタログの **`safety` が `read` でないとき** だけです。認証の要否を OpenAPI から推論することはなく、ラベルは運用者が決めます。
+フェイルクローズになるのは、カタログの **`safety` が `read` でないとき** だけです。認証の要否を OpenAPI から推論することはなく、ラベルは運用者が決めます。
 
 | 誤り | 症状 |
 | --- | --- |
-| Bearer 必須の **POST** を `"safety": "read"` にする | env に Bearer がなくても HTTP リクエストが送信され、**401** が返る（JSON-RPC の fail-closed エラーにはならない） |
+| Bearer 必須の **POST** を `"safety": "read"` にする | env に Bearer がなくても HTTP リクエストが送信され、**401** が返る（JSON-RPC のフェイルクローズエラーにはならない） |
 | 同じルートを `"safety": "write"` にする | env に Bearer がなければ、HTTP 送信前に JSON-RPC エラーになる |
 
-**ルール:** データを変更するルートで Bearer 必須なら `write` を使う（または read のまま env Bearer を設定）。この誤りは、フィールドトライアル 262（FT262）以降の敵対的テストで確認されています（指摘 F-7）。
+**ルール:** データを変更するルートで Bearer 必須なら `write` を使う（または read のまま env Bearer を設定）。この誤りは、Field Trial 262（FT262）以降の敵対的テストで確認されています（指摘 F-7）。
 
 GET にセッション Cookie が必要なホストには、Bearer だけでは対応できません。[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照してください。
 

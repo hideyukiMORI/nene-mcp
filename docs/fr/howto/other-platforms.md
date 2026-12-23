@@ -17,9 +17,9 @@ Exécutez nene-mcp comme **processus PHP annexe (sidecar)** à côté d'API Node
 2. Générez ou rédigez à la main `tools.json` à partir d'OpenAPI
 3. L'hôte MCP lance `php /path/to/vendor/bin/nene-mcp`
 
-## Modèle B — dépôt de pont sans framework
+## Pattern B — dépôt de pont sans framework
 
-L'essai sur le terrain 7 a validé ce modèle dans une configuration sans framework :
+Le Field Trial 7 a validé ce pattern dans une configuration sans framework :
 
 ```text
 my-api-bridge/
@@ -30,7 +30,7 @@ my-api-bridge/
 
 Votre API peut être écrite dans n'importe quel langage ; seul le processus MCP requiert PHP 8.2+.
 
-## Hors objectifs
+## Hors périmètre
 
 - nene-mcp n'embarque pas d'adaptateurs Laravel/Symfony
 - nene-mcp ne génère pas automatiquement de catalogues à partir d'OpenAPI (utilisez l'outillage NENE2/NeNe ou maintenez le JSON à la main)

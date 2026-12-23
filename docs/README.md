@@ -39,11 +39,11 @@ Documentation index for the NeNe ecosystem MCP bridge and generic HTTP app integ
 | [`adr/README.md`](adr/README.md) | ADR index |
 | [`todo/current.md`](todo/current.md) | Short-lived TODO summary |
 
-## Field trials
+## Field Trials
 
 | Document | Contents |
 | --- | --- |
-| `nene-origin/internal-docs/mcp/field-trials/README.md` (private) | Field trial (FT) methodology (inherited from NeNe / NENE2 / nene2-python) |
+| `nene-origin/internal-docs/mcp/field-trials/README.md` (private) | Field Trial (FT) methodology (inherited from NeNe / NENE2 / nene2-python) |
 | `nene-origin/internal-docs/mcp/field-trials/schedule.md` (private) | Long-horizon FT plan (FT2–FT18) |
 | `nene-origin/internal-docs/mcp/field-trials/follow-ups.md` (private) | Deferred FT findings |
 | [`templates/field-trial-report.md`](templates/field-trial-report.md) | Report skeleton |

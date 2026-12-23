@@ -16,13 +16,13 @@ Internal unit tests cannot observe:
 - Bearer token setup for write tools
 - Security mistakes (pointing MCP at production, leaking tokens in `nene_mcp_about`)
 
-Sibling projects **NeNe**, **NENE2**, and **nene2-python** converged on field trials: build a small realistic integration externally, record friction as `F-N`, file Issues, close them before the next trial. NeNe recorded this in [ADR 0002](https://github.com/hideyukiMORI/NeNe/blob/main/docs/adr/0002-adopt-field-trial-methodology.md). nene2-python ran 190+ trials with security review cadence on multiples of 3.
+Sibling projects **NeNe**, **NENE2**, and **nene2-python** converged on Field Trials: build a small realistic integration externally, record friction as `F-N`, file Issues, close them before the next trial. NeNe recorded this in [ADR 0002](https://github.com/hideyukiMORI/NeNe/blob/main/docs/adr/0002-adopt-field-trial-methodology.md). nene2-python ran 190+ trials with security review cadence on multiples of 3.
 
 nene-mcp inherits the same **continuous quality practice** at package scale, with an explicit **critical/adversarial** stance: trials exist to improve DX and integrator confidence, not to green-check a happy path.
 
 ## Decision
 
-Adopt field trials as documented in `docs/field-trials/README.md`.
+Adopt Field Trials as documented in `docs/field-trials/README.md`.
 
 Specifically:
 
@@ -36,7 +36,7 @@ Specifically:
 - FT numbers where **`N % 3 == 0`** include MCP security review (see template).
 - Reports and durable policy are **English** (`docs/development/language-policy.md`).
 
-This ADR does not change runtime code. It commits the project to run, record, and close field trials.
+This ADR does not change runtime code. It commits the project to run, record, and close Field Trials.
 
 ## Consequences
 

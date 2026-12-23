@@ -42,7 +42,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"getHealt
 
 预期结构化内容中的 `statusCode` 为 200。
 
-## 相关
+## 相关内容
 
 - [工具目录 JSON](/zh/reference/catalog-format)
 - [集成 NeNe](/zh/howto/integrate-nene)

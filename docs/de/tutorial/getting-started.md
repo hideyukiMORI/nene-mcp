@@ -14,7 +14,7 @@ nene-mcp ergänzt jede HTTP-API über einen NENE2-kompatiblen Tool-Katalog um **
 composer require hideyukimori/nene-mcp
 ```
 
-Veröffentlicht auf [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Geben Sie für besser vorhersehbare Feldversuche eine Versionsbeschränkung an:
+Veröffentlicht auf [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Geben Sie für besser vorhersehbare Field Trials eine Versionsbeschränkung an:
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1
@@ -40,7 +40,7 @@ export NENE_MCP_API_BASE_URL=http://localhost:8080
 printf '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n' | php vendor/bin/nene-mcp
 ```
 
-## Weiter
+## Nächste Schritte
 
 - [Cursor-Einrichtung](/de/tutorial/cursor-setup)
 - [NeNe integrieren](/de/howto/integrate-nene)

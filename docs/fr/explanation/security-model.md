@@ -20,11 +20,11 @@ Pour les **limites d'une adoption commerciale** (outil de développement ou pass
 
 - Les chemins du catalogue sont ajoutés à l'URL de base configurée
 - Les URL absolues dans les chemins du catalogue produisent des requêtes mal formées vers l'hôte de base, et non des appels vers un hôte arbitraire
-- Le suivi des redirections a été désactivé à la suite d'un constat de l'essai sur le terrain 3 (FT3)
+- Le suivi des redirections a été désactivé à la suite d'un constat du Field Trial 3 (FT3)
 
 ## Responsabilités de l'opérateur
 
-- Ne placez jamais de jeton Bearer dans git ni dans le JSON du catalogue
+- Ne placez jamais de token Bearer dans git ni dans le JSON du catalogue
 - Figez la version du paquet pour les essais proches de la production
 - Relisez les entrées `safety: write` avant de partager la configuration MCP
 - `nene_mcp_about` peut inclure `catalogPath` (chemin de `tools.json` dans le système de fichiers) pour aider l'opérateur à déboguer : ce n'est pas un secret, mais omettez le chemin du catalogue dans les configurations MCP partagées si sa divulgation pose problème
@@ -34,9 +34,9 @@ Pour les **limites d'une adoption commerciale** (outil de développement ou pass
 
 Voir le `SECURITY.md` du dépôt ; les implémenteurs doivent aussi lire la [politique de sécurité](https://github.com/hideyukiMORI/nene-mcp/blob/main/docs/development/security-policy.md).
 
-Un essai sur le terrain sur trois comprend une revue de sécurité (`N % 3 == 0`, où `N` est le numéro du FT).
+Un Field Trial sur trois comprend une revue de sécurité (`N % 3 == 0`, où `N` est le numéro du FT).
 
 ## Voir aussi
 
 - [Outils d'écriture & Bearer](/howto/write-tools-bearer)
-- [Essais sur le terrain](/contributing/field-trials)
+- [Field Trials](/contributing/field-trials)

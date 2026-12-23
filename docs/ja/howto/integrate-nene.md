@@ -4,7 +4,7 @@ nene-mcp に NeNe 専用コードはありません。NeNe は OpenAPI + `docs/m
 
 ## 先に NeNe を起動する
 
-nene-mcp のドキュメントは **動作中の NeNe HTTP アプリ** を前提としています。まだ無い場合:
+nene-mcp のマニュアルは **動作中の NeNe HTTP アプリ** を前提としています。まだない場合:
 
 1. NeNe を clone: [github.com/hideyukiMORI/NeNe](https://github.com/hideyukiMORI/NeNe)
 2. プロジェクトルートで `composer install`
@@ -17,7 +17,7 @@ nene-mcp のドキュメントは **動作中の NeNe HTTP アプリ** を前提
 composer require hideyukimori/nene-mcp:^0.1
 ```
 
-## 前提
+## 前提条件
 
 - ローカルで NeNe が動作している（Docker またはホスト上の PHP）
 - Docker を使わずに NeNe を動かす場合は、ホストに PHP の **ext-intl** が必要（NeNe の Docker イメージには含まれている）
@@ -29,7 +29,7 @@ composer require hideyukimori/nene-mcp:^0.1
 2. `docs/mcp/tools.json` をコミット — NENE2 互換形式（[カタログリファレンス](/ja/reference/catalog-format)）。[health カタログ例](/ja/howto/health-catalog-example) から始められます
 3. `vendor/bin/nene-mcp` と `tools.json` への **絶対パス** で MCP ホストを設定
 4. 読み取りツールを [スモークテスト](/ja/howto/catalog-smoke-test) してから書き込みを有効化
-5. NeNe TODO / セッションルートは [NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照（パスパラメータ、`URI_ROOT`、セッション認証と Bearer 認証の違い）
+5. NeNe TODO / セッションルートは [NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照（パスパラメーター、`URI_ROOT`、セッション認証と Bearer 認証の違い）
 
 ::: warning カタログパスは絶対パス
 `NENE_MCP_TOOLS_JSON` には **絶対パス** を指定してください。相対パスは MCP プロセスの cwd に依存し、Cursor がプロセスを起動するディレクトリによっては、`docs/mcp/tools.json` を解決できないことがあります。
@@ -52,7 +52,7 @@ NeNe が実際に HTTP を提供する URL（`URI_ROOT` やリバースプロキ
 
 ## 起動環境に不足がある場合
 
-NeNe Docker や PHP 拡張の前提条件が原因で統合が進まない場合は **NeNe リポジトリ** に Issue を起票してください。nene-mcp のドキュメントが扱うのはブリッジだけです。
+NeNe Docker や PHP 拡張の前提条件が原因で統合が進まない場合は **NeNe リポジトリ** に Issue を起票してください。nene-mcp のマニュアルが扱うのはブリッジだけです。
 
 ## 関連
 

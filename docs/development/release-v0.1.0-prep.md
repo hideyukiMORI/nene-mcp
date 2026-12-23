@@ -7,7 +7,7 @@ Checklist: [`release-checklist.md`](release-checklist.md)
 
 ## Position
 
-Tag **`v0.1.0`** before **FT1** so field trials share a stable Composer baseline. Packagist publication remains **after** early FTs (see release policy Phase B).
+Tag **`v0.1.0`** before **FT1** so Field Trials share a stable Composer baseline. Packagist publication remains **after** early FTs (see release policy Phase B).
 
 ## Candidate scope (already on `main`)
 
@@ -18,13 +18,13 @@ Included in `v0.1.0`:
 - Optional NENE2-compatible `tools.json` catalog + HTTP proxy
 - Environment variables `NENE_MCP_*` and `NENE2_*` aliases
 - PHPUnit suite (5 tests); CI on PHP 8.2 / 8.4
-- English docs, governance, field trial methodology
+- English docs, governance, Field Trial methodology
 
 Explicitly **not** in `v0.1.0 support promise:
 
 - Packagist discoverability (VCS / path install during FT period)
 - PHPStan / PHP-CS-Fixer (`composer check`)
-- Field trial validation reports
+- Field Trial validation reports
 - NeNe repo merge of cross-link PR (separate repo)
 
 ## Before tagging v0.1.0

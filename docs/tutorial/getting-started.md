@@ -2,7 +2,7 @@
 
 nene-mcp uses a NENE2-compatible tool catalog to add **stdio MCP** support to any HTTP API.
 
-## Requirements
+## Prerequisites
 
 - PHP **8.2+**
 - [Composer](https://getcomposer.org/)
@@ -14,7 +14,7 @@ nene-mcp uses a NENE2-compatible tool catalog to add **stdio MCP** support to an
 composer require hideyukimori/nene-mcp
 ```
 
-Published on [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Set a version constraint for more predictable field trials:
+Published on [Packagist](https://packagist.org/packages/hideyukimori/nene-mcp). Set a version constraint for more predictable Field Trials:
 
 ```bash
 composer require hideyukimori/nene-mcp:^0.1

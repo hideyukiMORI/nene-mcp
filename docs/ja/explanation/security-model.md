@@ -8,7 +8,7 @@ nene-mcp は、信頼できるベース URL に接続する**ローカル開発�
 
 | 制御 | 動作 |
 | --- | --- |
-| 書き込みツール | `NENE_MCP_BEARER_TOKEN` がなければ拒否する（fail-closed） |
+| 書き込みツール | `NENE_MCP_BEARER_TOKEN` がなければ拒否する（フェイルクローズ） |
 | HTTP リダイレクト | 無効（`follow_location = 0`）— リダイレクト経由の内部ホストへの SSRF を防ぐ |
 | 重複するツール名 | カタログの読み込み時に拒否（v0.1.3+） |
 | 不正な `safety` 値 | カタログの読み込み時に拒否 — `read` または `write` でなければならない（v0.1.7+） |
@@ -20,12 +20,12 @@ nene-mcp は、信頼できるベース URL に接続する**ローカル開発�
 
 - カタログのパスは、設定されたベース URL の後ろに連結される
 - カタログのパスに絶対 URL を書いた場合は、ベースホストへの不正な形式のリクエストになる（任意のホストから取得することはない）
-- リダイレクトへの追従は、フィールドトライアル 3（FT3）の指摘を受けて無効化した
+- リダイレクトへの追従は、Field Trial 3（FT3）の指摘を受けて無効化した
 
 ## 運用者の責任
 
 - Bearer トークンを git やカタログ JSON に含めない
-- 本番に近いトライアルでは、パッケージのバージョンを固定する
+- 本番に近い Field Trial では、パッケージのバージョンを固定する
 - MCP の設定を共有する前に、`safety: write` のエントリをレビューする
 - `nene_mcp_about` は、運用者のデバッグ用に `catalogPath`（`tools.json` のファイルシステム上のパス）を含むことがある。シークレットではないが、パスの開示が問題になる場合は、共有する MCP 設定からカタログのパスを除く
 - `safety` を HTTP メソッドと OpenAPI の認証に合わせる — Bearer で保護された POST に `read` を付けない（[書き込みツールと Bearer](/ja/howto/write-tools-bearer#safety-label-vs-http-method)）
@@ -34,9 +34,9 @@ nene-mcp は、信頼できるベース URL に接続する**ローカル開発�
 
 リポジトリの `SECURITY.md` を参照してください。実装者は[セキュリティポリシー](https://github.com/hideyukiMORI/nene-mcp/blob/main/docs/development/security-policy.md)も読んでください。
 
-フィールドトライアルでは、3 回に 1 回セキュリティレビューを行います（`N % 3 == 0`、`N` は FT 番号）。
+Field Trial では、3 回に 1 回セキュリティレビューを行います（`N % 3 == 0`、`N` は FT 番号）。
 
 ## 関連
 
 - [書き込みツールと Bearer](/ja/howto/write-tools-bearer)
-- [フィールドトライアル](/ja/contributing/field-trials)
+- [Field Trial](/ja/contributing/field-trials)

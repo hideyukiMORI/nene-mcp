@@ -25,8 +25,8 @@ Das verhindert unbemerkte anonyme Schreibzugriffe, wenn ein Betreiber vergisst, 
 Verwenden Sie das Verfahren, das Ihr **OpenAPI-Security-Schema** definiert:
 
 - **Bearer-/JWT-APIs**: Beziehen Sie das Token über Ihren Auth-Flow
-- **NeNe TODO-Beispiel**: OpenAPI verwendet **`sessionCookie`**, nicht Bearer – siehe [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns) (authentifiziertes TODO über MCP erfordert Bearer-Unterstützung auf dem Host oder eine andere API)
-- **Als `write` gekennzeichnete Login-Tools**: nene-mcp verlangt auch bei öffentlicher HTTP-Login-Route ein Bearer-Token in der env; bei Cookie-basierten Hosts können Sie während des Bootstraps einen Platzhalterwert setzen, um die Fail-closed-Prüfung zu erfüllen
+- **NeNe-TODO-Beispiel**: OpenAPI verwendet **`sessionCookie`**, nicht Bearer – siehe [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns) (authentifiziertes TODO über MCP erfordert Bearer-Unterstützung auf dem Host oder eine andere API)
+- **Als `write` gekennzeichnete Login-Tools**: nene-mcp verlangt auch bei öffentlicher HTTP-Login-Route ein Bearer-Token in der env; bei cookiebasierten Hosts können Sie während des Bootstraps einen Platzhalterwert setzen, um die Fail-closed-Prüfung zu erfüllen
 
 Ist die Umgebungsvariable gesetzt, leitet nene-mcp das Token bei HTTP-Aufrufen als `Authorization: Bearer …` weiter.
 
@@ -51,11 +51,11 @@ nene-mcp blockiert Aufrufe nur dann (fail-closed), wenn `safety` im Katalog **ni
 
 **Regel:** Richten Sie `safety` bei verändernden Routen danach aus, wie die API die Authentifizierung erzwingt, nicht nach einer fachlichen „Nur-Lese“-Semantik. Verändernde Routen, die Bearer verlangen, sollten `"safety": "write"` verwenden (oder setzen Sie `NENE_MCP_BEARER_TOKEN` auch bei der Kennzeichnung als read – wie bei geschütztem GET).
 
-Dieser Fehler wurde ab Feldversuch 262 in adversarialen Prüfungen beobachtet (Befund F-7).
+Dieser Fehler wurde ab Field Trial 262 in adversarialen Prüfungen beobachtet (Befund F-7).
 
 Bei Hosts, die für GET **Session-Cookies** verlangen, reicht Bearer allein nicht aus – siehe [NeNe-Katalogmuster](/de/howto/neene-catalog-patterns).
 
-## Weiter
+## Verwandte Themen
 
 - [Sicherheitsmodell](/de/explanation/security-model)
 - [Umgebungsvariablen](/de/reference/environment-variables)

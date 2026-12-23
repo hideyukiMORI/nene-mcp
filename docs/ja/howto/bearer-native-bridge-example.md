@@ -2,7 +2,7 @@
 
 API がセッション Cookie ではなく **`Authorization: Bearer`** を使う場合は、env に設定した固定トークンで **認証付きの読み取りと書き込み** を MCP 経由で実行できます。Cookie ベースのホストについては、[NeNe カタログパターン](/ja/howto/neene-catalog-patterns) を参照してください。
 
-この手順は、フィールドトライアル 206（FT206）の構成に対応しています。HTTP API のサイドカーとして動かす、素の PHP のブリッジです（API の言語は問いませんが、MCP プロセスには PHP 8.2+ が必要です）。
+この手順は、Field Trial 206（FT206）の構成に対応しています。HTTP API のサイドカーとして動かす、素の PHP のブリッジです（API の言語は問いませんが、MCP プロセスには PHP 8.2+ が必要です）。
 
 ## パターン
 
@@ -42,7 +42,7 @@ composer require hideyukimori/nene-mcp:^0.1
 ```
 
 ::: warning `write` を指定したトークン発行ツール
-**トークンエンドポイント**を `"safety": "write"` としてカタログに載せた場合も、nene-mcp は HTTP リクエストを送信する前に `NENE_MCP_BEARER_TOKEN` を要求します（fail-closed）。公開されているトークンルートでは、env に**プレースホルダ**の Bearer トークンを設定して fail-closed のチェックを通すか、トークンの取得をカタログに含めないでください。
+**トークンエンドポイント**を `"safety": "write"` としてカタログに載せた場合も、nene-mcp は HTTP リクエストを送信する前に `NENE_MCP_BEARER_TOKEN` を要求します（フェイルクローズ）。公開されているトークンルートでは、env に**プレースホルダー**の Bearer トークンを設定してフェイルクローズのチェックを通すか、トークンの取得をカタログに含めないでください。
 :::
 
 ## 3. カタログ（在庫管理のサンプル）
@@ -114,12 +114,12 @@ composer require hideyukimori/nene-mcp:^0.1
 
 ## 4. 保護された **読み取り** ツールと Bearer
 
-nene-mcp は `safety: read` のツールを fail-closed の対象に**しません**。ただし、API 側が GET リクエストにも Bearer トークンを要求することがあります。
+nene-mcp は `safety: read` のツールをフェイルクローズの対象に**しません**。ただし、API 側が GET リクエストにも Bearer トークンを要求することがあります。
 
 | 症状 | 対処 |
 | --- | --- |
 | `listInventoryItems` → HTTP **401**、`isError: true` | MCP の env に `NENE_MCP_BEARER_TOKEN` を設定する（env が設定されていれば、GET でもトークンが送信される） |
-| 書き込みツールが HTTP 送信前にブロックされる | 想定どおりの fail-closed — 先に Bearer を設定する |
+| 書き込みツールが HTTP 送信前にブロックされる | 想定どおりのフェイルクローズ — 先に Bearer を設定する |
 
 NeNe のセッション Cookie と違い、env の Bearer トークンは**ステートレス**な MCP 呼び出しをまたいで有効です。
 
@@ -145,7 +145,7 @@ printf '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"createIn
 
 **201**（または API の成功コード）が返ることを確認します。
 
-GET の絞り込み（任意）— 検索ツールの `inputSchema` に `"sku"` を追加します。GET の引数のうち、パスパラメータとして使われないものはクエリ文字列になります（[ツールカタログ JSON](/ja/reference/catalog-format)）。
+GET の絞り込み（任意）— 検索ツールの `inputSchema` に `"sku"` を追加します。GET の引数のうち、パスパラメーターとして使われないものはクエリ文字列になります（[ツールカタログ JSON](/ja/reference/catalog-format)）。
 
 ## 6. チーム向けチェックリスト — 部分カタログを防ぐ
 

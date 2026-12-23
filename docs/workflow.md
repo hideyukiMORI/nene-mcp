@@ -18,7 +18,7 @@ Project purpose: `docs/project.md`.
 8. Push and open PR linked to Issue (`Closes #number` when fully resolved).
 9. Merge after review and green CI.
 
-## Field trials
+## Field Trials
 
 Continuous integration quality practice inherited from NeNe, NENE2, and nene2-python.
 
@@ -95,6 +95,6 @@ If the user asks for investigation-only or no-commit scope, honor that.
 | Security | `docs/development/security-policy.md` |
 | Self-review policy | `docs/development/self-review.md` |
 | ADRs | `docs/development/adr.md` |
-| **Field trials** | private `nene-origin/internal-docs/mcp/field-trials/README.md` |
+| **Field Trials** | private `nene-origin/internal-docs/mcp/field-trials/README.md` |
 | **Release / package** | `docs/development/release-policy.md` |
 | Commits | `docs/development/commit-conventions.md` |
